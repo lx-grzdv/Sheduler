@@ -1,280 +1,231 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Куда пойти на Dprofile Fest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE: тихий фестивальный путеводитель, без украшений
-   IDEA: экран приложения DPFA 2026 — чёрный зал, один красный акцент
-   PICTURE: сама сетка залов; акцент только у выбранного и у «сейчас»
+/* VOICE: тихий путеводитель по фестивалю в кармане
+   IDEA: экран приложения DPFA 2026 — тёмный зал, один красный акцент
+   PICTURE: сама программа по времени; акцент только у выбранного и у «сейчас»
    COLOUR and TYPE: #171717 / #1C1E21 / белый / #FE5639 из темы фестиваля; Inter Tight + Inter
-   LAYOUT: шапка с источниками, липкие фильтры, сетка / список / мой план */
+   LAYOUT: мобильный первым: верхняя панель, лента, нижние вкладки; второстепенное — в меню */
 :root{
-  --bg:#171717; --surface:#1C1E21; --surface-2:#202226; --sunk:#111111;
+  --bg:#171717; --surface:#1C1E21; --surface-2:#24262A;
   --ink:#FFFFFF; --ink-2:#A3A3A6; --ink-3:#6E6E73;
-  --line:#2A2C30; --line-2:#3A3C41;
-  --acc:#FE5639; --acc-ink:#FFFFFF;
-  --v:#3A3C41;
+  --line:#2A2C30; --line-2:#3A3C41; --acc:#FE5639;
+  --top:env(safe-area-inset-top,0px); --bot:env(safe-area-inset-bottom,0px);
   color-scheme:dark;
 }
-*{box-sizing:border-box}
-body{background:var(--bg); color:var(--ink); font:15px/1.5 "Inter",system-ui,sans-serif; margin:0; -webkit-text-size-adjust:100%; overflow-x:clip; font-variant-numeric:tabular-nums}
+*{box-sizing:border-box; min-width:0; -webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:120px}
+body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Inter",system-ui,sans-serif; overflow-x:clip; font-variant-numeric:tabular-nums; -webkit-text-size-adjust:100%}
 a{color:inherit}
+button{font:inherit; color:inherit; background:none; border:none; cursor:pointer; padding:0}
+:focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:6px}
+h1,h2,h3{margin:0; font-family:"Inter Tight","Inter",sans-serif; text-wrap:balance}
 .wrap{max-width:1360px; margin:0 auto; padding-inline:16px}
-h1,h2,h3{margin:0; text-wrap:balance; font-family:"Inter Tight","Inter",sans-serif}
-button{font:inherit; color:inherit; background:none; border:none; cursor:pointer}
-:focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:4px}
-.mono{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
 
-header.top{padding-block:28px 18px; border-bottom:1px solid var(--line)}
-.brandrow{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; justify-content:space-between}
-.mark{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-2)}
-.mark i{font-style:normal; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--acc)}
-.mark b{color:var(--ink); font-weight:600}
-h1{font-weight:700; font-size:clamp(30px,5vw,48px); line-height:1.05; letter-spacing:-.025em; margin-top:14px}
-.subline{color:var(--ink-2); font-size:14px; margin-top:10px; max-width:64ch}
-.subline b{color:var(--ink); font-weight:500}
-.sources{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
-.src{display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border:1px solid var(--line-2); border-radius:999px; font-size:13px; text-decoration:none; color:var(--ink-2)}
-.src b{color:var(--ink); font-weight:500}
-.src:hover{border-color:var(--acc); color:var(--ink)}
-.src::after{content:"↗"; color:var(--ink-3)}
-.counts{display:flex; gap:28px; flex-wrap:wrap}
-.count{display:flex; flex-direction:column; gap:2px}
-.count .n{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:28px; line-height:1}
-.count .l{font-size:12px; color:var(--ink-3)}
-
-.tabs{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap}
-.tab{padding:6px 0; font-weight:500; font-size:15px; color:var(--ink-3); white-space:nowrap; border-bottom:2px solid transparent}
-.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--acc)}
-.tab .badge{display:inline-block; min-width:18px; padding:0 5px; margin-left:6px; border-radius:9px; background:var(--acc); color:var(--acc-ink); font-size:11px; font-weight:600; text-align:center}
-
-.toolbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 90%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding-block:10px}
-.toolbar .wrap{display:flex; flex-direction:column; gap:9px}
-.searchrow{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-.search{flex:1 1 240px; min-width:0; display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 12px}
-.search:focus-within{border-color:var(--line-2)}
-.search input{flex:1; min-width:0; border:none; background:none; font:inherit; font-size:16px; color:inherit; outline:none}
+/* верхняя панель */
+.bar{position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 92%,transparent); backdrop-filter:blur(12px); padding-top:var(--top)}
+.bar__row{display:flex; align-items:center; gap:4px; min-height:56px}
+.bar__title{flex:1; display:flex; flex-direction:column; line-height:1.15}
+.bar__title b{font-family:"Inter Tight",sans-serif; font-weight:700; font-size:20px; letter-spacing:-.01em}
+.bar__title small{font-size:12px; color:var(--ink-3)}
+.bar__title small i{display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--acc); margin-right:6px; vertical-align:1px}
+.ibtn{width:44px; height:44px; display:grid; place-items:center; border-radius:50%; color:var(--ink-2)}
+.ibtn:hover,.ibtn[aria-expanded="true"]{color:var(--ink); background:var(--surface)}
+.ibtn svg{width:22px; height:22px}
+.searchrow{display:none; padding-bottom:10px}
+.searchrow.open{display:block}
+.search{display:flex; align-items:center; gap:10px; background:var(--surface); border-radius:12px; padding:0 12px; height:44px}
+.search input{flex:1; border:none; background:none; font:inherit; font-size:16px; color:inherit; outline:none}
 .search input::placeholder{color:var(--ink-3)}
-.search svg{flex:none; color:var(--ink-3)}
-.chips{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
-.chip{display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); font-size:13px; color:var(--ink-2); white-space:nowrap}
-.chip .dot{display:none}
-.chip:hover{border-color:var(--line-2)}
-.chip[aria-pressed="true"]{border-color:var(--ink); color:var(--ink)}
-.chip.plain[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-.hint{font-size:12px; color:var(--ink-3)}
+.search svg{width:18px; height:18px; color:var(--ink-3); flex:none}
+.filterline{display:flex; gap:8px; flex-wrap:wrap; padding-bottom:10px}
+.filterline:empty{display:none}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:var(--surface); font-size:13px; color:var(--ink-2); min-height:32px}
+.pill b{color:var(--ink); font-weight:500}
 
-.gridwrap{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--bg); overflow:auto; max-height:calc(100vh - 200px); position:relative}
+/* вкладки: сверху на десктопе, снизу на телефоне */
+.tabs{display:flex; gap:24px; border-bottom:1px solid var(--line)}
+.tab{position:relative; padding:12px 0; font-weight:500; font-size:15px; color:var(--ink-3); display:flex; align-items:center; gap:6px; margin-bottom:-1px; border-bottom:2px solid transparent}
+.tab svg{display:none; width:22px; height:22px}
+.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--acc)}
+.badge{color:var(--acc); font-size:13px; font-weight:600}
+.badge:empty{display:none}
+
+main{padding-block:8px 40px}
+
+/* лента */
+.slot{display:grid; grid-template-columns:56px 1fr; gap:10px; padding-top:14px}
+.slot .st{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:16px; padding-top:2px; position:sticky; top:72px; align-self:start}
+.slot.past .st{color:var(--ink-3)}
+.slot.now .st{color:var(--acc)}
+.items{display:flex; flex-direction:column}
+.item{display:flex; gap:8px; align-items:flex-start; padding:2px 0 14px; border-bottom:1px solid var(--line); margin-bottom:12px}
+.items .item:last-child{border-bottom:none; margin-bottom:0}
+.item__body{flex:1; text-align:left; display:block; width:100%}
+.meta{font-size:13px; color:var(--ink-3); display:flex; flex-wrap:wrap; column-gap:8px}
+.meta .vn{color:var(--ink-2)}
+.item h3{font-size:17px; font-weight:600; line-height:1.3; margin-top:3px; letter-spacing:-.01em}
+.item .sp{font-size:14px; color:var(--ink-3); margin-top:4px}
+.item .sp b{font-weight:400; color:var(--ink-2)}
+.item.picked h3{color:var(--acc)}
+.item.past{opacity:.45}
+.add{flex:none; width:44px; height:44px; margin:-6px -8px 0 0; display:grid; place-items:center; border-radius:50%; color:var(--ink-3); font-size:22px; line-height:1}
+.add:hover{color:var(--ink); background:var(--surface)}
+.picked .add{color:var(--acc)}
+.nowmark{scroll-margin-top:130px; display:flex; align-items:center; gap:8px; color:var(--acc); font-size:12px; font-weight:600; margin-top:14px}
+.nowmark::after{content:""; flex:1; height:1px; background:var(--acc)}
+
+/* спикеры */
+.letter{font-family:"Inter Tight",sans-serif; font-weight:600; color:var(--ink-3); font-size:13px; padding:16px 0 4px}
+.spk{display:flex; gap:12px; align-items:center; width:100%; text-align:left; padding:10px 0; border-bottom:1px solid var(--line)}
+.ava{flex:none; width:40px; height:40px; border-radius:50%; background:var(--surface); display:grid; place-items:center; font-family:"Inter Tight",sans-serif; font-weight:600; font-size:14px; color:var(--ink-2)}
+.spk.has .ava{background:var(--acc); color:#fff}
+.spk__b{flex:1}
+.spk__b b{display:block; font-weight:500}
+.spk__b span{display:block; font-size:13px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.spk__t{font-size:13px; color:var(--ink-2); white-space:nowrap}
+
+/* план */
+.planhead{display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding:14px 0 4px}
+.planhead .sum{flex:1; font-size:13px; color:var(--ink-3); min-width:160px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:999px; background:var(--surface); font-size:14px; font-weight:500}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--acc); color:#fff}
+.warn{font-size:13px; color:var(--ink-3); padding:0 0 12px 66px}
+.warn b{color:var(--ink-2); font-weight:500}
+.warn.clash b{color:var(--acc)}
+.empty{text-align:center; padding:72px 16px; color:var(--ink-2); max-width:40ch; margin:0 auto}
+.empty h2{font-size:20px; color:var(--ink); margin-bottom:8px}
+
+/* сетка (на широком экране) */
+.gridwrap{margin-top:8px; overflow:auto; max-height:calc(100vh - 150px); position:relative}
 .gridhead{display:grid; position:sticky; top:0; z-index:12; background:var(--bg); border-bottom:1px solid var(--line)}
-.gridhead .hcell{padding:10px; border-left:1px solid var(--line); min-width:0}
-.gridhead .hcell:first-child{border-left:none; position:sticky; left:0; background:var(--bg); z-index:13}
+.hcell{padding:10px; min-width:0}
+.hcell:first-child{position:sticky; left:0; background:var(--bg); z-index:13}
 .hname{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:13px; line-height:1.25}
-.hname .dot{display:none}
-.hplace{font-size:11.5px; color:var(--ink-3); margin-top:3px}
+.hplace{font-size:11.5px; color:var(--ink-3); margin-top:2px}
 .gridbody{display:grid; position:relative}
-.gcol{position:relative; border-left:1px solid var(--line); min-width:0}
-.gcol.ruler{border-left:none; position:sticky; left:0; z-index:11; background:var(--bg)}
+.gcol{position:relative}
+.gcol.ruler{position:sticky; left:0; z-index:11; background:var(--bg)}
 .hourline{position:absolute; left:0; right:0; border-top:1px solid var(--line); pointer-events:none}
-.hourline.half{border-top-style:dotted; opacity:.5}
 .hourlab{position:absolute; right:8px; font-size:11px; color:var(--ink-3); transform:translateY(-50%)}
-.ev{position:absolute; overflow:hidden; text-align:left; border-radius:8px; padding:5px 7px; border:1px solid var(--line); background:var(--surface); display:flex; flex-direction:column; justify-content:flex-start}
-.ev:hover{border-color:var(--line-2); background:var(--surface-2)}
-.ev .t{font-size:11px; color:var(--ink-3); margin-right:5px; font-weight:500}
+.ev{position:absolute; overflow:hidden; text-align:left; border-radius:6px; padding:5px 7px; background:var(--surface); display:flex; flex-direction:column; justify-content:flex-start}
+.ev:hover{background:var(--surface-2)}
+.ev .t{font-size:11px; color:var(--ink-3); margin-right:5px}
 .ev .ti{font-size:12.5px; font-weight:500; line-height:1.25; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:break-word; hyphens:auto}
-.ev.break{background:none; border:1px dashed var(--line)}
-.ev.break .ti{font-weight:400; color:var(--ink-3)}
-.ev.picked{background:var(--acc); border-color:var(--acc); color:var(--acc-ink)}
+.ev.picked{background:var(--acc); color:#fff}
 .ev.picked .t{color:rgba(255,255,255,.75)}
 .ev.dim{opacity:.25}
 .nowline{position:absolute; left:0; right:0; height:1px; background:var(--acc); z-index:10; pointer-events:none}
-.nowline::before{content:"сейчас"; position:absolute; left:4px; top:-17px; font-size:10px; font-weight:600; color:#fff; background:var(--acc); padding:1px 6px; border-radius:4px}
 
-.slot{display:grid; grid-template-columns:64px 1fr; gap:12px; padding-block:14px; border-top:1px solid var(--line)}
-.slot:first-child{border-top:none}
-.slot .st{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:16px; padding-top:10px; position:sticky; top:120px; align-self:start}
-.cards{display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.card{text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start; width:100%}
-.card:hover{border-color:var(--line-2)}
-.card.picked{border-color:var(--acc)}
-.card .body{flex:1; min-width:0}
-.meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--ink-3)}
-.meta .vn{color:var(--ink-2); font-weight:500}
-.card h3{font-size:16px; font-weight:600; line-height:1.28; margin-top:5px; letter-spacing:-.01em}
-.card .sp{font-size:13px; color:var(--ink-2); margin-top:6px}
-.card .sp b{font-weight:500; color:var(--ink)}
-.star{flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line-2); display:grid; place-items:center; font-size:14px; color:var(--ink-3)}
-.card:hover .star{color:var(--ink)}
-.card.picked .star{background:var(--acc); color:var(--acc-ink); border-color:var(--acc)}
-.kind{font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2)}
-.kind.special{border-color:var(--acc); color:var(--acc)}
-
-.plan{display:flex; flex-direction:column; margin-top:12px}
-.prow{display:grid; grid-template-columns:64px 1fr; gap:12px; padding-block:14px; border-top:1px solid var(--line)}
-.prow:first-child{border-top:none}
-.prow .pt{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:16px; padding-top:2px}
-.prow .pt small{display:block; font-weight:400; color:var(--ink-3); font-size:12px}
-.prow .card{border:none; border-left:2px solid var(--acc); border-radius:0; padding:2px 0 2px 14px; background:none}
-.prow .card .star{display:none}
-.prow .card:hover h3{text-decoration:underline; text-underline-offset:3px}
-.warn{font-size:13px; color:var(--ink-2); padding:6px 0 6px 14px; margin-left:76px; border-left:2px solid var(--line-2); line-height:1.4}
-.warn b{font-weight:600; color:var(--ink); margin-right:8px}
-.warn.gap b{color:var(--ink-3)}
-@media (max-width:700px){.warn{margin-left:58px}}
-.prow.clash > div:last-child{padding-left:0}
-.clash__head{font-size:13px; color:var(--ink-2); padding-bottom:9px}
-.clash__head b{font-weight:600; color:var(--acc); margin-right:8px}
-.clash__cards{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); align-items:start}
-.empty{text-align:center; padding:64px 20px; color:var(--ink-2); max-width:46ch; margin:0 auto}
-.empty h2{font-size:20px; margin-bottom:8px; color:var(--ink)}
-.planbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:18px}
-.btn{border:1px solid var(--line-2); padding:10px 16px; border-radius:999px; font-size:13px; font-weight:500; min-height:42px}
-.btn:hover{border-color:var(--ink)}
-.btn.primary{background:var(--acc); color:var(--acc-ink); border-color:var(--acc)}
-
-.scrim{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; display:none}
-.scrim.open{display:block}
-.sheet{position:fixed; z-index:51; right:0; top:0; bottom:0; width:min(460px,100%); background:var(--surface); border-left:1px solid var(--line); overflow-y:auto; padding:22px 22px 40px; display:none}
-.sheet.open{display:block}
-.sheet .close{position:absolute; right:14px; top:14px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line-2); display:grid; place-items:center}
-.sheet .vtag{font-size:12px; font-weight:500; color:var(--ink-2)}
-.sheet .vtag .dot{display:none}
-.sheet h2{font-weight:600; font-size:24px; line-height:1.2; margin-top:10px; padding-right:36px; letter-spacing:-.015em}
-.sheet .when{font-family:"Inter Tight",sans-serif; font-size:15px; font-weight:600; margin-top:12px; color:var(--acc)}
-.sheet .where{font-size:13px; color:var(--ink-2); margin-top:2px}
-.sheet .desc{font-size:14.5px; margin-top:16px; color:var(--ink); white-space:pre-line; line-height:1.55}
-.splist{margin-top:18px; display:flex; flex-direction:column; gap:12px; border-top:1px solid var(--line); padding-top:16px}
-.sp-item b{display:block; font-weight:600; font-size:14.5px}
+/* листы */
+.scrim{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; opacity:0; pointer-events:none; transition:opacity .2s}
+.scrim.open{opacity:1; pointer-events:auto}
+.sheet{position:fixed; z-index:51; right:0; top:0; bottom:0; width:min(440px,100%); background:var(--surface); overflow-y:auto; padding:20px 20px calc(32px + var(--bot)); transform:translateX(100%); transition:transform .25s ease; visibility:hidden}
+.sheet.open{transform:none; visibility:visible}
+.sheet .close{position:absolute; right:12px; top:12px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--ink-2); font-size:20px}
+.sheet .close:hover{background:var(--surface-2); color:var(--ink)}
+.sheet h2{font-weight:600; font-size:23px; line-height:1.2; padding-right:44px; letter-spacing:-.015em}
+.kicker{font-size:13px; color:var(--ink-2); padding-right:44px}
+.when{font-family:"Inter Tight",sans-serif; font-weight:600; color:var(--acc); margin-top:12px}
+.where{font-size:13px; color:var(--ink-2)}
+.desc{font-size:15px; margin-top:16px; white-space:pre-line; line-height:1.55}
+.splist{margin-top:18px; border-top:1px solid var(--line); padding-top:8px}
+.sp-item{display:block; width:100%; text-align:left; padding:8px 0}
+.sp-item b{display:block; font-weight:500}
 .sp-item span{font-size:13px; color:var(--ink-2)}
-.sheet .act{margin-top:20px; display:flex; gap:8px}
-.parallel{margin-top:22px; border-top:1px solid var(--line); padding-top:14px}
-.parallel h4{font-size:12px; color:var(--ink-3); margin:0 0 8px; font-weight:500}
-.pl{display:block; text-align:left; width:100%; padding:9px 0; border-top:1px solid var(--line); font-size:13px; color:var(--ink-2)}
-.pl:first-of-type{border-top:none}
-.pl b{color:var(--ink); font-weight:500}
-.pl .vn{color:var(--ink-3); font-size:12px}
+.sp-item:hover b{text-decoration:underline; text-underline-offset:3px}
+.act{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
+.sec{margin-top:22px; border-top:1px solid var(--line); padding-top:14px}
+.sec h4{margin:0 0 6px; font-size:12px; font-weight:500; color:var(--ink-3)}
+.row{display:flex; align-items:center; gap:12px; width:100%; min-height:48px; text-align:left; border-bottom:1px solid var(--line); font-size:15px; text-decoration:none}
+.row:last-child{border-bottom:none}
+.row span{flex:1}
+.row small{color:var(--ink-3); font-size:13px}
+.row .chk{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line-2); display:grid; place-items:center; font-size:13px; flex:none}
+.row[aria-checked="true"] .chk{background:var(--acc); border-color:var(--acc); color:#fff}
+.switch{width:42px; height:24px; border-radius:12px; background:var(--line-2); position:relative; flex:none; transition:background .2s}
+.switch::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .2s}
+.row[aria-checked="true"] .switch{background:var(--acc)}
+.row[aria-checked="true"] .switch::after{transform:translateX(18px)}
+.pl{display:block; width:100%; text-align:left; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px}
+.pl:last-child{border-bottom:none}
+.pl small{display:block; color:var(--ink-3); font-size:12px}
+.note{font-size:13px; color:var(--ink-3); margin-top:10px}
 
-footer{border-top:1px solid var(--line); margin-top:40px; padding-block:22px 40px; color:var(--ink-3); font-size:13px}
-footer a{color:var(--ink-2)}
-main{padding-bottom:30px}
-@media (max-width:700px){
-  header.top{padding-block:18px 12px}
-  .counts{display:none}
-  .tabs{gap:18px; margin-top:16px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
-  .searchrow{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
-  .search{flex:1 0 58%}
-  .searchrow .chip{flex:none}
-  .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
-  .slot{grid-template-columns:52px 1fr; gap:8px}
-  .slot .st{font-size:14px; top:112px}
-  .cards{grid-template-columns:1fr}
-  .gridwrap{max-height:calc(100vh - 150px)}
-  .hplace{display:none}
-  .sheet{left:0; top:auto; width:100%; max-height:88vh; border-left:none; border-top:1px solid var(--line); border-radius:18px 18px 0 0}
+/* напоминание */
+.toast{position:fixed; left:50%; z-index:60; top:calc(10px + var(--top)); transform:translate(-50%,calc(-100% - 40px)); visibility:hidden; width:min(420px,calc(100% - 24px)); background:var(--acc); color:#fff; border-radius:16px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start; transition:transform .3s ease; box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.open{transform:translate(-50%,0); visibility:visible}
+.toast div{flex:1; font-size:14px}
+.toast b{display:block; font-size:15px}
+.toast button{width:32px; height:32px; font-size:18px}
+
+footer{color:var(--ink-3); font-size:12px; padding-block:8px 40px}
+
+@media (max-width:899px){
+  .bar{backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg)}
+  .tabs{position:fixed; left:0; right:0; bottom:0; z-index:40; background:color-mix(in srgb,var(--bg) 94%,transparent); backdrop-filter:blur(12px); border-top:1px solid var(--line); border-bottom:none; gap:0; padding:4px 8px calc(4px + var(--bot))}
+  .tab{flex:1; flex-direction:column; gap:2px; font-size:11px; padding:6px 0; border-bottom:none; margin:0}
+  .tab svg{display:block}
+  .tab[data-view="grid"]{display:none}
+  .tab[aria-selected="true"]{color:var(--acc)}
+  .tab .badge{position:absolute; top:2px; left:calc(50% + 8px); background:var(--acc); color:#fff; font-size:10px; min-width:16px; height:16px; border-radius:8px; display:grid; place-items:center; padding:0 4px}
+  .tab .badge:empty{display:none}
+  main{padding-bottom:calc(90px + var(--bot))}
+  .sheet{left:0; top:auto; width:100%; max-height:88vh; border-radius:20px 20px 0 0; transform:translateY(100%)}
+  .sheet.open{transform:none}
+  .sheet::before{content:""; display:block; width:36px; height:4px; border-radius:2px; background:var(--line-2); margin:-8px auto 14px}
 }
-
-/* — ещё тише — */
-header.top{padding-block:32px 0; border-bottom:none}
-h1{font-size:clamp(26px,4vw,36px); margin-top:10px}
-.mark{font-size:13px}
-.counts,.subline{display:none}
-.sources{margin-top:10px; gap:16px}
-.src{padding:0; border:none; border-radius:0; font-size:13px}
-.src b{font-weight:400; color:var(--ink-2)}
-.src span{display:none}
-.src:hover b{color:var(--ink)}
-.tabs{margin-top:26px; border-bottom:1px solid var(--line)}
-.tab{padding:10px 0; margin-bottom:-1px}
-.tab .badge{background:none; color:var(--acc); padding:0; min-width:0; margin-left:4px; font-size:13px}
-.toolbar{border-bottom:none; padding-block:12px}
-.search{background:none; border:none; border-bottom:1px solid var(--line); border-radius:0; padding:8px 0}
-.search:focus-within{border-color:var(--ink-3)}
-.chip{border:none; padding:4px 0; margin-right:12px; color:var(--ink-3); border-radius:0}
-.chip:hover{color:var(--ink)}
-.chip[aria-pressed="true"]{color:var(--ink); background:none; box-shadow:inset 0 -1px 0 var(--acc)}
-.chip.plain[aria-pressed="true"]{background:none; color:var(--ink)}
-.gridwrap{border:none; border-radius:0; margin-top:6px}
-.gridhead{border-bottom-color:var(--line)}
-.gridhead .hcell,.gcol{border-left-color:transparent}
-.hourline{opacity:.6}
-.hourline.half{display:none}
-.ev{border:none; border-radius:4px; background:var(--surface)}
-.ev.break{display:none}
-.cards{gap:0; grid-template-columns:1fr}
-.card{background:none; border:none; border-radius:0; padding:4px 0 14px; border-bottom:1px solid var(--line)}
-.cards .card:last-child{border-bottom:none; padding-bottom:4px}
-.card.picked h3{color:var(--acc)}
-.card .sp b{font-weight:400; color:var(--ink-2)}
-.card .sp{color:var(--ink-3)}
-.slot{border-top:none; padding-block:10px}
-.slot .st{padding-top:6px}
-.kind{display:none}
-.star{border:none; width:34px; height:34px; font-size:18px}
-.card.picked .star{background:none; color:var(--acc)}
-.btn{border:none; padding:10px 0; margin-right:14px; min-height:0; color:var(--ink-2)}
-.btn:hover{color:var(--ink)}
-.btn.primary{background:none; color:var(--acc); padding:10px 0}
-.prow{border-top:none}
-.prow .card{border-left:1px solid var(--acc); padding-bottom:2px; border-bottom:none}
-footer{border-top:none; font-size:12px}
-.mark{flex-wrap:wrap; gap:4px 10px}
-@media (max-width:700px){.sources{gap:4px 16px; flex-wrap:wrap}}
+@media (min-width:900px){
+  .nowmark{scroll-margin-top:190px}
+  .ibtn.searchbtn{display:none}
+  .searchrow{display:block}
+  .bar__title b{font-size:26px}
+  .slot{grid-template-columns:72px 1fr}
+  .items{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); column-gap:28px}
+  .items .item{border-bottom:1px solid var(--line)}
+  .warn{padding-left:82px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<header class="top">
+<header class="bar">
   <div class="wrap">
-    <div class="brandrow">
-      <div>
-        <div class="mark"><i></i><b>Dprofile Fest &amp; Award 2026</b> · 5 декабря · ЦДП, Покровка, 47</div>
-        <h1>Программа</h1>
-        <p class="subline" id="subline"></p>
-        <div class="sources">
-          <a class="src" href="https://dprofile.ru/award" target="_blank" rel="noopener"><b>Официальная программа</b></a>
-          <a class="src" href="https://dpfa2026.2do.agency/?tab=program" target="_blank" rel="noopener"><b>Приложение и карта площадки</b></a>
-        </div>
-      </div>
-      <div class="counts" id="counts"></div>
+    <div class="bar__row">
+      <div class="bar__title"><small><i></i>Dprofile Fest · 5 декабря · Покровка, 47</small><b id="viewTitle">Программа</b></div>
+      <button class="ibtn searchbtn" id="searchBtn" aria-label="Поиск" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <button class="ibtn" id="menuBtn" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-view="grid" aria-selected="false">Сетка залов</button>
-      <button class="tab" role="tab" data-view="list" aria-selected="true">Списком</button>
-      <button class="tab" role="tab" data-view="plan" aria-selected="false">Мой план <span class="badge" id="planBadge">0</span></button>
+    <div class="searchrow" id="searchRow">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Спикер, тема, компания" autocomplete="off"></label>
     </div>
+    <div class="filterline" id="filterLine"></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Программа</button>
+      <button class="tab" role="tab" data-view="grid">Сетка залов</button>
+      <button class="tab" role="tab" data-view="speakers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Спикеры</button>
+      <button class="tab" role="tab" data-view="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Мой план<span class="badge" id="planBadge"></span></button>
+    </nav>
   </div>
 </header>
 
-<div class="toolbar">
-  <div class="wrap">
-    <div class="searchrow">
-      <label class="search" for="q">
-        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-        <input id="q" type="search" placeholder="Спикер, тема, компания…" autocomplete="off">
-      </label>
-      
-      
-    </div>
-    <div class="chips" id="venueChips"></div>
-  </div>
-</div>
-
-<main class="wrap">
-  <section id="view-grid"></section>
-  <section id="view-list" hidden></section>
-  <section id="view-plan" hidden></section>
-</main>
-
-<footer class="wrap"><div id="footnote"></div></footer>
+<main class="wrap"><section id="view"></section></main>
+<footer class="wrap" id="footnote"></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Событие"></aside>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Подробности"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-const FEST = {
-  date:"2026-12-05", dateLabel:"5 декабря 2026, суббота",
-  place:"ЦДП, Покровка, 47", site:"https://dprofile.ru/award", tg:"https://t.me/dprofilefest"
-};
+const FEST = { date:"2026-12-05", dateLabel:"5 декабря 2026, суббота", place:"ЦДП, Покровка, 47",
+  site:"https://dprofile.ru/award", app:"https://dpfa2026.2do.agency/?tab=program", tg:"https://t.me/dprofilefest" };
 const VENUES = [
   {id:"main",   name:"Главная сцена", place:"2 этаж", floor:2},
   {id:"edu",    name:"Образование в дизайне", by:"от БВШД", place:"Лекторий 1, 2 этаж", floor:2},
@@ -287,405 +238,403 @@ const VENUES = [
 ];
 /* данные — из официального приложения фестиваля dpfa2026.2do.agency */
 const RAW = [{"id": "foyer-1000", "v": "foyer", "s": "10:00", "e": "11:00", "t": "Сбор гостей и нетворкинг", "k": "service", "sp": [], "d": "Браслеты для нетворкинга от Only\nАгентство подготовило браслеты, которые помогают сразу показать цель знакомства и быстрее найти тех, кто открыт к общению. Возьми нетворкинг-браслет на стойке регистрации. Выбери цвет под цель своего знакомства:\n🟣 «Пообщаемся?» — готов вместе тусить на фесте, выпить кофе в перерыве или обсудить что-то отвлечённое,\n🔴 «Го на свидание» — открыт к неожиданным встречам, тёплым разговорам и отношениям,\n🟢 «Ищу таланты» — могу предложить вакансию или крутой коллаб,\n🟠 «Готов к проектам» — открыт к предложениям о работе и сотрудничестве.\nЧтобы знакомиться было интереснее, Only сделала Telegram-бот с квестом. Внутри — задания, которые помогают начать диалог и обменяться контактами."}, {"id": "main-1045", "v": "main", "s": "10:45", "e": "10:55", "t": "Открытие фестиваля", "k": "special", "sp": [], "d": ""}, {"id": "phyg-1100", "v": "phyg", "s": "11:00", "e": "12:30", "t": "Креативное видео и концептинг с ИИ: как быстро искать идеи и собирать визуальный язык проекта.", "k": "play", "sp": [{"name": "Павел Кондаков", "role": "«Щёлочь»"}], "d": "Узнаете, как использовать ИИ для поиска креативных идей, разработки визуальных концепций и создания видео."}, {"id": "main-1100", "v": "main", "s": "11:00", "e": "11:35", "t": "Дизайнер и ИИ: цена ошибок и побед", "k": "talk", "sp": [{"name": "Александр Лагута", "role": "Сооснователь Dprofile, руководитель менторского клуба «Плюс к уровню»"}], "d": "Нейросети уже забирают на себя часть дизайнерских задач. Но где ИИ действительно экономит время, а где создаёт больше проблем, чем решает? Александр поделится опытом и разберёт, что можно доверить алгоритмам, когда важен человеческий подход и как не потерять в качестве в попытках ускорить работу.\nВы узнаете:\n— Какие задачи стоит доверить ИИ, а какие оставить дизайнеру;\n— Как использовать собственные проекты и опыт для получения более точных ответов от нейросетей;\n— Когда ИИ действительно ускоряет работу, а когда приводит к дополнительным правкам;\n— Как оценить эффективность инструментов с учётом качества результата и затраченного времени;\n— С чего начать внедрение ИИ в свою практику.\nТакже Александр покажет, как использует ИИ в своей работе, и объяснит, почему важно уметь выбирать лучшие решения, когда нейросети могут предложить десятки вариантов."}, {"id": "multi-1100", "v": "multi", "s": "11:00", "e": "12:00", "t": "Брендабол", "k": "play", "sp": [{"name": "Саша Коченко", "role": ""}], "d": "Знакомимся с «Мультибрендингом» и друг другом за игровым столом! «Брендабол» — весёлая карточная игра, в которой нужно объяснять и угадывать дизайн-словечки и выполнять неожиданные задания от важных персон из индустрии. Приходите за своей порцией лагерного вайба — правила объясним на месте!"}, {"id": "multi-1100b", "v": "multi", "s": "11:00", "e": "15:00", "t": "Дизайн-свидания", "k": "play", "sp": [], "d": "Новые знакомства каждый час! Это не про романтику, а про профессиональные связи. Каждые пять минут — новый собеседник, новые темы и возможность познакомиться с людьми, с которыми однажды получится сделать классный проект. Встречи проходят в формате коротких разговоров по парам. Если не знаете, с чего начать, помогут карточки с вопросами о дизайне, работе, жизни и творчестве."}, {"id": "main-1140", "v": "main", "s": "11:40", "e": "12:15", "t": "Блеск, металл и движение: как создать AI-видео для ювелирного бренда", "k": "talk", "sp": [{"name": "Юлия Елина", "role": "Арт-директор нейропроектов  в студии «Щёлочь»"}], "d": "На примере коллаборации с брендом украшений Symptom Юлия расскажет, как создавались видеоролики с помощью Phygital+: от идеи и поиска визуального языка до готового результата.\nО чём поговорим:\n— С чего началась коллаборация и какую идею хотели реализовать;\n— Как характер бренда и сами украшения повлияли визуальный язык: образы, движение и атмосферу;\n— Как выстроили процесс: от референсов и первых генераций до отбора материала и монтажа;\n— С какими сложностями столкнулись и как находили решения;\n— Почему выбрали Phygital+ и какую роль он сыграл в создании роликов;\n— Что получилось в итоге и как результат оценила команда бренда.\nПриходите узнать на примере реального кейса, как объединить отдельные AI-генерации в полноценный проект — от постановки задачи и работы с ограничениями до готового результата."}, {"id": "edu-1150", "v": "edu", "s": "11:50", "e": "12:00", "t": "Открытие секции", "k": "service", "sp": [], "d": ""}, {"id": "career-1150", "v": "career", "s": "11:50", "e": "12:00", "t": "Открытие секции", "k": "service", "sp": [], "d": ""}, {"id": "career-1200", "v": "career", "s": "12:00", "e": "12:30", "t": "Трансформация эго и команды: путь дизайн-лида", "k": "talk", "sp": [{"name": "Александра Спиридонова", "role": "Дизайн-лид в «Т-Банке»"}], "d": "Переход от рядового дизайнера в лида не происходит мнгновенно — это длинный путь, в котором меняются не только зоны ответственности, но и мышление и отношение к процессам.\nАлександра разберёт пять этапов этой трансформации:\n— Awakening — осознать свою новую роль, определить её ценность для бизнеса;\n— Transformation — научиться мыслить стратегически, работать с метриками и принимать решения с учётом бизнес-задач;\n— Harmony — собрать команду и создать условия для профессионального роста каждого;\n— Tuning — выстроить процессы, которые обеспечат стабильное качество дизайна;\n— Mindscape — закрепить изменения, продолжать развиваться и не потерять себя в роли руководителя.\nПриходите, чтобы разобраться, как перейти от сильного исполнителя к лидеру, которому будет доверять команда и бизнес.\nДаже если вы пока только задумываетесь о руководящей роли, доклад поможет понять, к чему готовиться и какие навыки развивать уже сейчас."}, {"id": "cp-1200", "v": "cp", "s": "12:00", "e": "13:30", "t": "Мастермайнд от CreativePeople", "k": "play", "sp": [], "d": "Соберём дизайнеров и спикеров фестиваля на встречу, где каждый приходит со своим вопросом и помогает другим разобраться с их задачами.\nВ каждой сессии — четыре круга. В каждом кругу — четыре участника и один эксперт. За полтора часа все успеют рассказать о своей ситуации, послушать советы и поделиться опытом. Кто знает, может, человек рядом уже проходил через что-то похожее.\nНа сессии 16 мест. Регистрироваться не нужно, просто выбирайте удобное время и приходите с вопросом, который давно хочется обсудить."}, {"id": "edu-1200", "v": "edu", "s": "12:00", "e": "12:30", "t": "Игра. Незаменимый навык дизайнера, лекарство от выгорания, и главная тайна успешного портфолио", "k": "talk", "sp": [{"name": "Екатерина Слободская", "role": "Креативный директор BBDO Branding, куратор и автор образовательных программ «Британской высшей школы дизайна»"}], "d": "Катя расскажет, как игровой подход помогает находить неожиданные решения в привычных задачах, зачем дизайн-студии подкидывают монетку и при чём здесь романтики.\nВ ходе доклада узнаете:\n— Как с помощью игры выйти из творческого блока, справиться со страхом чужой оценки и снова получать удовольствие от работы;\n— Зачем делать «бесполезные» проекты и как из графических экспериментов под любимый трек вырастает коммерчески успешное портфолио;\n— В чём ценность «дурацких» идей;\n— Можно ли научить играть и с чего начать, если хочется попробовать самому.\nПриходите, чтобы взглянуть на игру как на полноценный профессиональный навык, который особенно важно не потерять в эпоху нейросетей."}, {"id": "multi-1200", "v": "multi", "s": "12:00", "e": "13:00", "t": "НИИ Креатива", "k": "play", "sp": [{"name": "Сергей Соловьёв", "role": ""}], "d": "Практика для тех, кто хочет мыслить шире привычных решений. Упражнения на ассоциативное мышление, вариативность, скорость генерации идей и командную работу. Будем экспериментировать, ошибаться, комбинировать и искать неожиданные ходы — всё, что помогает выходить из творческого ступора."}, {"id": "main-1220", "v": "main", "s": "12:20", "e": "12:55", "t": "Конец дизайна. Начало всего остального", "k": "talk", "sp": [{"name": "Виктор Рындин", "role": "Сооснователь Dprofile и CEO Wemakefab"}], "d": "Пока одни пытаются спасти свою профессию, другие уже осваивают рынки, которых ещё вчера не существовало. Кто потеряет работу, кто станет зарабатывать больше и почему мы, возможно, стоим на пороге самого большого передела креативного рынка?\nО чём поговорим:\n— Я боюсь. Почему мы все боимся оказаться ненужными в новой экономике?\n— Это уже было. Что история знает о нашем будущем, чего не знаем мы?\n— Миллионы задач, которых ещё не существует. Где спрятан следующий большой рынок?\n— Если создавать сможет каждый, кто будет зарабатывать? Новая иерархия креативной индустрии;\n— За пределами дизайна. Каким станет Dprofile и почему будущее платформы гораздо масштабнее её настоящего?\nВиктор представит свой взгляд на будущее индустрии, предложит разобраться в природе наших страхов и покажет, почему конец привычного нам дизайна может стать началом гораздо более масштабной истории."}, {"id": "phyg-1230", "v": "phyg", "s": "12:30", "e": "14:00", "t": "Яркие коммерческие ролики с ИИ", "k": "play", "sp": [{"name": "Андрей Сергунин", "role": "Креативный директор «ЦЕХ»"}], "d": "Разберётесь в процессе создания коммерческих роликов в нейросетях. От идеи до озвучки."}, {"id": "edu-1230", "v": "edu", "s": "12:30", "e": "13:00", "t": "От инструментов к мышлению: в чём суперсила и актуальность дизайнера сегодня", "k": "talk", "sp": [{"name": "Антон Командин", "role": "Веб-дизайнер, арт-директор, преподаватель в «Школе Тильды» и амбассадор Tilda Publishing"}], "d": "Антон объединит опыт практикующего дизайнера и преподавателя, чтобы поговорить о том, что мешает двигаться вперёд и как учиться так, чтобы новые знания работали в реальных проектах.\nВы узнаете:\n— Почему владение инструментами и количество пройденных курсов не определяют профессиональный уровень;\n— Какие навыки сохраняют ценность, даже когда инструменты меняются;\n— Как превращать проекты, ошибки и обратную связь в профессиональный рост;\n— Какие методы помогают самостоятельно учиться и развиваться в профессии.\nБудет полезно тем, кто осваивает дизайн, ищет следующую точку роста или помогает расти другим.\nПриходите узнать, как выйти за рамки привычных инструментов и находить собственные решения с помощью мышления."}, {"id": "career-1230", "v": "career", "s": "12:30", "e": "13:00", "t": "Все концепты попадают в стол", "k": "talk", "sp": [{"name": "Евгений Семенов", "role": "Руководитель дизайн-системы «ВТБ Онлайн»"}], "d": "Здесь не будет продуктовых подходов или секретов, как стать креативным. Евгений расскажет, почему даже сильные идеи не всегда доходят до реализации. Ведь концепт нужно проработать, убедительно представить, а иногда всего один фактор способен перечеркнуть усилия.О чём поговорим:— Почему хорошей идеи недостаточно, чтобы концепт реализовали;— Definition of success: что определяет успех концепта и что нужно, чтобы он состоялся;— Почему концепт, отправленный «в стол» — не обязательно означает провал и как это использовать в будущем.Приходите узнать, как увеличить шансы увидеть задуманное в проде, особенно в условиях распределенной разработки, и почему нереализованные концепты не приговор, а дополнительный шанс для будущих подходов."}, {"id": "multi-1300", "v": "multi", "s": "13:00", "e": "14:00", "t": "Исповедь по-хардкору", "k": "play", "sp": [{"name": "Богдан Астафуров", "role": ""}], "d": "Открытый микрофон в формате стендапа, где делимся самыми жёсткими историями из рабочей практики. Украденный дизайн, странные правки, провальные проекты, клиенты, которые не заплатили, и другие профессиональные травмы.\nЗдесь все всё понимают, поэтому можно выдохнуть, посмеяться над пережитым и отпустить ситуацию. На выступление каждого участника — 5–7 минут. Лучшую историю выберет зал, а её автор получит путёвку на шестую смену «Мультибрендинга»!"}, {"id": "foyer-1330", "v": "foyer", "s": "13:30", "e": "14:30", "t": "ДИЗ КВИЗ", "k": "play", "sp": [], "d": "Коллективная проверка дизайн-эрудиции. Собираемся в команды, отвечаем на забавные вопросы викторины и выясняем, кому достанутся призы. Количество мест ограничено!\n→ Регистрация на квиз"}, {"id": "edu-1330", "v": "edu", "s": "13:30", "e": "14:00", "t": "Homo Claudius: эволюция дизайнера", "k": "talk", "sp": [{"name": "Александр Сучков", "role": "Основатель студии и школы Perasperadastra"}], "d": "ИИ уже рисует макеты, пишет тексты и собирает презентации. Вместе с Александром разберём, каким будет дизайнер в 2027 году и кто из нас останется без работы.\nВы узнаете:\n— Какие задачи уже можно отдать машинам;\n— Где начинается зона ответственности дизайнера;\n— Какие дизайнеры останутся без работы, а кто её получит;\n— За что дизайнеров будут ценить дальше.\nБудет полезно начинающим и практикующим дизайнерам, арт-директорам и всем, кому тревожно из-за ИИ.\nПриходите за взглядом изнутри, а не пересказом новостей. И за пониманием того, что делать уже сейчас, чтобы уверенно расти в профессии в 2027 году."}, {"id": "career-1330", "v": "career", "s": "13:30", "e": "14:00", "t": "Уроборос дизайна, бегство от смысла", "k": "talk", "sp": [{"name": "Ян Зарецкий", "role": "Руководитель продуктового дизайна в «МТС»"}], "d": "Приходите разобраться, как сохранить профессиональную идентичность в эпоху ИИ-агентов, какую роль сегодня играет дизайнер, какие навыки стоит развивать и почему фундаментальные знания остаются актуальными.\nВместе с Яном поразмышляем о цикличности в профессии: — Как изменились требования к дизайнеру: что повторяется, а что появилось нового; — Где заканчивается дизайн и начинается менеджмент и почему эти роли всё чаще пересекаются; — Как работает навигация в мире, где каждый — дизайнер и одновременно критик; — Зачем и как изучать новые инструменты, если всё делают ИИ-агенты; — Почему «всё сделано по тз» — оправдание для слабых, на что ориентироваться современному дизайнеру."}, {"id": "cp-1345", "v": "cp", "s": "13:45", "e": "14:45", "t": "Паблик-толк: «Вроде дизайнер»", "k": "disc", "sp": [{"name": "Павел Баранов", "role": "дизайнер CreativePeople"}, {"name": "Алина Васильева", "role": "Дизайнер Depot"}], "d": "Джун → мидл → синьор → арт-директор. А если хочется в другую сторону?\nВ продукт, стратегию, технологии — или вообще придумать себе роль, для которой пока нет названия. Вы всё ещё дизайнер? И как понять, что растёте, если следующая ступенька вас совсем не привлекает?\nЭксперты обсудят:\n— Что делает нас дизайнерами: навыки, мышление, должность или сама работа?\n— Как расти, если становиться арт-директором или открывать студию не хочется?\n— Как понять, что вы хороший специалист, когда внутренний критик с этим не согласен?\n— Что осваивать дальше, когда AI уже стал частью профессии, а плана на пять лет нет?"}, {"id": "multi-1400", "v": "multi", "s": "14:00", "e": "15:00", "t": "Рок-н-рольные истории", "k": "play", "sp": [], "d": "Разговоры о закулисье креативной индустрии: неожиданные повороты проектов, профессиональные приключения, смелые решения и истории, которые случаются только в нашей работе. Посмотрим на брендинг и креатив с рок-н-рольной стороны."}, {"id": "career-1400", "v": "career", "s": "14:00", "e": "14:30", "t": "Как быть дизайнером, когда парадигма сдвигается… опять…", "k": "talk", "sp": [{"name": "Михаил Пономаренко", "role": "Дизайн-директор hh.ru"}], "d": "Новые инструменты меняют привычные процессы, горизонт планирования сокращается, а вместе с ним меняются требования к специалистам. Как адаптироваться, на что опираться в работе и куда двигаться дальше?\nОб этом поговорим с Михаилом:\n— Почему паника вокруг новых инструментов не поможет;\n— Почему дизайн и макет — разные вещи, и где теперь находится настоящая ценность дизайнера;\n— Новая ответственность: зачем дизайнеру уметь аргументировать разницу между хорошими и плохими решениями;\n— Что нужно делать дизайнеру, если руками делать уже ничего не надо;\n— Как строить карьеру и выбирать компетенции, когда горизонт планирования сжался до одного месяца;\n— Куда деть ностальгию по ремеслу и работе руками.\nТема будет полезна дизайнерам, арт-директорам и руководителям студий, которые чувствуют, как меняются правила игры.\nПриходите обсудить, как адаптироваться к новой реальности, пересобрать свой подход к работе и разобраться, как профессия дизайнера трансформировалась за последние годы."}, {"id": "phyg-1400", "v": "phyg", "s": "14:00", "e": "15:30", "t": "«Сгенерировать может каждый. Сделать узнаваемо — вот задача»", "k": "play", "sp": [{"name": "Егор Пермяков", "role": "«ДОМ Ленты» (ОБИ)"}], "d": "Узнаете, как небольшой команде перейти от хаотичной генерации к визуально целостному и узнаваемому дизайну."}, {"id": "edu-1400", "v": "edu", "s": "14:00", "e": "14:30", "t": "От эксперта к преподавателю: 5 навыков, которые помогают учить других", "k": "talk", "sp": [{"name": "Лия Альмухамедова", "role": "Мультидизайнер, амбассадор Tilda Publishing, основательница образовательного проекта dzendesign и комьюнити dzenunity"}], "d": "Можно годами накапливать опыт, разбираться в сложных задачах и находить решения, но объяснить всё это другому человеку оказывается задачей со звёздочкой. На основе опыта создания и развития образовательных продуктов Лия раскроет пять ключевых компетенций преподавателя — от объяснения сложного до проектирования практики и обратной связи.\nВы узнаете:\n— Почему экспертность в своей области не гарантирует умения обучать других;\n— Как меняется роль эксперта, когда его задача — не просто поделиться знаниями, а помочь другому освоить навык;\n— Что отличает обучение, которое даёт реальные результаты, от простого потребления информации;\n— Как опыт преподавания меняет взгляд на собственную профессию и экспертность.\nДоклад будет полезен дизайнерам, которые хотят делиться опытом, экспертам, которые задумываются о собственных образовательных продуктах, а также арт-директорам, менторам и руководителям, которые помогают расти коллегам.\nПриходите, чтобы научиться превращать свой опыт в знания и навыки, которые действительно помогают другим расти!"}, {"id": "main-1405", "v": "main", "s": "14:05", "e": "14:40", "t": "Редизайн без бренд-платформы", "k": "talk", "sp": [{"name": "Константин Замуренко", "role": "Дизайн-директор «ВКонтакте», «VK Видео» и «VK Музыка»"}], "d": "Обычно работу над айдентикой начинают с бренд-платформы: сначала смысл и визуальные принципы, затем брендбук и внедрение в продукт. Но что, если выстроить этот процесс в обратном порядке и начать с самого продукта?\nКонстантин расскажет:\n— Почему айдентика из брендбука не всегда хорошо работает в реальном продукте;\n— Как определить цели редизайна и понять, может ли продуктовая стратегия стать основой визуального языка;\n— Как постепенно развивать визуальный язык: примерять идеи на экранах, проверять их на прототипах и на основе этого дорабатывать дизайн-систему;\n— Как неожиданные детали при сборке макета могут стать частью визуального языка и что можно заметить только в работающем интерфейсе;\n— Как спланировать работу с расчётом на запуск и какую роль в этом процессе играет брендбук.\nДоклад будет полезен продуктовым- и бренд-дизайнерам, арт-директорам и дизайн-лидам в агентствах и инхаусе. Особенно тем, кто ищет способ связать продуктовую стратегию с визуальным языком бренда.\nПриходите узнать, как этот подход реализовали при создании нового дизайна «ВКонтакте» и «VK Видео»: от первых экспериментов в интерфейсах до формирования визуального языка и дизайн-системы."}, {"id": "edu-1430", "v": "edu", "s": "14:30", "e": "15:00", "t": "Человеческий фактор: зачем дизайну и образованию люди в эпоху искусственного интеллекта", "k": "talk", "sp": [{"name": "Полина Конкина", "role": "Руководитель отдела продукта Bang Bang Education"}], "d": "Нейросеть составит учебный план, объяснит композицию и даже разберёт ошибки в макете. Так зачем теперь идти в дизайн-школу? Вместе с Полиной разберёмся, как искусственный интеллект меняет не только профессию дизайнера, но и само представление об образовании.\nВы узнаете:\n— Чему может научить преподаватель, чего не даст ИИ;\n— Почему образование — это больше, чем передача знаний;\n— Как коллеги, наставники и профессиональное окружение влияют на наш рост.\nТакже поговорим о том почему люди по-прежнему нужны друг другу, чтобы учиться, создавать и развиваться. И главное — что стоит доверить нейросетям, а ради чего по-прежнему важно учиться у людей и вместе с ними.\nБудет интересно начинающим и практикующим дизайнерам, преподавателям, руководителям команд и всем, кто задумывается о будущем креативных профессий."}, {"id": "main-1440", "v": "main", "s": "14:40", "e": "15:15", "t": "Когда люди действительно важнее процессов", "k": "talk", "sp": [{"name": "Алина Ермакова", "role": "Дизайн-директор розницы «ВТБ»"}], "d": "Доклад будет полезен тем, кому приходится адаптироваться к изменениям бизнеса и рынка, пересматривать привычные подходы к работе и справляться с растущей нагрузкой. А также тем, кто в условиях большой ответственности хочет сохранить возможность творить, экспериментировать и принимать смелые решения.\nАлина расскажет о том, как строила команду дизайна в новом банке:\n— На каких принципах строить команду, когда борешься за качество и централизацию;\n— Почему от некоторых управленческих принципов приходится отказываться;\n— Во что действительно стоит вкладываться, чтобы сформировать сплочённую команду;\n— Как сохранять человеческий подход в условиях происходящего на рынке.\nПриходите, чтобы взглянуть на управление дизайн-командой не только с точки зрения эффективности процессов, но и с позиции людей, которые за ними стоят."}, {"id": "edu-1500", "v": "edu", "s": "15:00", "e": "16:00", "t": "Lifelong Learning: чему учиться дизайнеру, чтобы оставаться востребованным", "k": "disc", "sp": [{"name": "Дима Краснов", "role": "модератор; Студия the wak, куратор программ Графический дизайн: Базовый и Продвинутый курс БВШД"}, {"name": "Катя Тюхай", "role": "Т-банк, куратор программы ДПО UX/UI БВШД"}, {"name": "Оля Кутовая", "role": "Студия Dotorg, преподаватель БВШД"}, {"name": "Артём Казаков", "role": "Студия Рinkman, куратор программы «Вайбкодинг» БВШД"}, {"name": "Аня Мазина", "role": "1:30 Studio, куратор программы «Основы Моушн дизайна» БВШД"}, {"name": "Саша Никифоров", "role": "Агенство Sensesay, куратор курса «Бренд как система» БВШД"}], "d": "Дизайн меняется быстрее, чем успевают обновляться учебные программы. Появляются новые инструменты, технологии и направления, меняются задачи и ожидания индустрии. То, что вчера было дополнительным преимуществом, сегодня становится частью профессии.\nКак дизайнеру не потеряться в этом потоке изменений? Что важнее: фундаментальные знания или владение новыми технологиями? Нужно ли выходить за пределы своей специализации, осваивать смежные дисциплины и постоянно пересматривать собственный подход к работе?\nНа дискуссии поговорим о непрерывном обучении как части профессионального развития дизайнера: от истории и визуальной культуры до AI, вайбкодинга и междисциплинарного мышления."}, {"id": "foyer-1500", "v": "foyer", "s": "15:00", "e": "16:00", "t": "Шоу «ФАК» с Курсор.agency", "k": "play", "sp": [], "d": "Групповая юмористическая терапия: эксперты разбирают проблемы гостей из зала и предлагают неожиданные, смешные, а иногда даже рабочие решения"}, {"id": "cp-1500", "v": "cp", "s": "15:00", "e": "16:30", "t": "Мастермайнд от CreativePeople", "k": "play", "sp": [], "d": "Соберём дизайнеров и спикеров фестиваля на встречу, где каждый приходит со своим вопросом и помогает другим разобраться с их задачами.\nВ каждой сессии — четыре круга. В каждом кругу — четыре участника и один эксперт. За полтора часа все успеют рассказать о своей ситуации, послушать советы и поделиться опытом. Кто знает, может, человек рядом уже проходил через что-то похожее.\nНа сессии 16 мест. Регистрироваться не нужно, просто выбирайте удобное время и приходите с вопросом, который давно хочется обсудить."}, {"id": "career-1500", "v": "career", "s": "15:00", "e": "16:00", "t": "Почему дизайнеров много, а нанять некого?", "k": "disc", "sp": [{"name": "Антон Командин", "role": "модератор; Веб-дизайнер, арт-директор, преподаватель в «Школе Тильды» и амбассадор Tilda Publishing"}, {"name": "Никита Обухов", "role": "Основатель платформы Tilda Publishing"}, {"name": "Юрий Лебедев", "role": "Руководитель дизайна коммуникаций Самоката"}, {"name": "Александра Спиридонова", "role": "Дизайн-лид в «Т-Банке»"}, {"name": "Алексей Ларионов", "role": "Дизайн-лид в Tilda Publishing"}, {"name": "Егор Грачев", "role": "Директор по развитию Wemakefab"}, {"name": "Александр Сучков", "role": "Основатель студии и школы Perasperadastra"}], "d": "Поговорим, что мешает сильным кандидатам попадать в классные команды, а компаниям — находить дизайнеров с подходящим набором навыков.\nЭксперты обсудят:\n— От чего на самом деле зависит найм в крупных компаниях;\n— Почему сильные дизайнеры теряются среди сотен резюме;\n— Как хорошие вакансии остаются незамеченными;\n— Почему агентский опыт не всегда подходит продуктовым компаниям;\n— Что делать джунам в эпоху ИИ."}, {"id": "multi-1530", "v": "multi", "s": "15:30", "e": "16:20", "t": "Планёрка", "k": "play", "sp": [{"name": "Александр Лагута", "role": "Сооснователь Dprofile, руководитель менторского клуба «Плюс к уровню»"}], "d": "Шоу, где обсудим то, что волнует каждого, кто работает в креативной индустрии: — Что происходит с рынком дизайна и креатива? — Где сегодня искать вдохновение и новые идеи? — Как находить заказчиков и выстраивать с ними отношения? — Как меняются требования клиентов и что будет востребовано завтра? Честный разговор о рынке, профессии и возможностях — с человеком, который хорошо знает индустрию изнутри."}, {"id": "phyg-1530", "v": "phyg", "s": "15:30", "e": "16:30", "t": "«Исходники не найдены»: как продолжить работу с айдентикой, если 3D-исходники потерялись, и как ИИ помогает собрать стиль заново.", "k": "play", "sp": [{"name": "Алина Васильева", "role": "Дизайнер Depot"}], "d": "Научитесь восстанавливать айдентику бренда с помощью ИИ, если 3D-исходники потерялись"}, {"id": "career-1600", "v": "career", "s": "16:00", "e": "17:00", "t": "Награждение выпускников «Плюс к уровню»", "k": "special", "sp": [], "d": ""}, {"id": "multi-1620", "v": "multi", "s": "16:20", "e": "16:30", "t": "Презентация «Мультибрендинга» и большой розыгрыш", "k": "play", "sp": [], "d": "Расскажем, что такое международный креативный форум «Мультибрендинг», как проходят наши смены и почему к нам приезжают специалисты из разных городов и стран. А затем разыграем путёвку на шестую смену с проживанием!"}, {"id": "phyg-1630", "v": "phyg", "s": "16:30", "e": "17:00", "t": "Хайповый контент для соцсетей с ИИ: форматы, которые цепляют, и как делать их на потоке.", "k": "play", "sp": [{"name": "Анастасия Рослова", "role": "Phygital+"}], "d": "Узнаете как создавать цепляющий контент для соцсетей с помощью ИИ и масштабировать его производство."}, {"id": "main-1700", "v": "main", "s": "17:00", "e": "17:10", "t": "Открытие премии Dprofile Award 2026", "k": "special", "sp": [], "d": ""}, {"id": "main-1710", "v": "main", "s": "17:10", "e": "20:00", "t": "Церемония награждения Dprofile Award 2026", "k": "special", "sp": [], "d": ""}, {"id": "foyer-2000", "v": "foyer", "s": "20:00", "e": "21:00", "t": "Закрытие фестиваля", "k": "special", "sp": [], "d": "Нетворкинг, DJ и игристое"}, {"id": "merch-1200", "v": "merch", "s": "12:00", "e": "16:00", "t": "Мастерская мерча: CD-диски, крафт, авоськи, шелкография", "k": "play", "sp": [{"name": "Кастомизация CD-дисков", "role": "от «Макулатуры»"}, {"name": "Крафт-станция", "role": "от Depot"}, {"name": "Мастер-класс по шелкографии", "role": "от «Щёлочь»"}, {"name": "Плетение авосек", "role": "от «ВТБ»"}], "d": "Четыре станции работают параллельно весь день в Лектории 2 (2 этаж) — можно зайти в любом окне."}, {"id": "main-1255", "v": "main", "s": "12:55", "e": "14:05", "t": "Перерыв", "k": "break", "sp": [], "d": ""}, {"id": "main-1515", "v": "main", "s": "15:15", "e": "17:00", "t": "Перерыв", "k": "break", "sp": [], "d": ""}, {"id": "edu-1300", "v": "edu", "s": "13:00", "e": "13:30", "t": "Перерыв", "k": "break", "sp": [], "d": ""}, {"id": "career-1300", "v": "career", "s": "13:00", "e": "13:30", "t": "Перерыв", "k": "break", "sp": [], "d": ""}];
+
 const toMin = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
 const EV = RAW.map(r=>({id:r.id, venue:r.v, start:r.s, end:r.e, startMin:toMin(r.s), endMin:toMin(r.e),
   title:r.t, kind:r.k, speakers:r.sp, desc:r.d, place:r.id==='foyer-2000'?'Фойе, 2 этаж':null}));
 const V = {}; VENUES.forEach(v=>V[v.id]=v);
-const VCOLOR = id => `var(--line-2)`;
 const byId = {}; EV.forEach(e=>byId[e.id]=e);
-const CONTENT = EV.filter(e=>e.kind!=='break' && e.kind!=='service');
+const PICKABLE = e => e.kind!=='break';
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const plural = (n, one, few, many) => { const a=n%10, b=n%100; return n+' '+(a===1&&b!==11?one:(a>=2&&a<=4&&(b<12||b>14)?few:many)); };
+const plural = (n,a,b,c) => { const x=n%10, y=n%100; return n+' '+(x===1&&y!==11?a:(x>=2&&x<=4&&(y<12||y>14)?b:c)); };
 const hhmm = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const vlabel = v => v.name + (v.by ? ' '+v.by : '');
+const placeOf = e => e.place || V[e.venue].place;
+const narrow = () => window.innerWidth < 900;
 
-const T0=600, T1=1260, PAD=14;
-const narrow = () => window.innerWidth < 700;
-const state = { view: narrow() ? 'list' : 'grid', q:'', venues:new Set(), breaks:false, onlyPlan:false, plan:new Set() };
+/* спикеры: всё, кроме станций мастерской */
+const SPK = new Map();
+EV.forEach(e=>{ if(e.venue==='merch') return; e.speakers.forEach(s=>{
+  if(!SPK.has(s.name)) SPK.set(s.name,{name:s.name, roles:[], events:[]});
+  const r=SPK.get(s.name); const role=s.role.replace(/^модератор;\s*/,'');
+  if(role && !r.roles.includes(role)) r.roles.push(role); r.events.push(e.id);
+});});
+const SPEAKERS = [...SPK.values()].sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+const initials = n => n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
-/* ---------- план: db, если доступна, иначе localStorage ---------- */
-const LS='dprofile-2026-plan-v2';
+const VIEWS = {list:'Программа', grid:'Сетка залов', speakers:'Спикеры', plan:'Мой план'};
+const state = { view:'list', q:'', venues:new Set(), plan:new Set(), remind:true, lead:10 };
+const startHash = location.hash.slice(1); if(VIEWS[startHash]) state.view = startHash;
+
+/* ---------- хранение ---------- */
+const LS='dprofile-2026-plan-v2', LSR='dprofile-2026-remind';
 let dbDoc=null, writing=false;
-try{ const raw=localStorage.getItem(LS); if(raw) JSON.parse(raw).forEach(id=>{ if(byId[id] && byId[id].kind!=='break') state.plan.add(id); }); }catch(e){}
+try{ const raw=localStorage.getItem(LS); if(raw) JSON.parse(raw).forEach(id=>{ if(byId[id]&&PICKABLE(byId[id])) state.plan.add(id); }); }catch(e){}
+try{ const r=JSON.parse(localStorage.getItem(LSR)||'null'); if(r){ state.remind=!!r.on; state.lead=r.lead||10; } }catch(e){}
 function savePlan(){
   const ids=[...state.plan];
   try{ localStorage.setItem(LS, JSON.stringify(ids)); }catch(e){}
   if(dbDoc){ writing=true; dbDoc.set({ids, updated:Date.now()}).catch(()=>{}).finally(()=>{writing=false;}); }
 }
-function docIds(snap){
-  const body = snap && snap.exists ? snap.data() : null;
-  return body && Array.isArray(body.ids) ? body.ids.filter(id=>byId[id] && byId[id].kind!=='break') : null;
-}
+function saveRemind(){ try{ localStorage.setItem(LSR, JSON.stringify({on:state.remind, lead:state.lead})); }catch(e){} }
+const docIds = snap => { const b=snap&&snap.exists?snap.data():null; return b&&Array.isArray(b.ids)?b.ids.filter(id=>byId[id]&&PICKABLE(byId[id])):null; };
 (async()=>{
   const db = await (window.claude?.use?.('db') ?? Promise.resolve(null));
   if(!db) return;
   try{
     dbDoc = db.doc('plan/main');
     const ids = docIds(await dbDoc.get());
-    if(ids){
-      const merged = new Set([...state.plan, ...ids]);
-      const needsWrite = merged.size !== ids.length;
-      state.plan = merged;
-      if(needsWrite) savePlan(); else { try{ localStorage.setItem(LS, JSON.stringify([...merged])); }catch(e){} }
-      render();
-    } else if(state.plan.size){ savePlan(); }
-    dbDoc.onSnapshot(snap=>{
-      if(writing) return;
-      const live = docIds(snap); if(!live) return;
-      state.plan = new Set(live);
-      try{ localStorage.setItem(LS, JSON.stringify(live)); }catch(e){}
-      render();
-    }, ()=>{});
+    if(ids){ const merged=new Set([...state.plan,...ids]); const need=merged.size!==ids.length; state.plan=merged;
+      if(need) savePlan(); else { try{ localStorage.setItem(LS, JSON.stringify([...merged])); }catch(e){} } render(); }
+    else if(state.plan.size) savePlan();
+    dbDoc.onSnapshot(snap=>{ if(writing) return; const live=docIds(snap); if(!live) return;
+      state.plan=new Set(live); try{ localStorage.setItem(LS, JSON.stringify(live)); }catch(e){} render(); }, ()=>{});
   }catch(e){ dbDoc=null; }
 })();
 
-function nowMin(){
-  const d=new Date();
-  const today = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  if(today!==FEST.date) return null;
-  const m=d.getHours()*60+d.getMinutes();
-  return (m>=T0 && m<=T1) ? m : null;
-}
+/* ---------- время ---------- */
+/* время всегда московское, где бы ни был телефон */
+function msk(){ return new Date(Date.now()+3*3600e3); }
+function nowMin(){ const d=msk(); const day=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+  return day===FEST.date ? d.getUTCHours()*60+d.getUTCMinutes() : null; }
 
+/* ---------- фильтры ---------- */
 function matches(e){
-  if(!state.breaks && e.kind==='break') return false;
-  if(state.onlyPlan && !state.plan.has(e.id)) return false;
+  if(e.kind==='break') return false;
   if(state.venues.size && !state.venues.has(e.venue)) return false;
-  if(state.q){
-    const q=state.q.toLowerCase();
-    const hay=(e.title+' '+vlabel(V[e.venue])+' '+e.desc+' '+e.speakers.map(s=>s.name+' '+s.role).join(' ')).toLowerCase();
-    if(!hay.includes(q)) return false;
-  }
+  if(state.q){ const q=state.q.toLowerCase();
+    const hay=(e.title+' '+V[e.venue].name+' '+placeOf(e)+' '+e.desc+' '+e.speakers.map(s=>s.name+' '+s.role).join(' ')).toLowerCase();
+    if(!hay.includes(q)) return false; }
   return true;
 }
-const filtering = () => state.q || state.venues.size || state.onlyPlan;
-
-function header(){
-  const speakers = new Set(EV.filter(e=>e.venue!=='merch').flatMap(e=>e.speakers.map(s=>s.name))).size;
-  document.getElementById('subline').innerHTML = narrow()
-    ? `${plural(CONTENT.length,'событие','события','событий')} в ${VENUES.length} залах. Добавляйте «+» — план соберётся во вкладке «Мой план».`
-    : `${plural(CONTENT.length,'событие','события','событий')} в ${VENUES.length} залах параллельно. Добавляйте «+» то, что хотите, — план соберётся во вкладке «Мой план» и предупредит о накладках.`;
-  document.getElementById('counts').innerHTML =
-    [[CONTENT.length,'событий'],[VENUES.length,'залов'],[speakers,'спикеров']]
-    .map(([n,l])=>`<div class="count"><span class="n mono">${n}</span><span class="l">${l}</span></div>`).join('');
-  document.getElementById('footnote').innerHTML =
-    `Источники: официальная программа фестиваля — <a href="${FEST.site}" target="_blank" rel="noopener">dprofile.ru/award</a>; `+
-    `официальное приложение DPFA 2026 от 2DO — <a href="https://dpfa2026.2do.agency/?tab=program" target="_blank" rel="noopener">dpfa2026.2do.agency</a> (залы, этажи, время, описания, карта площадки). `+
-    `Новости — <a href="${FEST.tg}" target="_blank" rel="noopener">t.me/dprofilefest</a>. Это неофициальная сборка для себя: организаторы могут менять программу, сверяйтесь на месте.`;
+function filterLine(){
+  const el=document.getElementById('filterLine');
+  el.innerHTML = state.venues.size && state.view!=='plan'
+    ? `<button class="pill" id="clearVenues">Залы: <b>${[...state.venues].map(id=>esc(V[id].name)).join(', ')}</b> ✕</button>` : '';
+  const b=document.getElementById('clearVenues'); if(b) b.onclick=()=>{ state.venues.clear(); render(); };
 }
 
-function controls(){
-  document.getElementById('venueChips').innerHTML = VENUES.map(v=>
-    `<button class="chip" data-venue="${v.id}" style="--v:${VCOLOR(v.id)}" aria-pressed="${state.venues.has(v.id)}"><span class="dot"></span>${esc(v.name)}</button>`).join('');
-  document.getElementById('planBadge').textContent = state.plan.size;
+/* ---------- элементы ---------- */
+function itemHTML(e, nm){
+  const picked=state.plan.has(e.id), past = nm!==null && e.endMin<=nm;
+  const sp = e.speakers.length ? `<div class="sp">${e.speakers.slice(0,2).map(s=>`<b>${esc(s.name)}</b>`).join(', ')}${e.speakers.length>2?` и ещё ${e.speakers.length-2}`:''}</div>` : '';
+  return `<div class="item${picked?' picked':''}${past?' past':''}">
+    <button class="item__body" data-ev="${e.id}">
+      <div class="meta"><span class="vn">${esc(V[e.venue].name)}</span><span>${e.start}–${e.end}</span><span>${esc(placeOf(e))}</span></div>
+      <h3>${esc(e.title)}</h3>${sp}
+    </button>
+    <button class="add" data-pick="${e.id}" aria-label="${picked?'Убрать из плана':'Добавить в план'}" aria-pressed="${picked}">${picked?'★':'+'}</button>
+  </div>`;
 }
-
-/* раскладка пересекающихся событий внутри одного зала по дорожкам */
-function lanes(evs){
-  const out=new Map(); let cluster=[], end=-1;
-  const flush=()=>{
-    const laneEnd=[];
-    cluster.forEach(e=>{ let i=laneEnd.findIndex(x=>x<=e.startMin); if(i<0){ i=laneEnd.length; laneEnd.push(0);} laneEnd[i]=e.endMin; out.set(e.id,{i}); });
-    cluster.forEach(e=>out.get(e.id).n=laneEnd.length);
-    cluster=[];
-  };
-  [...evs].sort((a,b)=>a.startMin-b.startMin || (b.endMin-b.startMin)-(a.endMin-a.startMin)).forEach(e=>{
-    if(cluster.length && e.startMin>=end) flush();
-    cluster.push(e); end=Math.max(cluster.length>1?end:0,e.endMin);
-  });
-  if(cluster.length) flush();
-  return out;
-}
-
-function renderGrid(){
-  const PPM = narrow() ? 3.2 : 2.6;
-  const cols = VENUES.filter(v=>!state.venues.size || state.venues.has(v.id));
-  const tpl = `${narrow()?50:70}px ` + cols.map(v=>`minmax(${Math.round((narrow()?165:150)*(v.w||1))}px,${v.w||1}fr)`).join(' ');
-  const H = (T1-T0)*PPM + PAD*2;
-  let lines='';
-  for(let m=T0;m<=T1;m+=30) lines += `<div class="hourline${m%60?' half':''}" style="top:${(m-T0)*PPM+PAD}px"></div>`;
-  let ruler='';
-  for(let m=T0;m<=T1;m+=60) ruler += `<div class="hourlab mono" style="top:${(m-T0)*PPM+PAD}px">${hhmm(m)}</div>`;
-  const nm=nowMin();
-  const now = nm!==null ? `<div class="nowline" style="top:${(nm-T0)*PPM+PAD}px"></div>` : '';
-  const body = cols.map(v=>{
-    const evs = EV.filter(e=>e.venue===v.id && (state.breaks || e.kind!=='break'));
-    const L = lanes(evs);
-    return `<div class="gcol" style="--v:${VCOLOR(v.id)}">${lines}` + evs.map(e=>{
-      const top=(e.startMin-T0)*PPM+PAD, h=Math.max(24,(e.endMin-e.startMin)*PPM-4);
-      const ln=L.get(e.id), w=100/ln.n;
-      const pos=`top:${top}px;height:${h}px;left:calc(${ln.i*w}% + 3px);width:calc(${w}% - 6px)`;
-      const dim = filtering() && !matches(e) ? ' dim':'';
-      const cls = `ev${e.kind==='break'?' break':''}${state.plan.has(e.id)?' picked':''}${dim}`;
-      const tag = e.kind==='break' ? 'div' : 'button';
-      const at  = e.kind==='break' ? '' : ` data-ev="${e.id}"`;
-      const nl = Math.max(1, Math.floor((h-11)/15));
-      return `<${tag} class="${cls}"${at} style="${pos}"><span class="ti" style="-webkit-line-clamp:${nl}"><span class="t mono">${e.start}</span>${esc(e.title)}</span></${tag}>`;
-    }).join('') + `</div>`;
-  }).join('');
-  document.getElementById('view-grid').innerHTML = `
-    <div class="gridwrap" id="gridwrap">
-      <div class="gridhead" style="grid-template-columns:${tpl}">
-        <div class="hcell"></div>
-        ${cols.map(v=>`<div class="hcell" style="--v:${VCOLOR(v.id)}"><div class="hname"><span class="dot"></span>${esc(v.name)}</div><div class="hplace">${esc(v.place)}</div></div>`).join('')}
-      </div>
-      <div class="gridbody" style="grid-template-columns:${tpl}; height:${H}px">
-        <div class="gcol ruler">${lines}${ruler}</div>${body}${now}
-      </div>
-    </div>
-    `;
-  if(nm!==null){ document.getElementById('gridwrap').scrollTop=Math.max(0,(nm-T0)*PPM+PAD-140); }
-}
-
-function renderList(){
-  const evs = EV.filter(matches).sort((a,b)=>a.startMin-b.startMin || VENUES.indexOf(V[a.venue])-VENUES.indexOf(V[b.venue]));
-  const el=document.getElementById('view-list');
-  if(!evs.length){ el.innerHTML=`<div class="empty"><h2>Ничего не нашлось</h2><p>Смягчите фильтры или поищите другое слово.</p></div>`; return; }
+function slotsHTML(evs, nm, withNow){
   const slots=[]; let cur=null;
-  evs.forEach(e=>{ if(!cur || cur.t!==e.start){ cur={t:e.start, items:[]}; slots.push(cur);} cur.items.push(e); });
-  el.innerHTML = `<div style="margin-top:6px">` + slots.map(s=>`
-    <div class="slot"><div class="st mono">${s.t}</div><div class="cards">${s.items.map(cardHTML).join('')}</div></div>`).join('') + `</div>`;
-}
-function cardHTML(e){
-  const v=V[e.venue];
-  const sp = e.speakers.length
-    ? `<div class="sp">${e.speakers.slice(0,3).map(s=>`<b>${esc(s.name)}</b>${s.role?' — '+esc(s.role.split(/[,;]/)[0]):''}`).join('<br>')}${e.speakers.length>3?`<br>+ ещё ${e.speakers.length-3}`:''}</div>` : '';
-  const kind = e.kind==='disc'?`<span class="kind">дискуссия</span>`
-             : e.kind==='play'?`<span class="kind">практика</span>`
-             : /Церемония|Открытие премии|Закрытие/.test(e.title)?`<span class="kind special">главное</span>`:'';
-  if(e.kind==='break') return `<div class="card" style="--v:${VCOLOR(e.venue)}"><div class="body"><div class="meta"><span class="vn">${esc(v.name)}</span><span class="mono">${e.start}–${e.end}</span></div><h3 style="font-weight:500;color:var(--ink-3)">${esc(e.title)}</h3></div></div>`;
-  return `<button class="card${state.plan.has(e.id)?' picked':''}" data-ev="${e.id}" style="--v:${VCOLOR(e.venue)}">
-    <div class="body"><div class="meta"><span class="vn">${esc(v.name)}</span>${kind}<span class="mono">${e.start}–${e.end}</span><span>${esc(e.place||v.place)}</span></div>
-      <h3>${esc(e.title)}</h3>${sp}</div>
-    <span class="star" aria-label="${state.plan.has(e.id)?'Убрать из плана':'В план'}">${state.plan.has(e.id)?'✓':'+'}</span>
-  </button>`;
+  evs.forEach(e=>{ if(!cur||cur.t!==e.start){ cur={t:e.start, m:e.startMin, items:[]}; slots.push(cur);} cur.items.push(e); });
+  let nowDone=false;
+  return slots.map(s=>{
+    let mark='';
+    if(withNow && nm!==null && !nowDone && s.m>nm){ nowDone=true; mark=`<div class="nowmark" id="nowMark">Сейчас ${hhmm(nm)}</div>`; }
+    const live = nm!==null && s.items.some(e=>e.startMin<=nm && e.endMin>nm);
+    const past = nm!==null && s.items.every(e=>e.endMin<=nm);
+    return mark+`<div class="slot${past?' past':''}${live?' now':''}"><div class="st">${s.t}</div><div class="items">${s.items.map(e=>itemHTML(e,nm)).join('')}</div></div>`;
+  }).join('');
 }
 
+/* ---------- виды ---------- */
+let scrolledToNow=false;
+function renderList(el){
+  const nm=nowMin();
+  const evs=EV.filter(matches).sort((a,b)=>a.startMin-b.startMin || VENUES.indexOf(V[a.venue])-VENUES.indexOf(V[b.venue]));
+  if(!evs.length){ el.innerHTML=`<div class="empty"><h2>Ничего не нашлось</h2><p>Попробуйте другое слово или сбросьте фильтр залов.</p></div>`; return; }
+  el.innerHTML = slotsHTML(evs, nm, true);
+  if(!scrolledToNow && nm!==null && nm>=evs[0].startMin && !state.q){ scrolledToNow=true; const m=document.getElementById('nowMark'); if(m) m.scrollIntoView({block:'start'}); }
+}
+function renderSpeakers(el){
+  const q=state.q.toLowerCase();
+  const list = SPEAKERS.filter(s=>!q || (s.name+' '+s.roles.join(' ')).toLowerCase().includes(q))
+    .filter(s=>!state.venues.size || s.events.some(id=>state.venues.has(byId[id].venue)));
+  if(!list.length){ el.innerHTML=`<div class="empty"><h2>Никого не нашлось</h2><p>Попробуйте фамилию или компанию.</p></div>`; return; }
+  let L=''; el.innerHTML = `<p class="note" style="margin:8px 0 0">${plural(list.length,'спикер','спикера','спикеров')}. Нажмите на имя, чтобы увидеть выступления и добавить их в план.</p>` + list.map(s=>{
+    const letter=s.name[0].toUpperCase(); const head = letter!==L ? `<div class="letter">${esc(letter)}</div>` : ''; L=letter;
+    const evs=s.events.map(id=>byId[id]).sort((a,b)=>a.startMin-b.startMin);
+    const has=evs.some(e=>state.plan.has(e.id));
+    return head+`<button class="spk${has?' has':''}" data-spk="${esc(s.name)}"><span class="ava">${esc(initials(s.name))}</span>
+      <span class="spk__b"><b>${esc(s.name)}</b><span>${esc(s.roles[0]||'')}</span></span>
+      <span class="spk__t">${evs.map(e=>e.start).join(', ')}</span></button>`;
+  }).join('');
+}
 function picksSorted(){ return [...state.plan].map(id=>byId[id]).filter(Boolean).sort((a,b)=>a.startMin-b.startMin); }
-function renderPlan(){
-  const el=document.getElementById('view-plan');
-  const picks=picksSorted();
-  if(!picks.length){
-    el.innerHTML = `<div class="empty"><h2>План пока пустой</h2><p>Откройте «Сетку залов» или «Списком» и добавляйте «+» то, что цепляет. Здесь всё выстроится по времени, а накладки подсветятся.</p></div>`;
-    return;
-  }
-  const clusters=[]; let cur=null, curEnd=0;
-  picks.forEach(e=>{
-    if(cur && e.startMin < curEnd){ cur.push(e); curEnd=Math.max(curEnd,e.endMin); }
-    else { if(cur) clusters.push(cur); cur=[e]; curEnd=e.endMin; }
-  });
-  if(cur) clusters.push(cur);
-  let html='<div class="plan">';
-  clusters.forEach((group,gi)=>{
-    const first=group[0], prevGroup=clusters[gi-1];
-    if(prevGroup){
-      const prev=prevGroup.reduce((a,b)=>a.endMin>=b.endMin?a:b);
-      const gap=first.startMin-prev.endMin;
-      if(prev.venue!==first.venue && gap<5) html += `<div class="warn"><b>Переход</b>${esc(V[prev.venue].place)} → ${esc(V[first.venue].place)} ${gap?'за '+gap+' мин':'встык'}${V[prev.venue].floor!==V[first.venue].floor?', со сменой этажа':''}. Заложите пару минут.</div>`;
-      else if(gap>=45) html += `<div class="warn gap"><b>Окно ${gap} мин</b>кофе, нетворкинг${first.startMin<=960&&prev.endMin>=720?' или Мастерская мерча':''}.</div>`;
-    }
-    const last=group.reduce((a,b)=>a.endMin>=b.endMin?a:b);
-    const when=`${first.start}<small>${last.end}</small>`;
-    if(group.length===1) html += `<div class="prow"><div class="pt mono">${when}</div><div>${cardHTML(first)}</div></div>`;
-    else html += `<div class="prow clash"><div class="pt mono">${when}</div><div>
-        <div class="clash__head"><b>Накладка</b>${plural(group.length,'событие','события','событий')} пересекаются по времени — уберите лишнее</div>
-        <div class="clash__cards">${group.map(cardHTML).join('')}</div></div></div>`;
-  });
-  html += '</div>';
+function renderPlan(el){
+  const picks=picksSorted(), nm=nowMin();
+  if(!picks.length){ el.innerHTML=`<div class="empty"><h2>План пока пустой</h2><p>Нажимайте «+» в программе или у спикеров — здесь всё выстроится по времени, а накладки подсветятся.</p><p style="margin-top:18px"><button class="btn" data-go="list">К программе</button></p></div>`; return; }
   const last=picks[picks.length-1];
-  html += `<div class="planbar">
-      <button class="btn primary" id="savePng">Сохранить картинкой</button>
-      <button class="btn" id="savePdf">PDF</button>
-      <button class="btn" id="copyPlan">Скопировать текстом</button>
-      <button class="btn" id="clearPlan">Очистить план</button>
-      <span class="hint">${plural(picks.length,'событие','события','событий')} · с ${picks[0].start} до ${last.end}</span>
-    </div>`;
+  let html=`<div class="planhead"><span class="sum">${plural(picks.length,'событие','события','событий')} · ${picks[0].start}–${last.end}</span>
+    <button class="btn primary" id="remindBtn">${state.remind?'Напоминания включены':'Напомнить'}</button></div>`;
+  let prev=null;
+  picks.forEach(e=>{
+    if(prev){
+      const gap=e.startMin-prev.endMin;
+      if(gap<0) html+=`<div class="warn clash"><b>Накладка</b> с «${esc(prev.title)}» до ${prev.end}</div>`;
+      else if(prev.venue!==e.venue && gap<5) html+=`<div class="warn"><b>Переход</b> ${esc(placeOf(prev))} → ${esc(placeOf(e))}${V[prev.venue].floor!==V[e.venue].floor?', другой этаж':''}</div>`;
+      else if(gap>=45) html+=`<div class="warn"><b>Окно ${gap} мин</b>${e.startMin>720&&prev.endMin<960?' — можно в Мастерскую мерча':''}</div>`;
+    }
+    html+=`<div class="slot"><div class="st">${e.start}</div><div class="items">${itemHTML(e,nm)}</div></div>`;
+    if(!prev || e.endMin>prev.endMin) prev=e;
+  });
   el.innerHTML=html;
-  document.getElementById('savePng').onclick = e => exportPlan('png', e.currentTarget);
-  document.getElementById('savePdf').onclick = e => exportPlan('pdf', e.currentTarget);
-  const clr=document.getElementById('clearPlan');
-  clr.onclick=()=>{
-    if(clr.dataset.armed){ state.plan.clear(); savePlan(); render(); return; }
-    clr.dataset.armed='1'; clr.textContent='Точно очистить?';
-    setTimeout(()=>{ if(clr.isConnected){ delete clr.dataset.armed; clr.textContent='Очистить план'; } },3000);
-  };
-  document.getElementById('copyPlan').onclick=async ev=>{
-    const b=ev.currentTarget;
-    const txt = 'Мой Dprofile Fest, '+FEST.dateLabel+', '+FEST.place+'\n\n' + picks.map(e=>
-      `${e.start}–${e.end} · ${vlabel(V[e.venue])} (${e.place||V[e.venue].place})\n${e.title}` + (e.speakers.length?`\n${e.speakers.map(s=>s.name).join(', ')}`:'')).join('\n\n');
-    try{ await navigator.clipboard.writeText(txt); b.textContent='Скопировано'; }catch(err){ b.textContent='Не вышло скопировать'; }
-    setTimeout(()=>b.textContent='Скопировать текстом',1600);
-  };
+  document.getElementById('remindBtn').onclick=openRemind;
 }
-
-/* ---------- экспорт плана в картинку и PDF ---------- */
-const EX = {W:1080, PAD:64, TCOL:150, A4:1527};
-const VEXPORT = {};
-function wrapText(ctx, text, maxW, font){
-  ctx.font = font; const out=[]; let line='';
-  for(const word of String(text).split(/\s+/)){
-    const test = line ? line+' '+word : word;
-    if(ctx.measureText(test).width <= maxW || !line) line = test; else { out.push(line); line = word; }
-  }
-  if(line) out.push(line); return out;
+function renderGrid(el){
+  const T0=600, T1=1260, PAD=14, PPM=2.4;
+  const cols=VENUES.filter(v=>!state.venues.size||state.venues.has(v.id));
+  const tpl=`64px `+cols.map(v=>`minmax(${Math.round(150*(v.w||1))}px,${v.w||1}fr)`).join(' ');
+  const H=(T1-T0)*PPM+PAD*2;
+  let lines='', ruler='';
+  for(let m=T0;m<=T1;m+=60){ lines+=`<div class="hourline" style="top:${(m-T0)*PPM+PAD}px"></div>`; ruler+=`<div class="hourlab" style="top:${(m-T0)*PPM+PAD}px">${hhmm(m)}</div>`; }
+  const nm=nowMin(); const now = nm!==null&&nm>=T0&&nm<=T1 ? `<div class="nowline" style="top:${(nm-T0)*PPM+PAD}px"></div>` : '';
+  const body=cols.map(v=>{
+    const evs=EV.filter(e=>e.venue===v.id&&e.kind!=='break'), L=lanes(evs);
+    return `<div class="gcol">${lines}`+evs.map(e=>{
+      const top=(e.startMin-T0)*PPM+PAD, h=Math.max(24,(e.endMin-e.startMin)*PPM-4), ln=L.get(e.id), w=100/ln.n;
+      const cls=`ev${state.plan.has(e.id)?' picked':''}${(state.q&&!matches(e))?' dim':''}`;
+      return `<button class="${cls}" data-ev="${e.id}" style="top:${top}px;height:${h}px;left:calc(${ln.i*w}% + 2px);width:calc(${w}% - 4px)"><span class="ti" style="-webkit-line-clamp:${Math.max(1,Math.floor((h-11)/15))}"><span class="t">${e.start}</span>${esc(e.title)}</span></button>`;
+    }).join('')+`</div>`;
+  }).join('');
+  el.innerHTML=`<div class="gridwrap" id="gridwrap"><div class="gridhead" style="grid-template-columns:${tpl}"><div class="hcell"></div>
+    ${cols.map(v=>`<div class="hcell"><div class="hname">${esc(v.name)}</div><div class="hplace">${esc(v.place)}</div></div>`).join('')}</div>
+    <div class="gridbody" style="grid-template-columns:${tpl};height:${H}px"><div class="gcol ruler">${lines}${ruler}</div>${body}${now}</div></div>`;
+  if(now) document.getElementById('gridwrap').scrollTop=Math.max(0,(nm-T0)*PPM-120);
 }
-function planWarning(prev, e){
-  if(!prev) return null;
-  if(e.startMin < prev.endMin) return {t:`Накладка с «${prev.title}» (до ${prev.end}, ${V[prev.venue].name})`, c:'red'};
-  if(e.startMin-prev.endMin >= 45) return {t:`Окно ${e.startMin-prev.endMin} мин`, c:'grey'};
-  return null;
+function lanes(evs){
+  const out=new Map(); let cl=[], end=-1;
+  const flush=()=>{ const le=[]; cl.forEach(e=>{ let i=le.findIndex(x=>x<=e.startMin); if(i<0){i=le.length; le.push(0);} le[i]=e.endMin; out.set(e.id,{i}); }); cl.forEach(e=>out.get(e.id).n=le.length); cl=[]; };
+  [...evs].sort((a,b)=>a.startMin-b.startMin||(b.endMin-b.startMin)-(a.endMin-a.startMin)).forEach(e=>{ if(cl.length&&e.startMin>=end) flush(); end=cl.length?Math.max(end,e.endMin):e.endMin; cl.push(e); });
+  if(cl.length) flush(); return out;
 }
-function buildBlocks(picks, scale){
-  const ctx = document.createElement('canvas').getContext('2d');
-  const cw = (EX.W - EX.PAD*2 - EX.TCOL) / scale; const blocks=[];
-  picks.forEach((e,i)=>{
-    const w = planWarning(picks[i-1], e);
-    if(w){ const wl = wrapText(ctx, (w.c==='red'?'⚠ ':'· ')+w.t, cw, `600 22px "Inter",sans-serif`); blocks.push({type:'warn', ...w, lines:wl, h: wl.length*28 + 22}); }
-    const titleLines = wrapText(ctx, e.title, cw, `600 30px "Inter",sans-serif`);
-    const spText = e.speakers.map(s=>s.name).join(', ');
-    const spLines = spText ? wrapText(ctx, spText, cw, `400 24px "Inter",sans-serif`).slice(0,2) : [];
-    blocks.push({type:'ev', e, titleLines, spLines, h: 34 + titleLines.length*38 + (spLines.length ? spLines.length*30 + 8 : 0) + 26});
-  });
-  return blocks;
-}
-function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
-function drawPages(picks, pageH, scale){
-  const blocks = buildBlocks(picks, scale);
-  const headH = 250, contH = 96, footH = 70;
-  const pages=[]; let cur=[], y=headH;
-  blocks.forEach(b=>{ if(pageH && y + b.h > pageH - footH && cur.length){ pages.push(cur); cur=[]; y=contH; } cur.push(b); y += b.h; });
-  if(cur.length) pages.push(cur);
-  const total = pages.length;
-  return pages.map((items,pi)=>{
-    const top = pi===0 ? headH : contH;
-    const H = pageH || (top + items.reduce((a,b)=>a+b.h,0) + footH);
-    const cv = document.createElement('canvas'); cv.width = EX.W; cv.height = Math.round(H*scale);
-    const c = cv.getContext('2d'); c.scale(scale, scale);
-    const W = EX.W/scale, P = EX.PAD/scale, TC = EX.TCOL/scale;
-    c.fillStyle='#171717'; c.fillRect(0,0,W,H);
-    if(pi===0){
-      c.fillStyle='#FE5639'; c.beginPath(); c.arc(P+8,80,8,0,7); c.fill();
-      c.fillStyle='#FFFFFF'; c.font=`600 21px "Inter",sans-serif`; c.fillText('Dprofile Fest & Award 2026', P+28, 88);
-      c.fillStyle='#FFFFFF'; c.font=`700 50px "Inter Tight","Inter",sans-serif`; c.fillText('Мой план на фестивале', P, 168);
-      const last = picks[picks.length-1];
-      c.fillStyle='#A3A3A6'; c.font=`400 25px "Inter",sans-serif`;
-      c.fillText(`${FEST.dateLabel} · ${plural(picks.length,'событие','события','событий')} · с ${picks[0].start} до ${last.end}`, P, 212);
-      c.fillStyle='#2A2C30'; c.fillRect(P, 238, W-P*2, 1);
-    } else {
-      c.fillStyle='#6E6E73'; c.font=`500 20px "Inter",sans-serif`; c.fillText('Мой план на Dprofile Fest — продолжение', P, 56);
-      c.fillStyle='#2A2C30'; c.fillRect(P, 74, W-P*2, 1);
-    }
-    let yy = top;
-    items.forEach(b=>{
-      if(b.type==='warn'){
-        c.fillStyle = b.c==='red' ? '#FE5639' : '#6E6E73'; c.font=`600 22px "Inter",sans-serif`;
-        b.lines.forEach((l,i)=>c.fillText(l, P+TC, yy+26+i*28)); yy += b.h; return;
-      }
-      const e=b.e, col = '#FE5639';
-      c.fillStyle=col; c.fillRect(P+TC-26, yy+8, 5, b.h-24);
-      c.fillStyle='#FFFFFF'; c.font=`700 28px "Inter Tight",sans-serif`; c.fillText(e.start, P, yy+34);
-      c.fillStyle='#6E6E73'; c.font=`500 21px "Inter Tight",sans-serif`; c.fillText(e.end, P, yy+62);
-      c.fillStyle=col; c.font=`700 16px "Inter",sans-serif`; c.fillText(V[e.venue].name+' · '+(e.place||V[e.venue].place), P+TC, yy+26);
-      c.fillStyle='#FFFFFF'; c.font=`600 30px "Inter",sans-serif`; b.titleLines.forEach((l,i)=>c.fillText(l, P+TC, yy+64+i*38));
-      if(b.spLines.length){ c.fillStyle='#A3A3A6'; c.font=`400 24px "Inter",sans-serif`; b.spLines.forEach((l,i)=>c.fillText(l, P+TC, yy+64+b.titleLines.length*38+16+i*30)); }
-      yy += b.h; c.fillStyle='#2A2C30'; c.fillRect(P+TC, yy-13, W-P-TC, 1);
-    });
-    c.fillStyle='#6E6E73'; c.font=`400 20px "Inter",sans-serif`;
-    c.fillText('ЦДП, Покровка, 47 · dprofile.ru/award · dpfa2026.2do.agency', P, H-30);
-    if(total>1){ c.textAlign='right'; c.fillText(`${pi+1} / ${total}`, W-P, H-30); c.textAlign='left'; }
-    return cv;
-  });
-}
-function loadScript(src){ return new Promise((res,rej)=>{ const t=document.createElement('script'); t.src=src; t.onload=res; t.onerror=rej; document.head.appendChild(t); }); }
-function openBlob(blob){ const u=URL.createObjectURL(blob); window.open(u,'_blank'); setTimeout(()=>URL.revokeObjectURL(u),60000); }
-async function saveBlob(blob, filename, btn){
-  const dl = await (window.claude?.use?.('downloads') ?? Promise.resolve(null));
-  if(!dl){ openBlob(blob); return; }
-  try{ await dl.save({filename, data:blob}); if(btn) btn.textContent='Сохранено'; }
-  catch(err){ if(err?.code!=='declined') openBlob(blob); }
-}
-async function exportPlan(kind, btn){
-  const picks=picksSorted(); if(!picks.length) return;
-  const label = btn.textContent; btn.textContent = 'Готовлю…'; btn.disabled = true;
-  try{
-    if(document.fonts && document.fonts.ready) await document.fonts.ready;
-    if(kind==='png'){
-      const cv = drawPages(picks, null, 1)[0];
-      const blob = await new Promise(r=>cv.toBlob(r,'image/png'));
-      showExport(cv.toDataURL('image/png'), blob, 'Dprofile-2026-plan.png');
-    } else {
-      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js');
-      const pages = drawPages(picks, EX.A4, 1);
-      const doc = new window.jspdf.jsPDF({unit:'pt', format:'a4'});
-      pages.forEach((cv,i)=>{ if(i) doc.addPage(); doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,595.28,841.89); });
-      await saveBlob(doc.output('blob'), 'Dprofile-2026-plan.pdf');
-    }
-  }catch(err){ btn.textContent='Не получилось'; setTimeout(()=>{btn.textContent=label;},1600); btn.disabled=false; return; }
-  btn.textContent = label; btn.disabled = false;
-}
-function showExport(dataUrl, blob, filename){
-  const sheet=document.getElementById('sheet');
-  sheet.innerHTML = `<button class="close" id="closeSheet" aria-label="Закрыть">✕</button>
-    <h2 style="font-size:19px">Расписание картинкой</h2>
-    <p class="hint" style="margin:8px 0 12px">«Сохранить» отправит файл в системное меню. На айфоне проще: долгое нажатие на картинку → «Добавить в Фото».</p>
-    <img src="${dataUrl}" alt="Мой план на Dprofile Fest" style="width:100%; border:1px solid var(--line); border-radius:8px">
-    <div class="act"><button class="btn primary" id="dlNow">Сохранить</button></div>`;
-  sheet.classList.add('open'); document.getElementById('scrim').classList.add('open'); sheet.scrollTop=0;
-  document.getElementById('closeSheet').onclick=closeSheet;
-  document.getElementById('dlNow').onclick=ev=>saveBlob(blob, filename, ev.currentTarget);
-}
-
-function openSheet(id){
-  const e=byId[id]; if(!e) return;
-  const v=V[e.venue];
-  const parallel = EV.filter(x=>x.id!==e.id && x.kind!=='break' && x.kind!=='service' && x.startMin < e.endMin && x.endMin > e.startMin).sort((a,b)=>a.startMin-b.startMin);
-  const sheet=document.getElementById('sheet');
-  sheet.innerHTML = `
-    <button class="close" id="closeSheet" aria-label="Закрыть">✕</button>
-    <span class="vtag" style="--v:${VCOLOR(e.venue)}"><span class="dot"></span>${esc(vlabel(v))}</span>
-    <h2>${esc(e.title)}</h2>
-    <div class="when mono">${e.start} – ${e.end}</div>
-    <div class="where">${esc(e.place||v.place)} · ЦДП, Покровка, 47</div>
-    ${e.desc?`<p class="desc">${esc(e.desc)}</p>`:''}
-    ${v.note?`<div class="where" style="margin-top:8px">${esc(v.note)}</div>`:''}
-    ${e.speakers.length?`<div class="splist">${e.speakers.map(s=>`<div class="sp-item"><b>${esc(s.name)}</b>${s.role?`<span>${esc(s.role)}</span>`:''}</div>`).join('')}</div>`:''}
-    <div class="act"><button class="btn primary" id="togglePick">${state.plan.has(e.id)?'✓ В плане — убрать':'+ В мой план'}</button></div>
-    ${parallel.length?`<div class="parallel"><h4>В это же время — ${parallel.length}</h4>
-      ${parallel.map(p=>`<button class="pl" data-ev="${p.id}" style="--v:${VCOLOR(p.venue)}"><span class="vn">${esc(V[p.venue].name)}</span> <span class="mono">${p.start}</span><br><b>${esc(p.title)}</b></button>`).join('')}</div>`:''}`;
-  sheet.classList.add('open'); document.getElementById('scrim').classList.add('open');
-  document.getElementById('closeSheet').onclick=closeSheet;
-  document.getElementById('togglePick').onclick=()=>{ toggle(e.id); openSheet(e.id); };
-  sheet.scrollTop=0;
-}
-function closeSheet(){ document.getElementById('sheet').classList.remove('open'); document.getElementById('scrim').classList.remove('open'); }
-function toggle(id){ if(state.plan.has(id)) state.plan.delete(id); else state.plan.add(id); savePlan(); render(); }
 
 function render(){
-  controls();
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected', String(t.dataset.view===state.view)));
-  ['grid','list','plan'].forEach(v=>document.getElementById('view-'+v).hidden = v!==state.view);
-  if(state.view==='grid') renderGrid();
-  if(state.view==='list') renderList();
-  if(state.view==='plan') renderPlan();
+  if(state.view==='grid' && narrow()) state.view='list';
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.view===state.view)));
+  document.getElementById('viewTitle').textContent=VIEWS[state.view];
+  document.getElementById('planBadge').textContent=state.plan.size||'';
+  document.getElementById('q').placeholder = state.view==='speakers' ? 'Имя или компания' : 'Спикер, тема, компания';
+  filterLine();
+  const el=document.getElementById('view');
+  ({list:renderList, grid:renderGrid, speakers:renderSpeakers, plan:renderPlan})[state.view](el);
+}
+function go(view){ state.view=view; try{ history.replaceState(null,'','#'+view); }catch(e){} render(); window.scrollTo(0,0); }
+
+/* ---------- листы ---------- */
+const sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
+let sheetKind=null;
+function openSheet(html, kind){
+  sheet.innerHTML=`<button class="close" data-close aria-label="Закрыть">✕</button>`+html;
+  sheetKind=kind; sheet.classList.add('open'); scrim.classList.add('open'); sheet.scrollTop=0;
+  document.getElementById('menuBtn').setAttribute('aria-expanded', String(kind==='menu'));
+}
+function closeSheet(){ sheet.classList.remove('open'); scrim.classList.remove('open'); sheetKind=null; document.getElementById('menuBtn').setAttribute('aria-expanded','false'); }
+
+function openEvent(id){
+  const e=byId[id]; if(!e) return; const v=V[e.venue], picked=state.plan.has(e.id);
+  const par=EV.filter(x=>x.id!==e.id&&x.kind!=='break'&&x.kind!=='service'&&x.startMin<e.endMin&&x.endMin>e.startMin).sort((a,b)=>a.startMin-b.startMin);
+  openSheet(`<div class="kicker">${esc(v.name)}${v.by?' '+esc(v.by):''}</div>
+    <h2 style="margin-top:6px">${esc(e.title)}</h2>
+    <div class="when">${e.start} – ${e.end}</div><div class="where">${esc(placeOf(e))} · ЦДП, Покровка, 47</div>
+    <div class="act"><button class="btn${picked?'':' primary'}" data-pick="${e.id}">${picked?'★ В плане — убрать':'+ В мой план'}</button>
+      <button class="btn" data-ics="${e.id}">В календарь</button></div>
+    ${e.desc?`<p class="desc">${esc(e.desc)}</p>`:''}
+    ${v.note?`<p class="note">${esc(v.note)}</p>`:''}
+    ${e.speakers.length?`<div class="splist">${e.speakers.map(s=>`<button class="sp-item"${e.venue==='merch'?'':` data-spk="${esc(s.name)}"`}><b>${esc(s.name)}</b><span>${esc(s.role)}</span></button>`).join('')}</div>`:''}
+    ${par.length?`<div class="sec"><h4>В это же время</h4>${par.map(p=>`<button class="pl" data-ev="${p.id}"><small>${p.start} · ${esc(V[p.venue].name)}</small>${esc(p.title)}</button>`).join('')}</div>`:''}`,'event:'+id);
+}
+function openSpeaker(name){
+  const s=SPK.get(name); if(!s) return;
+  const evs=s.events.map(id=>byId[id]).sort((a,b)=>a.startMin-b.startMin);
+  const all=evs.every(e=>state.plan.has(e.id));
+  openSheet(`<div class="kicker">Спикер</div><h2 style="margin-top:6px">${esc(s.name)}</h2>
+    ${s.roles.map(r=>`<div class="where" style="margin-top:4px">${esc(r)}</div>`).join('')}
+    <div class="sec"><h4>${plural(evs.length,'выступление','выступления','выступлений')}</h4><div class="items">${evs.map(e=>itemHTML(e,nowMin())).join('')}</div></div>
+    ${evs.length>1?`<div class="act"><button class="btn${all?'':' primary'}" data-spkall="${esc(s.name)}">${all?'Убрать все из плана':'Добавить все в план'}</button></div>`:''}`,'speaker:'+name);
+}
+function openMenu(){
+  const nm=nowMin(), picks=picksSorted();
+  openSheet(`<h2>Меню</h2>
+    <div class="sec"><h4>Залы</h4>
+      ${VENUES.map(v=>`<button class="row" role="checkbox" data-venue="${v.id}" aria-checked="${state.venues.has(v.id)}"><span>${esc(v.name)}</span><small>${esc(v.place)}</small><i class="chk">${state.venues.has(v.id)?'✓':''}</i></button>`).join('')}
+      ${state.venues.size?`<button class="row" data-clearvenues><span style="color:var(--acc)">Показать все залы</span></button>`:''}
+    </div>
+    <div class="sec"><h4>Напоминания</h4>
+      <button class="row" role="switch" data-remind aria-checked="${state.remind}"><span>Предупреждать на странице</span><small>за ${state.lead} мин</small><i class="switch"></i></button>
+      <button class="row" data-icsall ${picks.length?'':'disabled'}><span>Добавить план в календарь</span><small>${picks.length?'с будильником':'план пуст'}</small></button>
+    </div>
+    <div class="sec"><h4>Мой план</h4>
+      <button class="row" data-export="png" ${picks.length?'':'disabled'}><span>Сохранить картинкой</span></button>
+      <button class="row" data-export="pdf" ${picks.length?'':'disabled'}><span>Сохранить PDF</span></button>
+      <button class="row" data-copy ${picks.length?'':'disabled'}><span>Скопировать текстом</span></button>
+      <button class="row" data-clearplan ${picks.length?'':'disabled'}><span>Очистить план</span></button>
+    </div>
+    ${narrow()?'':`<div class="sec"><h4>Вид</h4><button class="row" data-go="grid"><span>Сетка залов</span></button></div>`}
+    <div class="sec"><h4>Источники</h4>
+      <a class="row" href="${FEST.site}" target="_blank" rel="noopener"><span>Официальная программа</span><small>dprofile.ru/award ↗</small></a>
+      <a class="row" href="${FEST.app}" target="_blank" rel="noopener"><span>Приложение DPFA 2026 и карта</span><small>2do.agency ↗</small></a>
+      <a class="row" href="${FEST.tg}" target="_blank" rel="noopener"><span>Канал фестиваля</span><small>Telegram ↗</small></a>
+      <p class="note">Залы, этажи, время и описания взяты из официального приложения DPFA 2026, программа — с dprofile.ru. Это неофициальная сборка для себя: сверяйтесь на месте.</p>
+    </div>`,'menu');
+}
+function openRemind(){
+  const picks=picksSorted();
+  openSheet(`<h2>Напоминания</h2>
+    <p class="desc" style="margin-top:10px">Надёжнее всего — календарь телефона: события из плана встанут с будильником, и уведомление придёт, даже если страница закрыта.</p>
+    <div class="act"><button class="btn primary" data-icsall ${picks.length?'':'disabled'}>Добавить план в календарь</button></div>
+    <p class="note">Скачается файл .ics — откройте его, и телефон предложит добавить события. Если план поменяется, добавьте файл заново.</p>
+    <div class="sec"><button class="row" role="switch" data-remind aria-checked="${state.remind}"><span>Предупреждать на странице</span><i class="switch"></i></button>
+      <div style="display:flex; gap:8px; margin-top:10px">${[5,10,15].map(n=>`<button class="btn${state.lead===n?' primary':''}" data-lead="${n}">за ${n} мин</button>`).join('')}</div>
+      <p class="note">Работает, пока страница открыта: сверху появится плашка, телефон коротко завибрирует, если умеет.</p></div>`,'remind');
+}
+
+/* ---------- календарь ---------- */
+function icsTime(m){ const u=m-180; return FEST.date.replace(/-/g,'')+'T'+String(Math.floor(u/60)).padStart(2,'0')+String(u%60).padStart(2,'0')+'00Z'; }
+const icsEsc = s => String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+function buildICS(evs){
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//dprofile-fest-plan//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Dprofile Fest 2026'];
+  evs.forEach(e=>{ L.push('BEGIN:VEVENT','UID:'+e.id+'@dprofile-fest-2026','DTSTAMP:'+stamp,'DTSTART:'+icsTime(e.startMin),'DTEND:'+icsTime(e.endMin),
+    'SUMMARY:'+icsEsc(e.title),'LOCATION:'+icsEsc(placeOf(e)+', ЦДП, Покровка, 47, Москва'),
+    'DESCRIPTION:'+icsEsc([V[e.venue].name, e.speakers.map(s=>s.name).join(', ')].filter(Boolean).join('\n')),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.title),'TRIGGER:-PT'+state.lead+'M','END:VALARM','END:VEVENT'); });
+  L.push('END:VCALENDAR'); return L.join('\r\n');
+}
+async function saveFile(blob, filename){
+  const dl = await (window.claude?.use?.('downloads') ?? Promise.resolve(null));
+  if(dl){ try{ await dl.save({filename, data:blob}); toast('Готово', filename); return; }catch(err){ if(err?.code==='declined') return; } }
+  const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+const saveICS = evs => saveFile(new Blob([buildICS(evs)],{type:'text/calendar'}), evs.length===1?'dprofile-'+evs[0].id+'.ics':'dprofile-fest-plan.ics');
+
+/* ---------- напоминания на странице ---------- */
+let toastTimer=null; const fired=new Set();
+function toast(title, text){
+  const t=document.getElementById('toast');
+  t.innerHTML=`<div><b>${esc(title)}</b>${esc(text)}</div><button aria-label="Закрыть">✕</button>`;
+  t.classList.add('open'); t.querySelector('button').onclick=()=>t.classList.remove('open');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('open'), 12000);
+}
+function tick(){
+  const nm=nowMin(); if(nm===null || !state.remind) return;
+  picksSorted().forEach(e=>{
+    const d=e.startMin-nm;
+    if(d>=0 && d<=state.lead && !fired.has(e.id)){
+      fired.add(e.id);
+      toast(d?`Через ${d} мин · ${e.start}`:`Начинается сейчас`, `${e.title} — ${placeOf(e)}`);
+      try{ navigator.vibrate && navigator.vibrate([120,60,120]); }catch(err){}
+    }
+  });
+}
+
+/* ---------- экспорт картинкой / PDF ---------- */
+function wrapText(ctx,text,maxW,font){ ctx.font=font; const out=[]; let line='';
+  for(const w of String(text).split(/\s+/)){ const t=line?line+' '+w:w; if(ctx.measureText(t).width<=maxW||!line) line=t; else { out.push(line); line=w; } }
+  if(line) out.push(line); return out; }
+function drawPages(picks, pageH){
+  const W=1080,P=64,TC=150, ctx=document.createElement('canvas').getContext('2d'), cw=W-P*2-TC;
+  const blocks=picks.map((e,i)=>{ const prev=picks[i-1];
+    const warn = prev && e.startMin<prev.endMin ? `Накладка с «${prev.title}»` : null;
+    const tl=wrapText(ctx,e.title,cw,'600 30px Inter,sans-serif');
+    const sl=e.speakers.length?wrapText(ctx,e.speakers.map(s=>s.name).join(', '),cw,'400 23px Inter,sans-serif').slice(0,2):[];
+    return {e,warn,tl,sl,h:(warn?34:0)+40+tl.length*38+(sl.length?sl.length*30+6:0)+28}; });
+  const headH=230, footH=70, pages=[]; let cur=[], y=headH;
+  blocks.forEach(b=>{ if(pageH && y+b.h>pageH-footH && cur.length){ pages.push(cur); cur=[]; y=100; } cur.push(b); y+=b.h; });
+  if(cur.length) pages.push(cur);
+  return pages.map((items,pi)=>{
+    const top=pi?100:headH, H=pageH||(top+items.reduce((a,b)=>a+b.h,0)+footH);
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d');
+    c.fillStyle='#171717'; c.fillRect(0,0,W,H);
+    if(!pi){ c.fillStyle='#FE5639'; c.beginPath(); c.arc(P+8,80,8,0,7); c.fill();
+      c.fillStyle='#A3A3A6'; c.font='500 22px Inter,sans-serif'; c.fillText('Dprofile Fest & Award 2026 · 5 декабря · ЦДП, Покровка, 47', P+28, 88);
+      c.fillStyle='#FFFFFF'; c.font='700 56px "Inter Tight",Inter,sans-serif'; c.fillText('Мой план', P, 170);
+      c.fillStyle='#2A2C30'; c.fillRect(P,206,W-P*2,1); }
+    let yy=top;
+    items.forEach(b=>{ const e=b.e;
+      if(b.warn){ c.fillStyle='#FE5639'; c.font='500 21px Inter,sans-serif'; c.fillText('⚠ '+b.warn, P+TC, yy+24); yy+=34; }
+      c.fillStyle='#FFFFFF'; c.font='600 30px "Inter Tight",Inter,sans-serif'; c.fillText(e.start, P, yy+38);
+      c.fillStyle='#6E6E73'; c.font='400 21px Inter,sans-serif'; c.fillText(e.end, P, yy+66);
+      c.fillStyle='#A3A3A6'; c.font='500 19px Inter,sans-serif'; c.fillText(V[e.venue].name+' · '+placeOf(e), P+TC, yy+26);
+      c.fillStyle='#FFFFFF'; c.font='600 30px Inter,sans-serif'; b.tl.forEach((l,i)=>c.fillText(l,P+TC,yy+64+i*38));
+      c.fillStyle='#A3A3A6'; c.font='400 23px Inter,sans-serif'; b.sl.forEach((l,i)=>c.fillText(l,P+TC,yy+64+b.tl.length*38+14+i*30));
+      yy+=b.h-(b.warn?34:0); c.fillStyle='#2A2C30'; c.fillRect(P+TC,yy-14,W-P*2-TC,1); });
+    c.fillStyle='#6E6E73'; c.font='400 19px Inter,sans-serif'; c.fillText('dprofile.ru/award · dpfa2026.2do.agency', P, H-30);
+    if(pages.length>1){ c.textAlign='right'; c.fillText(`${pi+1} / ${pages.length}`, W-P, H-30); }
+    return cv; });
+}
+function loadScript(src){ return new Promise((res,rej)=>{ const t=document.createElement('script'); t.src=src; t.onload=res; t.onerror=rej; document.head.appendChild(t); }); }
+async function exportPlan(kind){
+  const picks=picksSorted(); if(!picks.length) return;
+  try{
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    if(kind==='png'){
+      const cv=drawPages(picks,null)[0]; const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+      openSheet(`<h2>Мой план картинкой</h2><p class="note">На айфоне: долгое нажатие на картинку → «Добавить в Фото».</p>
+        <img src="${cv.toDataURL('image/png')}" alt="Мой план на Dprofile Fest" style="width:100%; border-radius:12px; margin-top:12px">
+        <div class="act"><button class="btn primary" id="savePngNow">Сохранить файл</button></div>`,'export');
+      document.getElementById('savePngNow').onclick=()=>saveFile(blob,'Dprofile-2026-plan.png');
+    } else {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js');
+      const pages=drawPages(picks,1527); const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+      pages.forEach((cv,i)=>{ if(i) doc.addPage(); doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,595.28,841.89); });
+      await saveFile(doc.output('blob'),'Dprofile-2026-plan.pdf');
+    }
+  }catch(err){ toast('Не получилось','Попробуйте ещё раз'); }
+}
+
+/* ---------- действия ---------- */
+function toggle(id){ if(state.plan.has(id)) state.plan.delete(id); else state.plan.add(id); savePlan(); render(); refreshSheet(); }
+function refreshSheet(){
+  if(!sheetKind) return;
+  const top=sheet.scrollTop;
+  if(sheetKind==='menu') openMenu(); else if(sheetKind==='remind') openRemind();
+  else if(sheetKind.startsWith('speaker:')) openSpeaker(sheetKind.slice(8));
+  else if(sheetKind.startsWith('event:')) openEvent(sheetKind.slice(6));
+  sheet.scrollTop=top;
 }
 
 document.addEventListener('click', ev=>{
-  const tab=ev.target.closest('.tab');
-  if(tab){ state.view=tab.dataset.view; render(); return; }
-  const chip=ev.target.closest('[data-venue]');
-  if(chip){ const id=chip.dataset.venue; state.venues.has(id)?state.venues.delete(id):state.venues.add(id); render(); return; }
-  const star=ev.target.closest('.star');
-  if(star){ const c=star.closest('[data-ev]'); if(c){ ev.stopPropagation(); toggle(c.dataset.ev); return; } }
-  const item=ev.target.closest('[data-ev]');
-  if(item){ openSheet(item.dataset.ev); return; }
-  if(ev.target.id==='scrim') closeSheet();
+  const t=ev.target.closest('button,a'); if(!t){ return; }
+  if(t.hasAttribute('data-close')){ closeSheet(); return; }
+  if(t.dataset.view){ go(t.dataset.view); return; }
+  if(t.dataset.go){ closeSheet(); go(t.dataset.go); return; }
+  if(t.dataset.pick){ toggle(t.dataset.pick); return; }
+  if(t.dataset.ev){ openEvent(t.dataset.ev); return; }
+  if(t.dataset.spk){ openSpeaker(t.dataset.spk); return; }
+  if(t.dataset.spkall){ const s=SPK.get(t.dataset.spkall); const all=s.events.every(id=>state.plan.has(id));
+    s.events.forEach(id=>all?state.plan.delete(id):state.plan.add(id)); savePlan(); render(); refreshSheet(); return; }
+  if(t.dataset.venue){ const id=t.dataset.venue; state.venues.has(id)?state.venues.delete(id):state.venues.add(id); render(); refreshSheet(); return; }
+  if(t.hasAttribute('data-clearvenues')){ state.venues.clear(); render(); refreshSheet(); return; }
+  if(t.hasAttribute('data-remind')){ state.remind=!state.remind; saveRemind(); render(); refreshSheet(); if(state.remind) tick(); return; }
+  if(t.dataset.lead){ state.lead=+t.dataset.lead; fired.clear(); saveRemind(); refreshSheet(); return; }
+  if(t.hasAttribute('data-icsall')){ saveICS(picksSorted()); return; }
+  if(t.dataset.ics){ saveICS([byId[t.dataset.ics]]); return; }
+  if(t.dataset.export){ exportPlan(t.dataset.export); return; }
+  if(t.hasAttribute('data-copy')){
+    const picks=picksSorted(); const txt='Мой Dprofile Fest, '+FEST.dateLabel+', '+FEST.place+'\n\n'+picks.map(e=>`${e.start}–${e.end} · ${V[e.venue].name} (${placeOf(e)})\n${e.title}`+(e.speakers.length?`\n${e.speakers.map(s=>s.name).join(', ')}`:'')).join('\n\n');
+    navigator.clipboard.writeText(txt).then(()=>toast('Скопировано','План в буфере обмена')).catch(()=>toast('Не вышло скопировать','Браузер не дал доступ к буферу')); return; }
+  if(t.hasAttribute('data-clearplan')){
+    if(t.dataset.armed){ state.plan.clear(); savePlan(); render(); refreshSheet(); return; }
+    t.dataset.armed='1'; t.querySelector('span').textContent='Нажмите ещё раз, чтобы очистить'; return; }
 });
-document.getElementById('q').addEventListener('input', e=>{ state.q=e.target.value.trim(); if(state.view!=='plan') render(); });
+scrim.addEventListener('click', closeSheet);
+document.getElementById('menuBtn').addEventListener('click', ()=> sheetKind==='menu'?closeSheet():openMenu());
+document.getElementById('searchBtn').addEventListener('click', e=>{
+  const row=document.getElementById('searchRow'), open=!row.classList.contains('open');
+  row.classList.toggle('open',open); e.currentTarget.setAttribute('aria-expanded',String(open));
+  if(open) document.getElementById('q').focus(); else { document.getElementById('q').value=''; state.q=''; render(); }
+});
+document.getElementById('q').addEventListener('input', e=>{ state.q=e.target.value.trim(); render(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if(VIEWS[h] && h!==state.view){ state.view=h; render(); } });
+let wasNarrow=narrow(); addEventListener('resize', ()=>{ if(narrow()!==wasNarrow){ wasNarrow=narrow(); render(); } });
 
-header(); render();
-let wasNarrow = narrow();
-addEventListener('resize', ()=>{ if(narrow()!==wasNarrow){ wasNarrow=narrow(); header(); render(); } });
+document.getElementById('footnote').innerHTML=`Источники: <a href="${FEST.site}" target="_blank" rel="noopener">официальная программа</a> и <a href="${FEST.app}" target="_blank" rel="noopener">приложение DPFA 2026</a>. Неофициальная сборка — сверяйтесь на месте.`;
+render();
+setInterval(()=>{ tick(); if(state.view==='list'||state.view==='plan'){ const y=scrollY; render(); scrollTo(0,y); } }, 60000);
+setTimeout(tick, 1500);
 }
 </script>
 </body></html>
