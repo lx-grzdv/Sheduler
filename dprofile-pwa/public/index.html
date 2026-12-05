@@ -45,7 +45,12 @@ h1,h2,h3{margin:0; font-family:"Inter Tight","Inter",sans-serif; text-wrap:balan
 .brand__name span{color:var(--ink-3); font-weight:500}
 .brand__date{font-size:12px; color:var(--ink-3); overflow:hidden; text-overflow:ellipsis; margin-left:4px}
 @media (max-width:599px){ .brand__date{display:none} }
-.bar__title{display:flex; align-items:baseline; justify-content:space-between; gap:12px; line-height:1.1; padding:2px 0 12px}
+.bar__title{display:flex; align-items:center; gap:10px; line-height:1.1; padding:2px 0 12px}
+.bar__h{flex:1; display:flex; flex-direction:column; gap:4px; min-width:0}
+.tbtn{flex:none; display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border-radius:999px; background:var(--surface); color:var(--ink); font-size:14px; font-weight:500; position:relative}
+.tbtn.icon{width:40px; padding:0; justify-content:center}
+.tbtn em{min-width:18px; height:18px; border-radius:9px; background:var(--acc); color:#fff; font-style:normal; font-size:11px; font-weight:600; display:grid; place-items:center; padding:0 5px}
+.tbtn[hidden], .tbtn em[hidden]{display:none}
 .fdot{position:absolute; top:9px; right:9px; width:8px; height:8px; border-radius:50%; background:var(--acc); box-shadow:0 0 0 2px var(--bg)}
 .filterbtn{position:relative}
 .bar__title b{font-family:"Inter Tight",sans-serif; font-weight:700; font-size:32px; letter-spacing:-.025em}
@@ -128,6 +133,13 @@ body.sheet-open .snack{bottom:calc(16px + var(--bot))}
 .chip{font-size:12px; padding:3px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2)}
 .meet{margin:6px 0 0; padding-left:18px; font-size:14px; color:var(--ink-2); display:flex; flex-direction:column; gap:6px}
 .meet b{color:var(--ink)}
+.links{margin-top:16px}
+.links__main{display:flex; align-items:center; gap:12px; text-decoration:none; padding:12px 16px; border-radius:16px; background:var(--surface-2); color:var(--ink)}
+.links__main span{flex:1; display:flex; flex-direction:column} .links__main b{font-weight:600; font-size:15px} .links__main small{font-size:12px; color:var(--ink-3)}
+.links__main i{font-style:normal; color:var(--acc); font-size:18px}
+.links__row{display:flex; gap:8px; overflow-x:auto; margin:10px -20px 0; padding:0 20px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.links__row::-webkit-scrollbar{display:none}
+.links__row a{flex:none; font-size:13px; text-decoration:none; padding:0 14px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink); min-height:38px; display:inline-flex; align-items:center; white-space:nowrap}
 .linkchips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
 .linkchips a{font-size:13px; text-decoration:none; padding:8px 12px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink); min-height:36px; display:inline-flex; align-items:center}
 .linkchips a:hover{border-color:var(--acc)}
@@ -248,7 +260,7 @@ img.ava{object-fit:cover; padding:0}
 .sec h4{margin:0 0 6px; font-size:12px; font-weight:500; color:var(--ink-3)}
 .row{display:flex; align-items:center; gap:12px; width:100%; min-height:48px; text-align:left; border-bottom:1px solid var(--line); font-size:15px; text-decoration:none}
 .row:last-child{border-bottom:none}
-.row span{flex:1}
+.row span{flex:1; display:flex; align-items:center; gap:8px}
 .row small{color:var(--ink-3); font-size:13px}
 .row .chk{width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line-2); display:grid; place-items:center; font-size:13px; flex:none}
 .row[aria-checked="true"] .chk{background:var(--acc); border-color:var(--acc); color:#fff}
@@ -308,11 +320,12 @@ footer{color:var(--ink-3); font-size:12px; padding-block:8px 40px}
   <div class="wrap">
     <div class="bar__row">
       <div class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Dprofile Fest <span>&amp; Award</span></span><span class="brand__date">5 дек · Покровка, 47</span></div>
-      <button class="ibtn filterbtn" id="filterBtn" aria-label="Фильтры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="fdot" id="filterDot" hidden></span></button>
       <button class="ibtn searchbtn" id="searchBtn" aria-label="Поиск" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <button class="ibtn" id="menuBtn" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
-    <div class="bar__title"><b id="viewTitle">Программа</b><small id="viewSub"></small></div>
+    <div class="bar__title"><span class="bar__h"><b id="viewTitle">Программа</b><small id="viewSub"></small></span>
+      <button class="tbtn" id="filterBtn" aria-label="Фильтры"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Фильтры</span><em id="filterDot" hidden></em></button>
+      <button class="tbtn icon" id="favActions" aria-label="Действия с избранным" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
     <div class="searchrow" id="searchRow">
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input id="q" type="search" placeholder="Спикер, тема, компания" autocomplete="off"></label>
@@ -473,7 +486,8 @@ const filterCount = () => state.venues.size + state.kinds.size + state.floors.si
 function clearFilters(){ state.venues.clear(); state.kinds.clear(); state.floors.clear(); state.upcoming=false; }
 function filterLine(){
   const el=document.getElementById('filterLine'), n=filterCount();
-  const dot=document.getElementById('filterDot'); if(dot) dot.hidden=!n;
+  const dot=document.getElementById('filterDot'); if(dot){ dot.hidden=!n; dot.textContent=n||''; }
+  const fa=document.getElementById('favActions'); if(fa) fa.hidden = !(state.view==='plan' && state.plan.size);
   const progView = state.view==='list'||state.view==='grid';
   const fb=document.getElementById('filterBtn'); if(fb) fb.hidden = !progView;
   if(!n || !progView){ el.innerHTML=''; return; }
@@ -560,7 +574,7 @@ function renderPlan(el){
       <span class="remindbar__i">${on?ICON.bellOn:ICON.bell}</span>
       <span class="remindbar__t"><b>${on?'Напоминания включены':'Напоминания выключены'}</b><small>${on?`Пуш за ${state.lead} мин до каждого события`:'Пришлю пуш перед каждым событием'}</small></span>
       <span class="remindbar__a">${on?'Настроить':'Включить'}</span></button>
-    <div class="planmeta"><span>${plural(picks.length,'событие','события','событий')} · ${picks[0].start}–${picks[picks.length-1].end}</span><button class="linkbtn" data-icsall>${ICON.cal}В Календарь</button></div>`;
+    <div class="planmeta"><span>${picks[0].start}–${picks[picks.length-1].end}</span><button class="linkbtn" data-icsall>${ICON.cal}В Календарь</button></div>`;
   let prev=null;
   picks.forEach(e=>{
     if(prev){
@@ -649,7 +663,9 @@ function openSpeaker(name){
   openSheet(`<div class="person">${PHOTOS[name]?`<img class="hero" src="${PHOTOS[name]}" alt="${esc(name)}">`:`<span class="hero ini">${esc(initials(name))}</span>`}
       <div><h2>${esc(name)}</h2>${cs.length?`<div class="chips">${cs.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}</div></div>
     ${s.roles.map(r=>`<div class="where" style="margin-top:10px">${esc(r)}</div>`).join('')}
-    ${links.length?`<div class="linkchips">${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`:''}
+    ${links.length?`<div class="links">${(()=>{ const af=links.find(l=>/design-events\.fun/.test(l.url)); const rest=links.filter(l=>l!==af);
+       return (af?`<a class="links__main" href="${esc(af.url)}" target="_blank" rel="noopener"><span><b>Профиль на дизайн-афише</b><small>выступления, ссылки, темы</small></span><i>↗</i></a>`:'')
+         + (rest.length?`<div class="links__row">${rest.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`:''); })()}</div>`:''}
     <div class="sec"><h4>Выступления</h4><div class="items">${evs.map(e=>itemHTML(e,nm)).join('')}</div>
       ${evs.length>1?`<div class="act" style="margin-top:4px"><button class="btn${all?'':' primary'}" data-spkall="${esc(name)}">${all?'Убрать все из избранного':'Все выступления в избранное'}</button></div>`:''}</div>
     <div class="sec"><h4>Познакомиться</h4>${meet?`<p class="note" style="margin-top:0">Проще всего подойти сразу после выступления:</p><ul class="meet">${meet}</ul>`:`<p class="note" style="margin-top:0">Выступления уже прошли — ищите в фойе и на нетворкинге.</p>`}</div>
@@ -665,19 +681,23 @@ function openFilters(){
     <div class="fsec"><h4>Зал</h4><div class="fchips">${VENUES.map(v=>chip('data-venue',v.id,state.venues.has(v.id),`${esc(v.name)} <small>${esc(v.place.replace(/,? ?\d этаж/,'')||v.floor+' этаж')}</small>`)).join('')}</div></div>
     <div class="fbar"><button class="btn ghost" data-clearfilters ${filterCount()?'':'disabled'}>Сбросить</button><button class="btn primary" data-close>Показать ${plural(total,'событие','события','событий')}</button></div>`,'filters');
 }
+function openFavActions(){
+  const picks=picksSorted();
+  openSheet(`<h2>Избранное</h2><p class="note" style="margin-top:6px">${plural(picks.length,'событие','события','событий')}</p>
+    <div class="sec" style="border-top:none; margin-top:6px">
+      <button class="row" data-icsall><span>${ICON.cal} Добавить в Календарь</span><small>с будильником</small></button>
+      <button class="row" data-export="png"><span>Сохранить картинкой</span></button>
+      <button class="row" data-export="pdf"><span>Сохранить PDF</span></button>
+      <button class="row" data-copy><span>Скопировать текстом</span></button>
+      <button class="row" data-clearplan><span style="color:var(--acc)">Очистить избранное</span></button>
+    </div>`,'favactions');
+}
 function openMenu(){
   const nm=nowMin(), picks=picksSorted();
   openSheet(`<h2>Меню</h2>
     <div class="sec"><h4>Напоминания</h4>
       <button class="row" role="switch" ${pushState()==='on'?'data-pushoff':'data-pushon'} aria-checked="${pushState()==='on'}"><span>Пуш-уведомления</span><small>за ${state.lead} мин</small><i class="switch"></i></button>
       <button class="row" data-openremind><span>Настроить напоминания</span></button>
-      <button class="row" data-icsall ${picks.length?'':'disabled'}><span>Добавить избранное в Календарь</span><small>${picks.length?'с будильником':'пусто'}</small></button>
-    </div>
-    <div class="sec"><h4>Избранное</h4>
-      <button class="row" data-export="png" ${picks.length?'':'disabled'}><span>Сохранить картинкой</span></button>
-      <button class="row" data-export="pdf" ${picks.length?'':'disabled'}><span>Сохранить PDF</span></button>
-      <button class="row" data-copy ${picks.length?'':'disabled'}><span>Скопировать текстом</span></button>
-      <button class="row" data-clearplan ${picks.length?'':'disabled'}><span>Очистить план</span></button>
     </div>
     ${narrow()?'':`<div class="sec"><h4>Вид</h4><button class="row" data-go="grid"><span>Сетка залов</span></button></div>`}
     <div class="sec"><h4>Источники</h4>
@@ -774,8 +794,7 @@ function openPushHelp(){
         <li>Откройте Dprofile Fest с иконки на экране</li>
         <li>Снова нажмите «Включить уведомления» и разрешите их</li>
       </ol>
-      <p class="note">Если вы в приложении Claude или Telegram — сначала откройте эту страницу в Safari: ${esc(location.host)}</p>
-      <div class="act"><button class="btn" data-copylink>Скопировать ссылку</button></div>`
+      <p class="note">Работает в Safari на iOS 16.4 и новее.</p>`
     : st==='denied' ? `<p class="desc" style="margin-top:10px">Уведомления запрещены для этого приложения. Разрешите их: Настройки → Уведомления → Dprofile Fest, затем вернитесь сюда.</p>`
     : st==='unsupported' ? `<p class="desc" style="margin-top:10px">Этот браузер не умеет пуш-уведомления. На айфоне откройте страницу в Safari и добавьте на экран «Домой»; на Android — в Chrome.</p>`
     : `<p class="desc" style="margin-top:10px">Разрешите уведомления в системном окне — иначе напоминания не придут.</p><div class="act"><button class="btn primary" data-pushon>Включить уведомления</button></div>`;
@@ -908,7 +927,7 @@ function flyHeart(from){
 function refreshSheet(){
   if(!sheetKind) return;
   const top=sheet.scrollTop;
-  if(sheetKind==='menu') openMenu(); else if(sheetKind==='filters') openFilters(); else if(sheetKind==='remind') openRemind(); else if(sheetKind==='pushhelp') openPushHelp();
+  if(sheetKind==='menu') openMenu(); else if(sheetKind==='favactions') openFavActions(); else if(sheetKind==='filters') openFilters(); else if(sheetKind==='remind') openRemind(); else if(sheetKind==='pushhelp') openPushHelp();
   else if(sheetKind.startsWith('speaker:')) openSpeaker(sheetKind.slice(8));
   else if(sheetKind.startsWith('event:')) openEvent(sheetKind.slice(6));
   sheet.scrollTop=top;
@@ -965,6 +984,7 @@ document.addEventListener('click', ev=>{
     t.dataset.armed='1'; t.querySelector('span').textContent='Нажмите ещё раз, чтобы очистить'; return; }
 });
 scrim.addEventListener('click', closeSheet);
+document.getElementById('favActions').addEventListener('click', openFavActions);
 document.getElementById('filterBtn').addEventListener('click', ()=> sheetKind==='filters'?closeSheet():openFilters());
 document.getElementById('menuBtn').addEventListener('click', ()=> sheetKind==='menu'?closeSheet():openMenu());
 document.getElementById('searchBtn').addEventListener('click', e=>{
