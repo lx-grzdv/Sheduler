@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="build" content="1796464215">
+<meta name="build" content="1796468522">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dprofile Fest — мой план</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -161,6 +161,11 @@ body.sheet-open .snack{bottom:calc(16px + var(--bot))}
 .item .sp b{font-weight:400; color:var(--ink-2)}
 .item.picked h3{color:var(--acc)}
 .item.past{opacity:.45}
+.livetag{color:var(--acc); font-weight:600; display:inline-flex; align-items:center; gap:6px}
+.livetag::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--acc); animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.prog{height:3px; border-radius:2px; background:var(--line-2); margin:7px 0 2px; overflow:hidden}
+.prog i{display:block; height:100%; border-radius:2px; background:var(--acc)}
 .add{display:none; flex:none; width:44px; height:44px; margin:-6px -8px 0 0; display:grid; place-items:center; border-radius:50%; color:var(--ink-3); font-size:22px; line-height:1}
 .add:hover{color:var(--ink); background:var(--surface)}
 .picked .add{color:var(--acc)}
@@ -511,9 +516,12 @@ function filterLine(){
 function itemHTML(e, nm){
   const picked=state.plan.has(e.id), past = nm!==null && e.endMin<=nm;
   const sp = e.speakers.length ? `<div class="sp">${e.venue==='merch'?'':`<span class="faces">${e.speakers.slice(0,4).map(s=>ava(s.name,'face')).join('')}</span>`}<span>${e.speakers.slice(0,2).map(s=>`<b>${esc(s.name)}</b>`).join(', ')}${e.speakers.length>2?` и ещё ${e.speakers.length-2}`:''}</span></div>` : '';
-  return `<div class="item${picked?' picked':''}${past?' past':''}">
+  const live = nm!==null && e.startMin<=nm && e.endMin>nm;
+  const pct = live ? Math.round((nm-e.startMin)/(e.endMin-e.startMin)*100) : 0;
+  return `<div class="item${picked?' picked':''}${past?' past':''}${live?' live':''}">
     <button class="item__body" data-ev="${e.id}">
-      <div class="meta"><span class="vn">${esc(V[e.venue].name)}</span><span>${e.start}–${e.end}</span><span>${esc(placeOf(e))}</span></div>
+      <div class="meta"><span class="vn">${esc(V[e.venue].name)}</span>${live?`<span class="livetag">идёт · ещё ${e.endMin-nm} мин</span>`:`<span>${e.start}–${e.end}</span>`}<span>${esc(placeOf(e))}</span></div>
+      ${live?`<div class="prog" aria-hidden="true"><i style="width:${pct}%"></i></div>`:''}
       <h3>${esc(e.title)}</h3>${sp}
     </button>
     <button class="heart" data-pick="${e.id}" aria-label="${picked?'Убрать из избранного':'В избранное'}" aria-pressed="${picked}">${HEART}</button>
