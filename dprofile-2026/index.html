@@ -173,6 +173,53 @@ main{padding-bottom:30px}
   .hplace{display:none}
   .sheet{left:0; top:auto; width:100%; max-height:88vh; border-left:none; border-top:1px solid var(--line); border-radius:18px 18px 0 0}
 }
+
+/* — ещё тише — */
+header.top{padding-block:32px 0; border-bottom:none}
+h1{font-size:clamp(26px,4vw,36px); margin-top:10px}
+.mark{font-size:13px}
+.counts,.subline{display:none}
+.sources{margin-top:10px; gap:16px}
+.src{padding:0; border:none; border-radius:0; font-size:13px}
+.src b{font-weight:400; color:var(--ink-2)}
+.src span{display:none}
+.src:hover b{color:var(--ink)}
+.tabs{margin-top:26px; border-bottom:1px solid var(--line)}
+.tab{padding:10px 0; margin-bottom:-1px}
+.tab .badge{background:none; color:var(--acc); padding:0; min-width:0; margin-left:4px; font-size:13px}
+.toolbar{border-bottom:none; padding-block:12px}
+.search{background:none; border:none; border-bottom:1px solid var(--line); border-radius:0; padding:8px 0}
+.search:focus-within{border-color:var(--ink-3)}
+.chip{border:none; padding:4px 0; margin-right:12px; color:var(--ink-3); border-radius:0}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{color:var(--ink); background:none; box-shadow:inset 0 -1px 0 var(--acc)}
+.chip.plain[aria-pressed="true"]{background:none; color:var(--ink)}
+.gridwrap{border:none; border-radius:0; margin-top:6px}
+.gridhead{border-bottom-color:var(--line)}
+.gridhead .hcell,.gcol{border-left-color:transparent}
+.hourline{opacity:.6}
+.hourline.half{display:none}
+.ev{border:none; border-radius:4px; background:var(--surface)}
+.ev.break{display:none}
+.cards{gap:0; grid-template-columns:1fr}
+.card{background:none; border:none; border-radius:0; padding:4px 0 14px; border-bottom:1px solid var(--line)}
+.cards .card:last-child{border-bottom:none; padding-bottom:4px}
+.card.picked h3{color:var(--acc)}
+.card .sp b{font-weight:400; color:var(--ink-2)}
+.card .sp{color:var(--ink-3)}
+.slot{border-top:none; padding-block:10px}
+.slot .st{padding-top:6px}
+.kind{display:none}
+.star{border:none; width:34px; height:34px; font-size:18px}
+.card.picked .star{background:none; color:var(--acc)}
+.btn{border:none; padding:10px 0; margin-right:14px; min-height:0; color:var(--ink-2)}
+.btn:hover{color:var(--ink)}
+.btn.primary{background:none; color:var(--acc); padding:10px 0}
+.prow{border-top:none}
+.prow .card{border-left:1px solid var(--acc); padding-bottom:2px; border-bottom:none}
+footer{border-top:none; font-size:12px}
+.mark{flex-wrap:wrap; gap:4px 10px}
+@media (max-width:700px){.sources{gap:4px 16px; flex-wrap:wrap}}
 </style></head><body>
 
 <header class="top">
@@ -180,11 +227,11 @@ main{padding-bottom:30px}
     <div class="brandrow">
       <div>
         <div class="mark"><i></i><b>Dprofile Fest &amp; Award 2026</b> · 5 декабря · ЦДП, Покровка, 47</div>
-        <h1>Куда пойти на фестивале</h1>
+        <h1>Программа</h1>
         <p class="subline" id="subline"></p>
         <div class="sources">
-          <a class="src" href="https://dprofile.ru/award" target="_blank" rel="noopener"><b>Официальная программа</b>dprofile.ru/award</a>
-          <a class="src" href="https://dpfa2026.2do.agency/?tab=program" target="_blank" rel="noopener"><b>Приложение DPFA 2026</b>карта площадки</a>
+          <a class="src" href="https://dprofile.ru/award" target="_blank" rel="noopener"><b>Официальная программа</b></a>
+          <a class="src" href="https://dpfa2026.2do.agency/?tab=program" target="_blank" rel="noopener"><b>Приложение и карта площадки</b></a>
         </div>
       </div>
       <div class="counts" id="counts"></div>
@@ -204,8 +251,8 @@ main{padding-bottom:30px}
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg>
         <input id="q" type="search" placeholder="Спикер, тема, компания…" autocomplete="off">
       </label>
-      <button class="chip plain" id="breaksBtn" aria-pressed="true">Перерывы</button>
-      <button class="chip plain" id="onlyPlanBtn" aria-pressed="false">Только мой план</button>
+      
+      
     </div>
     <div class="chips" id="venueChips"></div>
   </div>
@@ -254,7 +301,7 @@ const vlabel = v => v.name + (v.by ? ' '+v.by : '');
 
 const T0=600, T1=1260, PAD=14;
 const narrow = () => window.innerWidth < 700;
-const state = { view: narrow() ? 'list' : 'grid', q:'', venues:new Set(), breaks:true, onlyPlan:false, plan:new Set() };
+const state = { view: narrow() ? 'list' : 'grid', q:'', venues:new Set(), breaks:false, onlyPlan:false, plan:new Set() };
 
 /* ---------- план: db, если доступна, иначе localStorage ---------- */
 const LS='dprofile-2026-plan-v2';
@@ -386,7 +433,7 @@ function renderGrid(){
         <div class="gcol ruler">${lines}${ruler}</div>${body}${now}
       </div>
     </div>
-    <p class="hint" style="margin-top:8px">Столбцы — залы, вертикаль — время. Клик по блоку открывает описание и ставит его в план.${nm!==null?' Красная линия — текущее время.':''}</p>`;
+    `;
   if(nm!==null){ document.getElementById('gridwrap').scrollTop=Math.max(0,(nm-T0)*PPM+PAD-140); }
 }
 
@@ -634,8 +681,6 @@ document.addEventListener('click', ev=>{
   if(ev.target.id==='scrim') closeSheet();
 });
 document.getElementById('q').addEventListener('input', e=>{ state.q=e.target.value.trim(); if(state.view!=='plan') render(); });
-document.getElementById('breaksBtn').addEventListener('click', e=>{ state.breaks=!state.breaks; e.currentTarget.setAttribute('aria-pressed',String(state.breaks)); render(); });
-document.getElementById('onlyPlanBtn').addEventListener('click', e=>{ state.onlyPlan=!state.onlyPlan; e.currentTarget.setAttribute('aria-pressed',String(state.onlyPlan)); render(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
 
 header(); render();
