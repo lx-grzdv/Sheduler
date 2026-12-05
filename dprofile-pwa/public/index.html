@@ -505,9 +505,9 @@ let swReg = null;
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js').then(r=>{ swReg=r; }).catch(()=>{}); }
 const b64 = s => { const p='='.repeat((4-s.length%4)%4); const r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from([...r].map(c=>c.charCodeAt(0))); };
 function pushState(){
+  if(isIOS && !standalone) return 'needs-home';
   if(push.on && pushSupported && Notification.permission==='granted') return 'on';
   if(pushSupported && Notification.permission==='denied') return 'denied';
-  if(isIOS && !standalone) return 'needs-home';
   if(!pushSupported) return 'unsupported';
   return 'off';
 }
