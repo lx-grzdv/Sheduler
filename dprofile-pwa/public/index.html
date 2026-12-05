@@ -87,7 +87,7 @@ h1,h2,h3{margin:0; font-family:"Inter Tight","Inter",sans-serif; text-wrap:balan
 .badge{color:var(--acc); font-size:13px; font-weight:600}
 .badge:empty{display:none}
 
-main{padding-block:8px 40px}
+main{padding-block:8px 40px; min-height:calc(100dvh - 120px)}
 
 /* сердце */
 .heart{flex:none; width:44px; height:44px; margin:-8px -8px 0 0; display:grid; place-items:center; border-radius:50%; color:var(--ink-3)}
@@ -103,10 +103,10 @@ main{padding-block:8px 40px}
 .favbtn svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2}
 .favbtn.on{color:var(--acc)} .favbtn.on svg{fill:currentColor}
 .bigheart{color:var(--acc); margin-bottom:10px} .bigheart svg{width:44px; height:44px; fill:none; stroke:currentColor; stroke-width:1.5}
-.snack{position:fixed; left:16px; right:16px; bottom:calc(84px + var(--bot)); z-index:65; margin:0 auto; max-width:480px;
+.snack{position:fixed; left:50%; translate:-50% 0; width:min(360px, calc(100% - 40px)); bottom:calc(max(14px, calc(env(safe-area-inset-bottom) - 4px)) + 72px); z-index:65;
   transform:translateY(16px) scale(.98); opacity:0; visibility:hidden;
   background:rgba(36,37,42,.80); -webkit-backdrop-filter:blur(28px) saturate(180%); backdrop-filter:blur(28px) saturate(180%);
-  border:1px solid rgba(255,255,255,.10); border-radius:24px; box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.10); border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
   color:var(--ink); padding:6px 6px 6px 8px; display:flex; align-items:center; gap:10px; font-size:14px;
   transition:transform .3s cubic-bezier(.2,.9,.3,1.2), opacity .2s, visibility .2s}
 .snack.open{transform:none; opacity:1; visibility:visible}
@@ -286,10 +286,10 @@ footer{color:var(--ink-3); font-size:12px; padding-block:8px 40px}
 
 @media (max-width:899px){
   .bar{backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--bg)}
-  .tabs{position:fixed; left:16px; right:16px; bottom:calc(10px + var(--bot)); z-index:40; gap:0; padding:6px;
+  .tabs{position:fixed; left:50%; transform:translateX(-50%); width:min(360px, calc(100% - 40px)); bottom:max(14px, calc(env(safe-area-inset-bottom) - 4px)); z-index:40; gap:0; padding:5px;
     background:rgba(40,41,46,.55); -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
-    border:1px solid rgba(255,255,255,.10); border-radius:28px; box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
-  .tab{flex:1; flex-direction:column; gap:2px; font-size:11px; padding:7px 0 6px; border-bottom:none; margin:0; border-radius:22px; transition:background .2s, color .2s}
+    border:1px solid rgba(255,255,255,.10); border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)}
+  .tab{flex:1; flex-direction:column; gap:2px; font-size:11px; padding:7px 0 6px; border-bottom:none; margin:0; border-radius:999px; transition:background .2s, color .2s}
   .tab svg{display:block}
   .tab[data-view="grid"]{display:none}
   .tab[aria-selected="true"]{color:var(--ink); background:rgba(255,255,255,.10)}
