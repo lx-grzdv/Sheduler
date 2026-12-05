@@ -39,3 +39,20 @@ export async function body(req) {
   if (req.body && typeof req.body === 'object') return req.body;
   let s = ''; for await (const c of req) s += c; return s ? JSON.parse(s) : {};
 }
+
+/* цикл «раз в минуту»: блокировка по минуте, чтобы не плодить параллельные цепочки */
+const LOCK = 'meta/loop.json';
+export async function claimMinute(min) {
+  try {
+    const r = await get(LOCK, { access: 'private', useCache: false });
+    if (r && r.statusCode === 200) {
+      const cur = JSON.parse(await new Response(r.stream).text());
+      if (cur.last >= min) return false;
+      await put(LOCK, JSON.stringify({ last: min, at: Date.now() }), { access: 'private', addRandomSuffix: false, ifMatch: r.blob.etag, contentType: 'application/json' });
+    } else {
+      await put(LOCK, JSON.stringify({ last: min, at: Date.now() }), { access: 'private', addRandomSuffix: false, allowOverwrite: false, contentType: 'application/json' });
+    }
+    return true;
+  } catch (e) { return false; }
+}
+export const kick = host => fetch(`https://${host}/api/tick?key=${encodeURIComponent(process.env.CRON_SECRET)}`, { signal: AbortSignal.timeout(8000) }).catch(() => {});

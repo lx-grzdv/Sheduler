@@ -1,10 +1,14 @@
-import { EVENTS, FEST_DATE, allSubIds, readSub, writeSub, removeSub, send, mskNow, toMin } from './_lib.js';
+import { waitUntil } from '@vercel/functions';
+import { EVENTS, FEST_DATE, allSubIds, readSub, writeSub, removeSub, send, mskNow, toMin, claimMinute, kick } from './_lib.js';
 
+const END = 21 * 60;           // после 21:00 цепочка останавливается
 export default async function handler(req, res) {
   const auth = req.headers.authorization || '';
   if (auth !== `Bearer ${process.env.CRON_SECRET}` && req.query?.key !== process.env.CRON_SECRET) return res.status(401).end();
   const { day, min } = mskNow();
-  if (day !== FEST_DATE) return res.json({ skipped: day });
+  if (day !== FEST_DATE || min > END) return res.json({ skipped: day, min });
+  if (!(await claimMinute(min))) return res.json({ dup: true, min });
+
   let pushed = 0, subs = 0;
   for (const id of await allSubIds()) {
     const s = await readSub(id); if (!s) continue; subs++;
@@ -19,6 +23,10 @@ export default async function handler(req, res) {
     }
     if (gone) await removeSub(id); else await writeSub(id, s);
   }
-  console.log(JSON.stringify({ tick: min, subs, pushed, cron: auth.startsWith('Bearer') }));
-  res.json({ ok: true, now: min, subs, pushed });
+  console.log(JSON.stringify({ tick: min, subs, pushed }));
+
+  // следующий шаг цепочки — в начале следующей минуты
+  const msToNext = 60000 - (Date.now() % 60000) + 1500;
+  waitUntil(new Promise(r => setTimeout(r, msToNext)).then(() => kick(req.headers.host)));
+  res.json({ ok: true, now: min, subs, pushed, next_in_ms: msToNext });
 }
