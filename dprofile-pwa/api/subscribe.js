@@ -18,7 +18,7 @@ export default async function handler(req, res) {
     await writeSub(b.id, { sub: { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } }, picks, lead, sent, updated: Date.now() });
     let test = null;
     if (b.test) test = await send(sub, { title: 'Уведомления включены', body: `Напомню за ${lead} мин до каждого события из «Моего плана».`, tag: 'test' });
-    waitUntil(kick(req.headers.host));   // будим цепочку напоминаний, если она уснула
+    waitUntil(kick());   // будим цепочку напоминаний, если она уснула
     res.json({ ok: true, picks: picks.length, test });
   } catch (e) { res.status(500).json({ error: 'server' }); }
 }

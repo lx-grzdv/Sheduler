@@ -27,6 +27,6 @@ export default async function handler(req, res) {
 
   // следующий шаг цепочки — в начале следующей минуты
   const msToNext = 60000 - (Date.now() % 60000) + 1500;
-  waitUntil(new Promise(r => setTimeout(r, msToNext)).then(() => kick(req.headers.host)));
+  waitUntil(new Promise(r => setTimeout(r, msToNext)).then(() => kick()));
   res.json({ ok: true, now: min, subs, pushed, next_in_ms: msToNext });
 }

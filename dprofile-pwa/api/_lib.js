@@ -55,4 +55,4 @@ export async function claimMinute(min) {
     return true;
   } catch (e) { return false; }
 }
-export const kick = host => fetch(`https://${host}/api/tick?key=${encodeURIComponent(process.env.CRON_SECRET)}`, { signal: AbortSignal.timeout(8000) }).catch(() => {});
+export const kick = () => fetch(`https://dpfa-plan.vercel.app/api/tick?key=${encodeURIComponent(process.env.CRON_SECRET)}`, { signal: AbortSignal.timeout(8000) }).catch(() => {});
