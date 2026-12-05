@@ -66,6 +66,43 @@ h1,h2,h3{margin:0; font-family:"Inter Tight","Inter",sans-serif; text-wrap:balan
 
 main{padding-block:8px 40px}
 
+/* сердце */
+.heart{flex:none; width:44px; height:44px; margin:-8px -8px 0 0; display:grid; place-items:center; border-radius:50%; color:var(--ink-3)}
+.heart svg{fill:none; stroke:currentColor; stroke-width:1.7; transition:transform .15s}
+.heart:hover{color:var(--ink)}
+.heart[aria-pressed="true"]{color:var(--acc)}
+.heart[aria-pressed="true"] svg{fill:currentColor; animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.flyheart{position:fixed; z-index:70; width:28px; height:28px; color:var(--acc); pointer-events:none}
+.flyheart svg{width:28px; height:28px; fill:currentColor; stroke:none}
+.tab.bump svg{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.tab.bump .badge{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.favbtn svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2}
+.favbtn.on{color:var(--acc)} .favbtn.on svg{fill:currentColor}
+.bigheart{color:var(--acc); margin-bottom:10px} .bigheart svg{width:44px; height:44px; fill:none; stroke:currentColor; stroke-width:1.5}
+.snack{position:fixed; left:50%; bottom:calc(76px + var(--bot)); transform:translate(-50%,20px); opacity:0; visibility:hidden; z-index:45; width:min(440px,calc(100% - 20px)); background:#F4F4F0; color:#171717; border-radius:14px; padding:6px 6px 6px 14px; display:flex; align-items:center; gap:6px; font-size:14px; box-shadow:0 12px 30px rgba(0,0,0,.45); transition:transform .25s, opacity .25s, visibility .25s}
+.snack.open{transform:translate(-50%,0); opacity:1; visibility:visible}
+.snack__t{flex:1; line-height:1.3}
+.snack__a{background:var(--acc); color:#fff; font-weight:600; border-radius:999px; padding:0 14px; min-height:38px; white-space:nowrap}
+.snack__x{width:38px; height:38px; color:#6E6E73}
+@media (min-width:900px){ .snack{bottom:24px} }
+/* люди */
+.seg{display:flex; background:var(--surface); border-radius:12px; padding:3px; margin-top:10px}
+.seg button{flex:1; min-height:38px; border-radius:9px; font-size:14px; font-weight:500; color:var(--ink-2)}
+.seg button[aria-selected="true"]{background:var(--surface-2); color:var(--ink)}
+.company .letter b{color:var(--ink); font-weight:600}
+.spk__t{max-width:42%; text-align:right; white-space:normal; line-height:1.3; font-size:12px}
+.person{display:flex; gap:16px; align-items:center; padding-right:40px}
+.person .hero{margin:0; flex:none}
+.hero.ini{display:grid; place-items:center; background:var(--surface-2); font-family:"Inter Tight",sans-serif; font-size:28px; font-weight:600; color:var(--ink-2)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.chip{font-size:12px; padding:3px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2)}
+.meet{margin:6px 0 0; padding-left:18px; font-size:14px; color:var(--ink-2); display:flex; flex-direction:column; gap:6px}
+.meet b{color:var(--ink)}
+.linkchips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.linkchips a{font-size:13px; text-decoration:none; padding:8px 12px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink); min-height:36px; display:inline-flex; align-items:center}
+.linkchips a:hover{border-color:var(--acc)}
+
 /* лента */
 .slot{display:grid; grid-template-columns:56px 1fr; gap:10px; padding-top:14px}
 .slot .st{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:16px; padding-top:2px; position:sticky; top:72px; align-self:start}
@@ -82,7 +119,7 @@ main{padding-block:8px 40px}
 .item .sp b{font-weight:400; color:var(--ink-2)}
 .item.picked h3{color:var(--acc)}
 .item.past{opacity:.45}
-.add{flex:none; width:44px; height:44px; margin:-6px -8px 0 0; display:grid; place-items:center; border-radius:50%; color:var(--ink-3); font-size:22px; line-height:1}
+.add{display:none; flex:none; width:44px; height:44px; margin:-6px -8px 0 0; display:grid; place-items:center; border-radius:50%; color:var(--ink-3); font-size:22px; line-height:1}
 .add:hover{color:var(--ink); background:var(--surface)}
 .picked .add{color:var(--acc)}
 .nowmark{scroll-margin-top:130px; display:flex; align-items:center; gap:8px; color:var(--acc); font-size:12px; font-weight:600; margin-top:14px}
@@ -106,7 +143,7 @@ img.ava{object-fit:cover; padding:0}
 .spk__b{flex:1}
 .spk__b b{display:block; font-weight:500}
 .spk__b span{display:block; font-size:13px; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.spk__t{font-size:13px; color:var(--ink-2); white-space:nowrap}
+.spk__t{font-size:12px; color:var(--ink-2); max-width:42%; text-align:right; line-height:1.3}
 
 /* план */
 .planhead{display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding:14px 0 4px}
@@ -229,8 +266,8 @@ footer{color:var(--ink-3); font-size:12px; padding-block:8px 40px}
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Программа</button>
       <button class="tab" role="tab" data-view="grid">Сетка залов</button>
-      <button class="tab" role="tab" data-view="speakers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Спикеры</button>
-      <button class="tab" role="tab" data-view="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Мой план<span class="badge" id="planBadge"></span></button>
+      <button class="tab" role="tab" data-view="speakers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Люди</button>
+      <button class="tab" role="tab" data-view="plan" id="favTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.3 4.5 6.8 4.5c2.1 0 3.5 1.2 5.2 3.1 1.7-1.9 3.1-3.1 5.2-3.1 3.5 0 5.4 3.5 4.1 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>Избранное<span class="badge" id="planBadge"></span></button>
     </nav>
   </div>
 </header>
@@ -241,6 +278,7 @@ footer{color:var(--ink-3); font-size:12px; padding-block:8px 40px}
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Подробности"></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="snack" id="snack" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -283,8 +321,33 @@ const PHOTOS = {"Александр Лагута": "data:image/jpeg;base64,/9j/4
 const ava = (n, cls='ava') => PHOTOS[n] ? `<img class="${cls}" src="${PHOTOS[n]}" alt="" loading="lazy">` : `<span class="${cls}">${esc(initials(n))}</span>`;
 const initials = n => n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
-const VIEWS = {list:'Программа', grid:'Сетка залов', speakers:'Спикеры', plan:'Мой план'};
-const state = { view:'list', q:'', venues:new Set(), plan:new Set(), remind:true, lead:10 };
+const COMPANY = {
+  "Александр Лагута":["Dprofile"], "Виктор Рындин":["Dprofile","Wemakefab"], "Егор Грачев":["Wemakefab"],
+  "Александр Сучков":["Perasperadastra"], "Александра Спиридонова":["Т-Банк"], "Катя Тюхай":["Т-Банк","БВШД"],
+  "Алексей Ларионов":["Tilda Publishing"], "Никита Обухов":["Tilda Publishing"], "Антон Командин":["Tilda Publishing"],
+  "Лия Альмухамедова":["dzendesign"], "Алина Васильева":["Depot"], "Алина Ермакова":["ВТБ"], "Евгений Семенов":["ВТБ"],
+  "Анастасия Рослова":["Phygital+"], "Андрей Сергунин":["ЦЕХ"], "Аня Мазина":["1:30 Studio","БВШД"], "Артём Казаков":["Pinkman","БВШД"],
+  "Дима Краснов":["the wak","БВШД"], "Оля Кутовая":["Dotorg","БВШД"], "Саша Никифоров":["Sensesay","БВШД"],
+  "Екатерина Слободская":["BBDO Branding","БВШД"], "Егор Пермяков":["ДОМ Ленты (ОБИ)"], "Константин Замуренко":["VK"],
+  "Михаил Пономаренко":["hh.ru"], "Павел Баранов":["CreativePeople"], "Павел Кондаков":["Щёлочь"], "Юлия Елина":["Щёлочь"],
+  "Полина Конкина":["Bang Bang Education"], "Юрий Лебедев":["Самокат"], "Ян Зарецкий":["МТС"],
+  "Богдан Астафуров":["Мультибрендинг"], "Саша Коченко":["Мультибрендинг"], "Сергей Соловьёв":["Мультибрендинг"]
+};
+const LINKS = {"Александр Лагута": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/aleksandr-laguta"}, {"label": "Telegram-канал «Лагута Лагута»", "url": "https://t.me/lagutalaguta"}, {"label": "Клуб «Плюс к уровню»", "url": "https://plustolevel.ru"}, {"label": "Профиль на Dprofile", "url": "https://dprofile.ru/laguta"}], "Александр Сучков": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/aleksandr-suchkov"}, {"label": "Сайт школы Perasperadastra", "url": "https://perasperadastra.ru"}], "Александра Спиридонова": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/aleksandra-spiridonova"}], "Алексей Ларионов": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/aleksei-larionov"}], "Алина Васильева": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/alina-vasileva"}], "Алина Ермакова": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/alina-ermakova"}], "Анастасия Рослова": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/anastasiya-roslova"}], "Андрей Сергунин": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/andrei-sergunin"}], "Антон Командин": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/anton-komandin"}], "Аня Мазина": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/anna-mazina"}], "Артём Казаков": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/artem-kazakov"}, {"label": "Сайт студии Pinkman", "url": "https://pinkman.ru/"}], "Богдан Астафуров": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/bogdan-astafurov"}], "Виктор Рындин": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/viktor-ryndin"}, {"label": "Сайт агентства Wemakefab", "url": "https://www.wemakefab.ru"}, {"label": "Telegram-канал Wemakefab", "url": "https://t.me/wemakefab"}], "Дима Краснов": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/dima-krasnov"}], "Егор Пермяков": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/egor-permyakov"}], "Екатерина Слободская": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/ekaterina-slobodskaya"}], "Константин Замуренко": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/konstantin-zamurenko"}], "Михаил Пономаренко": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/misha-ponomarenko"}], "Оля Кутовая": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/olga-kutovaya"}, {"label": "Агентство Dotorg на Behance", "url": "https://www.behance.net/dotorg"}], "Полина Конкина": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/polina-konkina"}], "Саша Коченко": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/sasha-kochenko"}], "Саша Никифоров": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/aleksandr-nikiforov"}, {"label": "Сайт агентства Sensesay", "url": "https://sensesay.ru"}], "Сергей Соловьёв": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/sergei-solovev"}], "Юлия Елина": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/yuliya-elina"}], "Юрий Лебедев": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/yurii-lebedev"}], "Ян Зарецкий": [{"label": "Профиль на дизайн-афише", "url": "https://design-events.fun/speakers/yan-zaretskii"}], "Никита Обухов": [{"label": "Tilda Publishing", "url": "https://tilda.cc/ru/"}]};
+const companiesOf = n => COMPANY[n] || [];
+const HEART = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.3 4.5 6.8 4.5c2.1 0 3.5 1.2 5.2 3.1 1.7-1.9 3.1-3.1 5.2-3.1 3.5 0 5.4 3.5 4.1 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>`;
+/* где поймать спикера: ближайшее выступление или «сейчас» */
+function catchHint(name){
+  const s=SPK.get(name); if(!s) return '';
+  const nm=nowMin(); const evs=s.events.map(id=>byId[id]).sort((a,b)=>a.startMin-b.startMin);
+  const live = nm!==null && evs.find(e=>e.startMin<=nm && e.endMin>nm);
+  if(live) return `сейчас · ${placeOf(live)} до ${live.end}`;
+  const next = evs.find(e=>nm===null || e.startMin>nm);
+  if(next) return `${next.start} · ${placeOf(next)}`;
+  return 'выступления прошли';
+}
+const VIEWS = {list:'Программа', grid:'Сетка залов', speakers:'Люди', plan:'Избранное'};
+const state = { view:'list', q:'', venues:new Set(), plan:new Set(), remind:true, lead:10, people:'name' };
 const startHash = location.hash.slice(1); if(VIEWS[startHash]) state.view = startHash;
 
 /* ---------- хранение ---------- */
@@ -347,7 +410,7 @@ function itemHTML(e, nm){
       <div class="meta"><span class="vn">${esc(V[e.venue].name)}</span><span>${e.start}–${e.end}</span><span>${esc(placeOf(e))}</span></div>
       <h3>${esc(e.title)}</h3>${sp}
     </button>
-    <button class="add" data-pick="${e.id}" aria-label="${picked?'Убрать из плана':'Добавить в план'}" aria-pressed="${picked}">${picked?'★':'+'}</button>
+    <button class="heart" data-pick="${e.id}" aria-label="${picked?'Убрать из избранного':'В избранное'}" aria-pressed="${picked}">${HEART}</button>
   </div>`;
 }
 function slotsHTML(evs, nm, withNow){
@@ -372,27 +435,38 @@ function renderList(el){
   el.innerHTML = slotsHTML(evs, nm, true);
   if(!scrolledToNow && nm!==null && nm>=evs[0].startMin && !state.q){ scrolledToNow=true; const m=document.getElementById('nowMark'); if(m) m.scrollIntoView({block:'start'}); }
 }
+function personRow(s, sub){
+  const has=s.events.some(id=>state.plan.has(id));
+  return `<button class="spk${has?' has':''}" data-spk="${esc(s.name)}">${ava(s.name)}
+      <span class="spk__b"><b>${esc(s.name)}</b><span>${esc(sub)}</span></span>
+      <span class="spk__t">${esc(catchHint(s.name))}</span></button>`;
+}
 function renderSpeakers(el){
   const q=state.q.toLowerCase();
-  const list = SPEAKERS.filter(s=>!q || (s.name+' '+s.roles.join(' ')).toLowerCase().includes(q))
+  const list = SPEAKERS.filter(s=>!q || (s.name+' '+s.roles.join(' ')+' '+companiesOf(s.name).join(' ')).toLowerCase().includes(q))
     .filter(s=>!state.venues.size || s.events.some(id=>state.venues.has(byId[id].venue)));
-  if(!list.length){ el.innerHTML=`<div class="empty"><h2>Никого не нашлось</h2><p>Попробуйте фамилию или компанию.</p></div>`; return; }
-  let L=''; el.innerHTML = `<p class="note" style="margin:8px 0 0">${plural(list.length,'спикер','спикера','спикеров')}. Нажмите на имя, чтобы увидеть выступления и добавить их в план.</p>` + list.map(s=>{
+  const seg = `<div class="seg" role="tablist"><button role="tab" data-people="name" aria-selected="${state.people==='name'}">Спикеры</button><button role="tab" data-people="company" aria-selected="${state.people==='company'}">Компании</button></div>`;
+  if(!list.length){ el.innerHTML=seg+`<div class="empty"><h2>Никого не нашлось</h2><p>Попробуйте фамилию или компанию.</p></div>`; return; }
+  if(state.people==='company'){
+    const groups=new Map();
+    list.forEach(s=>{ const cs=companiesOf(s.name); (cs.length?cs:['Другие']).forEach(c=>{ if(!groups.has(c)) groups.set(c,[]); groups.get(c).push(s); }); });
+    const order=[...groups.entries()].sort((a,b)=> b[1].length-a[1].length || a[0].localeCompare(b[0],'ru'));
+    el.innerHTML = seg + `<p class="note" style="margin:4px 0 0">${plural(order.length,'компания','компании','компаний')}. Рядом с каждым — где его поймать.</p>` + order.map(([c,ps])=>
+      `<div class="company"><div class="letter"><b>${esc(c)}</b> · ${ps.length}</div>${ps.map(s=>personRow(s, (s.roles[0]||'').replace(/\s*[,;].*$/,''))).join('')}</div>`).join('');
+    return;
+  }
+  let L=''; el.innerHTML = seg + list.map(s=>{
     const letter=s.name[0].toUpperCase(); const head = letter!==L ? `<div class="letter">${esc(letter)}</div>` : ''; L=letter;
-    const evs=s.events.map(id=>byId[id]).sort((a,b)=>a.startMin-b.startMin);
-    const has=evs.some(e=>state.plan.has(e.id));
-    return head+`<button class="spk${has?' has':''}" data-spk="${esc(s.name)}">${ava(s.name)}
-      <span class="spk__b"><b>${esc(s.name)}</b><span>${esc(s.roles[0]||'')}</span></span>
-      <span class="spk__t">${evs.map(e=>e.start).join(', ')}</span></button>`;
+    return head+personRow(s, companiesOf(s.name).join(', ') || s.roles[0] || '');
   }).join('');
 }
 function picksSorted(){ return [...state.plan].map(id=>byId[id]).filter(Boolean).sort((a,b)=>a.startMin-b.startMin); }
 function renderPlan(el){
   const picks=picksSorted(), nm=nowMin();
-  if(!picks.length){ el.innerHTML=`<div class="empty"><h2>План пока пустой</h2><p>Нажимайте «+» в программе или у спикеров — здесь всё выстроится по времени, а накладки подсветятся.</p><p style="margin-top:18px"><button class="btn" data-go="list">К программе</button></p></div>`; return; }
+  if(!picks.length){ el.innerHTML=`<div class="empty"><div class="bigheart">${HEART}</div><h2>Здесь будет избранное</h2><p>Нажимайте ♡ у лекций и активностей в программе или у спикеров — здесь всё выстроится по времени, а я напомню перед началом.</p><p style="margin-top:18px"><button class="btn" data-go="list">К программе</button></p></div>`; return; }
   const last=picks[picks.length-1];
   let html=`<div class="planhead"><span class="sum">${plural(picks.length,'событие','события','событий')} · ${picks[0].start}–${last.end}</span>
-    <button class="btn${pushState()==='on'?'':' primary'}" id="remindBtn">${pushState()==='on'?'🔔 Уведомления включены':'Включить уведомления'}</button></div>`;
+    <button class="btn${pushState()==='on'?'':' primary'}" id="remindBtn">${pushState()==='on'?`🔔 Напомню за ${state.lead} мин`:'🔔 Напоминать'}</button></div>`;
   let prev=null;
   picks.forEach(e=>{
     if(prev){
@@ -463,7 +537,7 @@ function openEvent(id){
   openSheet(`<div class="kicker">${esc(v.name)}${v.by?' '+esc(v.by):''}</div>
     <h2 style="margin-top:6px">${esc(e.title)}</h2>
     <div class="when">${e.start} – ${e.end}</div><div class="where">${esc(placeOf(e))} · ЦДП, Покровка, 47</div>
-    <div class="act"><button class="btn${picked?'':' primary'}" data-pick="${e.id}">${picked?'★ В плане — убрать':'+ В мой план'}</button>
+    <div class="act"><button class="btn favbtn${picked?' on':' primary'}" data-pick="${e.id}">${HEART}${picked?'В избранном':'В избранное'}</button>
       <button class="btn" data-ics="${e.id}">В календарь</button></div>
     ${e.desc?`<p class="desc">${esc(e.desc)}</p>`:''}
     ${v.note?`<p class="note">${esc(v.note)}</p>`:''}
@@ -472,12 +546,18 @@ function openEvent(id){
 }
 function openSpeaker(name){
   const s=SPK.get(name); if(!s) return;
-  const evs=s.events.map(id=>byId[id]).sort((a,b)=>a.startMin-b.startMin);
+  const evs=s.events.map(id=>byId[id]).sort((a,b)=>a.startMin-b.startMin), nm=nowMin();
   const all=evs.every(e=>state.plan.has(e.id));
-  openSheet(`${PHOTOS[s.name]?`<img class="hero" src="${PHOTOS[s.name]}" alt="${esc(s.name)}">`:''}<div class="kicker">Спикер</div><h2 style="margin-top:6px">${esc(s.name)}</h2>
-    ${s.roles.map(r=>`<div class="where" style="margin-top:4px">${esc(r)}</div>`).join('')}
-    <div class="sec"><h4>${plural(evs.length,'выступление','выступления','выступлений')}</h4><div class="items">${evs.map(e=>itemHTML(e,nowMin())).join('')}</div></div>
-    ${evs.length>1?`<div class="act"><button class="btn${all?'':' primary'}" data-spkall="${esc(s.name)}">${all?'Убрать все из плана':'Добавить все в план'}</button></div>`:''}`,'speaker:'+name);
+  const cs=companiesOf(name), links=LINKS[name]||[];
+  const meet = evs.filter(e=>nm===null || e.endMin>nm).map(e=>`<li><b>${e.end}</b> — после «${esc(e.title.length>48?e.title.slice(0,46)+'…':e.title)}», ${esc(placeOf(e))}</li>`).join('');
+  openSheet(`<div class="person">${PHOTOS[name]?`<img class="hero" src="${PHOTOS[name]}" alt="${esc(name)}">`:`<span class="hero ini">${esc(initials(name))}</span>`}
+      <div><h2>${esc(name)}</h2>${cs.length?`<div class="chips">${cs.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}</div></div>
+    ${s.roles.map(r=>`<div class="where" style="margin-top:10px">${esc(r)}</div>`).join('')}
+    ${links.length?`<div class="linkchips">${links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`:''}
+    <div class="sec"><h4>Выступления</h4><div class="items">${evs.map(e=>itemHTML(e,nm)).join('')}</div>
+      ${evs.length>1?`<div class="act" style="margin-top:4px"><button class="btn${all?'':' primary'}" data-spkall="${esc(name)}">${all?'Убрать все из избранного':'Все выступления в избранное'}</button></div>`:''}</div>
+    <div class="sec"><h4>Познакомиться</h4>${meet?`<p class="note" style="margin-top:0">Проще всего подойти сразу после выступления:</p><ul class="meet">${meet}</ul>`:`<p class="note" style="margin-top:0">Выступления уже прошли — ищите в фойе и на нетворкинге.</p>`}</div>
+`,'speaker:'+name);
 }
 function openMenu(){
   const nm=nowMin(), picks=picksSorted();
@@ -491,7 +571,7 @@ function openMenu(){
       <button class="row" data-openremind><span>Настроить напоминания</span></button>
       <button class="row" data-icsall ${picks.length?'':'disabled'}><span>Добавить план в календарь</span><small>${picks.length?'с будильником':'план пуст'}</small></button>
     </div>
-    <div class="sec"><h4>Мой план</h4>
+    <div class="sec"><h4>Избранное</h4>
       <button class="row" data-export="png" ${picks.length?'':'disabled'}><span>Сохранить картинкой</span></button>
       <button class="row" data-export="pdf" ${picks.length?'':'disabled'}><span>Сохранить PDF</span></button>
       <button class="row" data-copy ${picks.length?'':'disabled'}><span>Скопировать текстом</span></button>
@@ -501,8 +581,10 @@ function openMenu(){
     <div class="sec"><h4>Источники</h4>
       <a class="row" href="${FEST.site}" target="_blank" rel="noopener"><span>Официальная программа</span><small>dprofile.ru/award ↗</small></a>
       <a class="row" href="${FEST.app}" target="_blank" rel="noopener"><span>Приложение DPFA 2026 и карта</span><small>2do.agency ↗</small></a>
+      <a class="row" href="https://design-events.fun/event/ec888ceafca35c0765e9afa474b690e92ea0389a60c4694ac0572386793bcf7d7" target="_blank" rel="noopener"><span>Фестиваль на дизайн-афише</span><small>design-events.fun ↗</small></a>
+      <a class="row" href="https://design-events.fun/speakers" target="_blank" rel="noopener"><span>Все спикеры дизайн-событий</span><small>design-events.fun ↗</small></a>
       <a class="row" href="${FEST.tg}" target="_blank" rel="noopener"><span>Канал фестиваля</span><small>Telegram ↗</small></a>
-      <p class="note">Залы, этажи, время и описания взяты из официального приложения DPFA 2026, программа — с dprofile.ru. Это неофициальная сборка для себя: сверяйтесь на месте.</p>
+      <p class="note">Залы, этажи, время и описания — из официального приложения DPFA 2026, программа и фото — с dprofile.ru, профили спикеров — на дизайн-афише design-events.fun. Неофициальная сборка: сверяйтесь на месте.</p>
     </div>`,'menu');
 }
 function openRemind(){
@@ -659,7 +741,7 @@ function drawPages(picks, pageH){
     c.fillStyle='#171717'; c.fillRect(0,0,W,H);
     if(!pi){ c.fillStyle='#FE5639'; c.beginPath(); c.arc(P+8,80,8,0,7); c.fill();
       c.fillStyle='#A3A3A6'; c.font='500 22px Inter,sans-serif'; c.fillText('Dprofile Fest & Award 2026 · 5 декабря · ЦДП, Покровка, 47', P+28, 88);
-      c.fillStyle='#FFFFFF'; c.font='700 56px "Inter Tight",Inter,sans-serif'; c.fillText('Мой план', P, 170);
+      c.fillStyle='#FFFFFF'; c.font='700 56px "Inter Tight",Inter,sans-serif'; c.fillText('Избранное', P, 170);
       c.fillStyle='#2A2C30'; c.fillRect(P,206,W-P*2,1); }
     let yy=top;
     items.forEach(b=>{ const e=b.e;
@@ -695,7 +777,30 @@ async function exportPlan(kind){
 }
 
 /* ---------- действия ---------- */
-function toggle(id){ if(state.plan.has(id)) state.plan.delete(id); else state.plan.add(id); savePlan(); render(); refreshSheet(); }
+function toggle(id, src){
+  const adding=!state.plan.has(id);
+  const from = src && src.getBoundingClientRect ? src.getBoundingClientRect() : null;
+  if(adding) state.plan.add(id); else state.plan.delete(id);
+  savePlan(); render(); refreshSheet();
+  if(adding){ flyHeart(from); offerReminder(byId[id]); }
+  else snack(`Убрано из избранного`, 'Вернуть', ()=>{ state.plan.add(id); savePlan(); render(); refreshSheet(); hideSnack(); });
+}
+function flyHeart(from){
+  const tab=document.getElementById('favTab'); if(!tab) return;
+  const to=tab.querySelector('svg').getBoundingClientRect();
+  const bump=()=>{ tab.classList.remove('bump'); void tab.offsetWidth; tab.classList.add('bump'); };
+  if(!from || matchMedia('(prefers-reduced-motion: reduce)').matches || !to.width){ bump(); return; }
+  const h=document.createElement('div'); h.className='flyheart'; h.innerHTML=HEART;
+  h.style.left=(from.left+from.width/2-14)+'px'; h.style.top=(from.top+from.height/2-14)+'px';
+  document.body.appendChild(h);
+  const dx=(to.left+to.width/2)-(from.left+from.width/2), dy=(to.top+to.height/2)-(from.top+from.height/2);
+  const anim=h.animate([
+    {transform:'translate(0,0) scale(1)', opacity:1},
+    {transform:`translate(${dx*0.35}px,${dy*0.35-60}px) scale(1.5)`, opacity:1, offset:.35},
+    {transform:`translate(${dx}px,${dy}px) scale(.5)`, opacity:.9}
+  ],{duration:650, easing:'cubic-bezier(.5,0,.3,1)'});
+  anim.onfinish=()=>{ h.remove(); bump(); };
+}
 function refreshSheet(){
   if(!sheetKind) return;
   const top=sheet.scrollTop;
@@ -704,13 +809,29 @@ function refreshSheet(){
   else if(sheetKind.startsWith('event:')) openEvent(sheetKind.slice(6));
   sheet.scrollTop=top;
 }
+let snackTimer=null;
+function snack(text, action, fn, secondary){
+  const el=document.getElementById('snack');
+  el.innerHTML=`<span class="snack__t">${text}</span>${action?`<button class="snack__a">${esc(action)}</button>`:''}<button class="snack__x" aria-label="Закрыть">✕</button>`;
+  el.classList.add('open');
+  if(action) el.querySelector('.snack__a').onclick=fn;
+  el.querySelector('.snack__x').onclick=hideSnack;
+  clearTimeout(snackTimer); snackTimer=setTimeout(hideSnack, 7000);
+}
+function hideSnack(){ document.getElementById('snack').classList.remove('open'); }
+function offerReminder(e){
+  const at=hhmm(e.startMin-state.lead);
+  if(pushState()==='on') snack(`<b>В избранном.</b> Напомню в ${at}`, 'Изменить', ()=>{ hideSnack(); openRemind(); });
+  else snack(`<b>В избранном.</b> Напомнить за ${state.lead} мин до начала?`, 'Напомнить', ()=>{ hideSnack(); enablePush(); });
+}
 
 document.addEventListener('click', ev=>{
   const t=ev.target.closest('button,a'); if(!t){ return; }
   if(t.hasAttribute('data-close')){ closeSheet(); return; }
   if(t.dataset.view){ go(t.dataset.view); return; }
   if(t.dataset.go){ closeSheet(); go(t.dataset.go); return; }
-  if(t.dataset.pick){ toggle(t.dataset.pick); return; }
+  if(t.dataset.pick){ toggle(t.dataset.pick, t); return; }
+  if(t.dataset.people){ state.people=t.dataset.people; render(); return; }
   if(t.dataset.ev){ openEvent(t.dataset.ev); return; }
   if(t.dataset.spk){ openSpeaker(t.dataset.spk); return; }
   if(t.dataset.spkall){ const s=SPK.get(t.dataset.spkall); const all=s.events.every(id=>state.plan.has(id));
@@ -745,7 +866,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
 addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if(VIEWS[h] && h!==state.view){ state.view=h; render(); } });
 let wasNarrow=narrow(); addEventListener('resize', ()=>{ if(narrow()!==wasNarrow){ wasNarrow=narrow(); render(); } });
 
-document.getElementById('footnote').innerHTML=`Источники: <a href="${FEST.site}" target="_blank" rel="noopener">официальная программа</a> и <a href="${FEST.app}" target="_blank" rel="noopener">приложение DPFA 2026</a>. Неофициальная сборка — сверяйтесь на месте.`;
+document.getElementById('footnote').innerHTML=`Источники: <a href="${FEST.site}" target="_blank" rel="noopener">официальная программа</a>, <a href="${FEST.app}" target="_blank" rel="noopener">приложение DPFA 2026</a>, спикеры на <a href="https://design-events.fun/speakers" target="_blank" rel="noopener">дизайн-афише</a>. Неофициальная сборка — сверяйтесь на месте.`;
 render();
 setInterval(()=>{ tick(); if(state.view==='list'||state.view==='plan'){ const y=scrollY; render(); scrollTo(0,y); } }, 60000);
 setTimeout(tick, 1500);
