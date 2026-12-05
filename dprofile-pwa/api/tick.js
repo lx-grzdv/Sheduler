@@ -19,5 +19,6 @@ export default async function handler(req, res) {
     }
     if (gone) await removeSub(id); else await writeSub(id, s);
   }
+  console.log(JSON.stringify({ tick: min, subs, pushed, cron: auth.startsWith('Bearer') }));
   res.json({ ok: true, now: min, subs, pushed });
 }
