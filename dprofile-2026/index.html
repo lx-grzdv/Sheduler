@@ -3,210 +3,189 @@
 <title>Куда пойти на Dprofile Fest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE: фестивальный путеводитель на один день, бодрый и деловой
-   IDEA: программка-сетка, которую складывают в карман на входе в ЦДП
-   PICTURE: сама сетка залов по времени, с планом и накладками
-   COLOUR and TYPE: белая бумага, ультрамарин, лаймовая отметка; Unbounded + PT Serif + Golos
-   LAYOUT: шапка, липкая панель фильтров, сетка / список / мой план */
+/* VOICE: тихий фестивальный путеводитель, без украшений
+   IDEA: экран приложения DPFA 2026 — чёрный зал, один красный акцент
+   PICTURE: сама сетка залов; акцент только у выбранного и у «сейчас»
+   COLOUR and TYPE: #171717 / #1C1E21 / белый / #FE5639 из темы фестиваля; Inter Tight + Inter
+   LAYOUT: шапка с источниками, липкие фильтры, сетка / список / мой план */
 :root{
-  --display:"Unbounded","Golos Text",system-ui,sans-serif;
-  --serif:"PT Serif",Georgia,serif;
-  --bg:#F6F6F3; --surface:#FFFFFF; --surface-2:#EFEFEA; --sunk:#E4E4DE;
-  --ink:#16161A; --ink-2:#5E5E66; --ink-3:#8E8E96;
-  --line:#E2E2DC; --line-2:#C9C9C2;
-  --acc:#3A2BFF; --lime:#D4F53C; --lime-ink:#16161A; --plate:#16161A; --paper:#F6F6F3;
-  --tint:12%; --tint-2:24%; --shadow:0 1px 2px rgba(20,20,30,.06),0 8px 24px rgba(20,20,30,.05);
-  --v-main:#3A2BFF; --v-edu:#0B8A8A; --v-career:#E8590C; --v-phyg:#C2257A;
-  --v-foyer:#A07C00; --v-multi:#7048E8; --v-cp:#5C940D; --v-merch:#7A7A84;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121216; --surface:#1B1B21; --surface-2:#24242B; --sunk:#0B0B0E;
-    --ink:#F4F4F0; --ink-2:#A8A8B0; --ink-3:#7E7E88; --line:#2C2C34; --line-2:#3E3E48;
-    --acc:#7D72FF; --plate:#0B0B0E; --tint:22%; --tint-2:38%; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
-    --v-main:#8C83FF; --v-edu:#3CC4C4; --v-career:#FF8A4C; --v-phyg:#F05BAA;
-    --v-foyer:#E0B62C; --v-multi:#A48BFF; --v-cp:#94D82D; --v-merch:#A8A8B2;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#121216; --surface:#1B1B21; --surface-2:#24242B; --sunk:#0B0B0E;
-  --ink:#F4F4F0; --ink-2:#A8A8B0; --ink-3:#7E7E88; --line:#2C2C34; --line-2:#3E3E48;
-  --acc:#7D72FF; --plate:#0B0B0E; --tint:22%; --tint-2:38%; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
-  --v-main:#8C83FF; --v-edu:#3CC4C4; --v-career:#FF8A4C; --v-phyg:#F05BAA;
-  --v-foyer:#E0B62C; --v-multi:#A48BFF; --v-cp:#94D82D; --v-merch:#A8A8B2;
+  --bg:#171717; --surface:#1C1E21; --surface-2:#202226; --sunk:#111111;
+  --ink:#FFFFFF; --ink-2:#A3A3A6; --ink-3:#6E6E73;
+  --line:#2A2C30; --line-2:#3A3C41;
+  --acc:#FE5639; --acc-ink:#FFFFFF;
+  --v:#3A3C41;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg); color:var(--ink); font-family:"Golos Text",system-ui,sans-serif; font-size:15px; line-height:1.45; margin:0; -webkit-text-size-adjust:100%; overflow-x:clip}
+body{background:var(--bg); color:var(--ink); font:15px/1.5 "Inter",system-ui,sans-serif; margin:0; -webkit-text-size-adjust:100%; overflow-x:clip; font-variant-numeric:tabular-nums}
+a{color:inherit}
 .wrap{max-width:1360px; margin:0 auto; padding-inline:16px}
-h1,h2,h3{margin:0; text-wrap:balance}
+h1,h2,h3{margin:0; text-wrap:balance; font-family:"Inter Tight","Inter",sans-serif}
 button{font:inherit; color:inherit; background:none; border:none; cursor:pointer}
 :focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:4px}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+.mono{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
 
-.ticker{background:var(--acc); color:#fff; overflow:hidden; padding-block:7px}
-.ticker__track{display:flex; width:max-content; animation:tick 80s linear infinite}
-.ticker:hover .ticker__track{animation-play-state:paused}
-.ticker span{font-family:var(--display); font-weight:500; font-size:11px; padding-right:22px; white-space:nowrap}
-@keyframes tick{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ticker__track{animation:none}}
-
-header.top{padding-block:20px 14px; border-bottom:1px solid var(--line)}
-.brandrow{display:flex; align-items:flex-start; gap:16px; flex-wrap:wrap; justify-content:space-between}
-.mark{display:inline-flex; align-items:center; gap:8px; font-family:var(--display); font-weight:700; font-size:12px}
-.mark i{font-style:normal; background:var(--plate); color:var(--lime); padding:4px 8px; border-radius:6px}
-.mark u{text-decoration:none; color:var(--ink-3); font-weight:500}
-h1{font-family:var(--display); font-weight:800; font-size:clamp(26px,5vw,44px); line-height:1.05; letter-spacing:-.02em; margin-top:12px}
-.subline{color:var(--ink-2); font-size:14px; margin-top:8px; max-width:64ch}
-.subline b{color:var(--ink); font-weight:600}
-.counts{display:flex; gap:18px; flex-wrap:wrap; margin-top:14px}
+header.top{padding-block:28px 18px; border-bottom:1px solid var(--line)}
+.brandrow{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap; justify-content:space-between}
+.mark{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-2)}
+.mark i{font-style:normal; display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--acc)}
+.mark b{color:var(--ink); font-weight:600}
+h1{font-weight:700; font-size:clamp(30px,5vw,48px); line-height:1.05; letter-spacing:-.025em; margin-top:14px}
+.subline{color:var(--ink-2); font-size:14px; margin-top:10px; max-width:64ch}
+.subline b{color:var(--ink); font-weight:500}
+.sources{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+.src{display:inline-flex; align-items:center; gap:8px; padding:7px 12px; border:1px solid var(--line-2); border-radius:999px; font-size:13px; text-decoration:none; color:var(--ink-2)}
+.src b{color:var(--ink); font-weight:500}
+.src:hover{border-color:var(--acc); color:var(--ink)}
+.src::after{content:"↗"; color:var(--ink-3)}
+.counts{display:flex; gap:28px; flex-wrap:wrap}
 .count{display:flex; flex-direction:column; gap:2px}
-.count .n{font-family:var(--display); font-weight:700; font-size:20px; line-height:1}
+.count .n{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:28px; line-height:1}
 .count .l{font-size:12px; color:var(--ink-3)}
 
-.tabs{display:flex; gap:4px; margin-top:18px; background:var(--sunk); padding:4px; border-radius:10px; width:fit-content; max-width:100%; flex-wrap:wrap}
-.tab{padding:8px 14px; border-radius:6px; font-family:var(--display); font-weight:500; font-size:12px; color:var(--ink-2); white-space:nowrap}
-.tab[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
-.tab .badge{display:inline-block; min-width:18px; padding:0 5px; margin-left:6px; border-radius:9px; background:var(--lime); color:var(--lime-ink); font-size:11px; font-weight:700; text-align:center}
+.tabs{display:flex; gap:22px; margin-top:22px; flex-wrap:wrap}
+.tab{padding:6px 0; font-weight:500; font-size:15px; color:var(--ink-3); white-space:nowrap; border-bottom:2px solid transparent}
+.tab[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--acc)}
+.tab .badge{display:inline-block; min-width:18px; padding:0 5px; margin-left:6px; border-radius:9px; background:var(--acc); color:var(--acc-ink); font-size:11px; font-weight:600; text-align:center}
 
-.toolbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding-block:10px}
+.toolbar{position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 90%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding-block:10px}
 .toolbar .wrap{display:flex; flex-direction:column; gap:9px}
 .searchrow{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-.search{flex:1 1 240px; min-width:0; display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line-2); border-radius:9px; padding:8px 11px}
+.search{flex:1 1 240px; min-width:0; display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 12px}
+.search:focus-within{border-color:var(--line-2)}
 .search input{flex:1; min-width:0; border:none; background:none; font:inherit; font-size:16px; color:inherit; outline:none}
+.search input::placeholder{color:var(--ink-3)}
 .search svg{flex:none; color:var(--ink-3)}
 .chips{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
-.chip{display:inline-flex; align-items:center; gap:7px; padding:5px 11px 5px 9px; border-radius:999px; border:1px solid var(--line-2); background:var(--surface); font-size:13px; font-weight:500; color:var(--ink-2); white-space:nowrap}
-.chip .dot{width:9px; height:9px; border-radius:3px; background:var(--v); flex:none}
-.chip[aria-pressed="true"]{border-color:var(--ink); color:var(--ink); background:color-mix(in srgb,var(--v) var(--tint),var(--surface))}
+.chip{display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); font-size:13px; color:var(--ink-2); white-space:nowrap}
+.chip .dot{display:none}
+.chip:hover{border-color:var(--line-2)}
+.chip[aria-pressed="true"]{border-color:var(--ink); color:var(--ink)}
 .chip.plain[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 .hint{font-size:12px; color:var(--ink-3)}
 
-.gridwrap{margin-top:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); overflow:auto; max-height:calc(100vh - 210px); position:relative; box-shadow:var(--shadow)}
-.gridhead{display:grid; position:sticky; top:0; z-index:12; background:var(--surface-2); border-bottom:1px solid var(--line-2)}
-.gridhead .hcell{padding:9px 10px; border-left:1px solid var(--line); min-width:0}
-.gridhead .hcell:first-child{border-left:none; position:sticky; left:0; background:var(--surface-2); z-index:13}
-.hname{font-family:var(--display); font-weight:700; font-size:11.5px; line-height:1.25; display:flex; gap:7px; align-items:flex-start}
-.hname .dot{width:10px; height:10px; border-radius:3px; background:var(--v); flex:none; margin-top:2px}
-.hplace{font-size:11px; color:var(--ink-3); margin-top:3px; padding-left:17px}
+.gridwrap{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--bg); overflow:auto; max-height:calc(100vh - 200px); position:relative}
+.gridhead{display:grid; position:sticky; top:0; z-index:12; background:var(--bg); border-bottom:1px solid var(--line)}
+.gridhead .hcell{padding:10px; border-left:1px solid var(--line); min-width:0}
+.gridhead .hcell:first-child{border-left:none; position:sticky; left:0; background:var(--bg); z-index:13}
+.hname{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:13px; line-height:1.25}
+.hname .dot{display:none}
+.hplace{font-size:11.5px; color:var(--ink-3); margin-top:3px}
 .gridbody{display:grid; position:relative}
 .gcol{position:relative; border-left:1px solid var(--line); min-width:0}
-.gcol.ruler{border-left:none; position:sticky; left:0; z-index:11; background:var(--surface)}
+.gcol.ruler{border-left:none; position:sticky; left:0; z-index:11; background:var(--bg)}
 .hourline{position:absolute; left:0; right:0; border-top:1px solid var(--line); pointer-events:none}
-.hourline.half{border-top-style:dotted; opacity:.55}
+.hourline.half{border-top-style:dotted; opacity:.5}
 .hourlab{position:absolute; right:8px; font-size:11px; color:var(--ink-3); transform:translateY(-50%)}
-.ev{position:absolute; overflow:hidden; text-align:left; border-radius:6px; padding:4px 6px; border:1px solid transparent; border-left:3px solid var(--v); background:color-mix(in srgb,var(--v) var(--tint),var(--surface)); display:flex; flex-direction:column; justify-content:flex-start}
-.ev:hover{background:color-mix(in srgb,var(--v) var(--tint-2),var(--surface))}
-.ev .t{font-size:11px; font-weight:700; color:var(--ink-2); margin-right:5px}
-.ev .ti{font-family:var(--serif); font-size:12.5px; font-weight:700; line-height:1.2; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:break-word; hyphens:auto}
-.ev.break{background:repeating-linear-gradient(135deg,transparent,transparent 5px,color-mix(in srgb,var(--ink) 6%,transparent) 5px,color-mix(in srgb,var(--ink) 6%,transparent) 10px); border-left-color:var(--line-2)}
-.ev.break .ti{font-weight:500; color:var(--ink-3)}
-.ev.picked{background:color-mix(in srgb,var(--lime) 45%,var(--surface)); border-left-color:var(--lime-ink)}
-.ev.picked .ti::after{content:"★"; color:var(--acc); margin-left:4px}
-.ev.dim{opacity:.28}
-.nowline{position:absolute; left:0; right:0; height:2px; background:var(--acc); z-index:10; pointer-events:none}
-.nowline::before{content:"сейчас"; position:absolute; left:4px; top:-16px; font-size:10px; font-weight:700; color:#fff; background:var(--acc); padding:1px 5px; border-radius:3px}
+.ev{position:absolute; overflow:hidden; text-align:left; border-radius:8px; padding:5px 7px; border:1px solid var(--line); background:var(--surface); display:flex; flex-direction:column; justify-content:flex-start}
+.ev:hover{border-color:var(--line-2); background:var(--surface-2)}
+.ev .t{font-size:11px; color:var(--ink-3); margin-right:5px; font-weight:500}
+.ev .ti{font-size:12.5px; font-weight:500; line-height:1.25; display:-webkit-box; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:break-word; hyphens:auto}
+.ev.break{background:none; border:1px dashed var(--line)}
+.ev.break .ti{font-weight:400; color:var(--ink-3)}
+.ev.picked{background:var(--acc); border-color:var(--acc); color:var(--acc-ink)}
+.ev.picked .t{color:rgba(255,255,255,.75)}
+.ev.dim{opacity:.25}
+.nowline{position:absolute; left:0; right:0; height:1px; background:var(--acc); z-index:10; pointer-events:none}
+.nowline::before{content:"сейчас"; position:absolute; left:4px; top:-17px; font-size:10px; font-weight:600; color:#fff; background:var(--acc); padding:1px 6px; border-radius:4px}
 
-.slot{display:grid; grid-template-columns:62px 1fr; gap:12px; padding-block:12px; border-top:1px solid var(--line)}
+.slot{display:grid; grid-template-columns:64px 1fr; gap:12px; padding-block:14px; border-top:1px solid var(--line)}
 .slot:first-child{border-top:none}
-.slot .st{font-family:"JetBrains Mono",monospace; font-weight:700; font-size:15px; padding-top:9px; position:sticky; top:120px; align-self:start}
+.slot .st{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:16px; padding-top:10px; position:sticky; top:120px; align-self:start}
 .cards{display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-.card{text-align:left; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--v); border-radius:9px; padding:11px 12px; display:flex; gap:10px; align-items:flex-start; width:100%}
-.card:hover{border-color:var(--line-2); background:color-mix(in srgb,var(--v) 6%,var(--surface))}
-.card.picked{background:color-mix(in srgb,var(--lime) 14%,var(--surface)); border-color:color-mix(in srgb,var(--lime) 50%,var(--line))}
+.card{text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start; width:100%}
+.card:hover{border-color:var(--line-2)}
+.card.picked{border-color:var(--acc)}
 .card .body{flex:1; min-width:0}
-.meta{display:flex; gap:7px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--ink-3)}
-.meta .vn{font-family:var(--display); color:var(--v); font-weight:700; font-size:10.5px}
-.card h3{font-family:var(--serif); font-size:15.5px; font-weight:700; line-height:1.24; margin-top:4px}
-.card .sp{font-family:var(--serif); font-size:13.5px; color:var(--ink-2); margin-top:5px}
-.card .sp b{font-weight:600; color:var(--ink)}
-.star{flex:none; width:32px; height:32px; border-radius:8px; border:1px solid var(--line); display:grid; place-items:center; font-size:15px; color:var(--ink-3)}
-.card.picked .star{background:var(--lime); color:var(--lime-ink); border-color:var(--lime)}
-.kind{font-size:10.5px; font-weight:600; padding:2px 6px; border-radius:3px}
-.kind.disc{background:color-mix(in srgb,var(--v) 20%,var(--surface)); color:var(--ink-2)}
-.kind.special{background:var(--acc); color:#fff}
-.kind.play{background:var(--lime); color:var(--lime-ink)}
+.meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--ink-3)}
+.meta .vn{color:var(--ink-2); font-weight:500}
+.card h3{font-size:16px; font-weight:600; line-height:1.28; margin-top:5px; letter-spacing:-.01em}
+.card .sp{font-size:13px; color:var(--ink-2); margin-top:6px}
+.card .sp b{font-weight:500; color:var(--ink)}
+.star{flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--line-2); display:grid; place-items:center; font-size:14px; color:var(--ink-3)}
+.card:hover .star{color:var(--ink)}
+.card.picked .star{background:var(--acc); color:var(--acc-ink); border-color:var(--acc)}
+.kind{font-size:11px; padding:1px 7px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-2)}
+.kind.special{border-color:var(--acc); color:var(--acc)}
 
 .plan{display:flex; flex-direction:column; margin-top:12px}
-.prow{display:grid; grid-template-columns:64px 1fr; gap:12px; padding-block:12px; border-top:1px solid var(--line)}
+.prow{display:grid; grid-template-columns:64px 1fr; gap:12px; padding-block:14px; border-top:1px solid var(--line)}
 .prow:first-child{border-top:none}
-.prow .pt{font-family:"JetBrains Mono",monospace; font-weight:700; font-size:14px; padding-top:2px}
-.prow .pt small{display:block; font-weight:500; color:var(--ink-3); font-size:11px}
-.prow .card{border:none; border-left:3px solid var(--v); border-radius:0; padding:2px 0 2px 13px; background:none}
-.prow .card:hover{background:none}
+.prow .pt{font-family:"Inter Tight",sans-serif; font-weight:600; font-size:16px; padding-top:2px}
+.prow .pt small{display:block; font-weight:400; color:var(--ink-3); font-size:12px}
+.prow .card{border:none; border-left:2px solid var(--acc); border-radius:0; padding:2px 0 2px 14px; background:none}
+.prow .card .star{display:none}
 .prow .card:hover h3{text-decoration:underline; text-underline-offset:3px}
-.prow .card.picked{background:none}
-.warn{font-size:13px; color:var(--ink-2); padding:7px 0 7px 13px; margin-left:76px; border-left:2px solid var(--acc); line-height:1.4}
-.warn b{font-weight:700; color:var(--acc); margin-right:8px}
-.warn.gap{border-left-color:var(--line-2)} .warn.gap b{color:var(--ink-3)}
+.warn{font-size:13px; color:var(--ink-2); padding:6px 0 6px 14px; margin-left:76px; border-left:2px solid var(--line-2); line-height:1.4}
+.warn b{font-weight:600; color:var(--ink); margin-right:8px}
+.warn.gap b{color:var(--ink-3)}
 @media (max-width:700px){.warn{margin-left:58px}}
-.prow.clash > div:last-child{border-left:2px solid #E03131; padding-left:13px; margin-left:-13px}
+.prow.clash > div:last-child{padding-left:0}
 .clash__head{font-size:13px; color:var(--ink-2); padding-bottom:9px}
-.clash__head b{font-weight:700; color:#E03131; margin-right:8px}
+.clash__head b{font-weight:600; color:var(--acc); margin-right:8px}
 .clash__cards{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); align-items:start}
-.empty{text-align:center; padding:56px 20px; color:var(--ink-2); max-width:46ch; margin:0 auto}
-.empty h2{font-family:var(--display); font-size:18px; margin-bottom:8px}
-.planbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:14px}
-.btn{border:1px solid var(--line-2); background:var(--surface); padding:10px 14px; border-radius:8px; font-family:var(--display); font-size:11.5px; font-weight:500; min-height:40px}
+.empty{text-align:center; padding:64px 20px; color:var(--ink-2); max-width:46ch; margin:0 auto}
+.empty h2{font-size:20px; margin-bottom:8px; color:var(--ink)}
+.planbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:18px}
+.btn{border:1px solid var(--line-2); padding:10px 16px; border-radius:999px; font-size:13px; font-weight:500; min-height:42px}
 .btn:hover{border-color:var(--ink)}
-.btn.primary{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.btn.primary{background:var(--acc); color:var(--acc-ink); border-color:var(--acc)}
 
-.scrim{position:fixed; inset:0; background:rgba(10,10,14,.45); z-index:50; display:none}
+.scrim{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:50; display:none}
 .scrim.open{display:block}
-.sheet{position:fixed; z-index:51; right:0; top:0; bottom:0; width:min(460px,100%); background:var(--surface); border-left:1px solid var(--line-2); overflow-y:auto; padding:20px 20px 40px; display:none}
+.sheet{position:fixed; z-index:51; right:0; top:0; bottom:0; width:min(460px,100%); background:var(--surface); border-left:1px solid var(--line); overflow-y:auto; padding:22px 22px 40px; display:none}
 .sheet.open{display:block}
-.sheet .close{position:absolute; right:14px; top:14px; width:36px; height:36px; border-radius:8px; border:1px solid var(--line); display:grid; place-items:center}
-.sheet .vtag{display:inline-flex; align-items:center; gap:7px; font-family:var(--display); font-size:11px; font-weight:700; color:var(--v)}
-.sheet .vtag .dot{width:10px; height:10px; border-radius:3px; background:var(--v)}
-.sheet h2{font-family:var(--serif); font-weight:700; font-size:23px; line-height:1.2; margin-top:10px; padding-right:30px}
-.sheet .when{font-family:"JetBrains Mono",monospace; font-size:14px; font-weight:700; margin-top:10px}
+.sheet .close{position:absolute; right:14px; top:14px; width:38px; height:38px; border-radius:50%; border:1px solid var(--line-2); display:grid; place-items:center}
+.sheet .vtag{font-size:12px; font-weight:500; color:var(--ink-2)}
+.sheet .vtag .dot{display:none}
+.sheet h2{font-weight:600; font-size:24px; line-height:1.2; margin-top:10px; padding-right:36px; letter-spacing:-.015em}
+.sheet .when{font-family:"Inter Tight",sans-serif; font-size:15px; font-weight:600; margin-top:12px; color:var(--acc)}
 .sheet .where{font-size:13px; color:var(--ink-2); margin-top:2px}
-.sheet .desc{font-family:var(--serif); font-size:15px; margin-top:14px; color:var(--ink); white-space:pre-line}
-.splist{margin-top:16px; display:flex; flex-direction:column; gap:10px; border-top:1px solid var(--line); padding-top:14px}
-.sp-item b{display:block; font-family:var(--serif); font-weight:700; font-size:14.5px}
-.sp-item span{font-family:var(--serif); font-size:13px; color:var(--ink-2)}
-.sheet .act{margin-top:18px; display:flex; gap:8px}
-.parallel{margin-top:18px; border-top:1px solid var(--line); padding-top:14px}
-.parallel h4{font-size:12px; color:var(--ink-3); margin:0 0 8px; font-weight:600}
-.pl{display:block; text-align:left; width:100%; padding:8px 0; border-top:1px solid var(--line); font-size:13px; color:var(--ink-2)}
+.sheet .desc{font-size:14.5px; margin-top:16px; color:var(--ink); white-space:pre-line; line-height:1.55}
+.splist{margin-top:18px; display:flex; flex-direction:column; gap:12px; border-top:1px solid var(--line); padding-top:16px}
+.sp-item b{display:block; font-weight:600; font-size:14.5px}
+.sp-item span{font-size:13px; color:var(--ink-2)}
+.sheet .act{margin-top:20px; display:flex; gap:8px}
+.parallel{margin-top:22px; border-top:1px solid var(--line); padding-top:14px}
+.parallel h4{font-size:12px; color:var(--ink-3); margin:0 0 8px; font-weight:500}
+.pl{display:block; text-align:left; width:100%; padding:9px 0; border-top:1px solid var(--line); font-size:13px; color:var(--ink-2)}
 .pl:first-of-type{border-top:none}
-.pl b{font-family:var(--serif); color:var(--ink); font-weight:700}
-.pl .vn{font-family:var(--display); color:var(--v); font-weight:700; font-size:10px}
+.pl b{color:var(--ink); font-weight:500}
+.pl .vn{color:var(--ink-3); font-size:12px}
 
 footer{border-top:1px solid var(--line); margin-top:40px; padding-block:22px 40px; color:var(--ink-3); font-size:13px}
 footer a{color:var(--ink-2)}
 main{padding-bottom:30px}
 @media (max-width:700px){
-  header.top{padding-block:14px 8px}
-  .subline{font-size:13px}
+  header.top{padding-block:18px 12px}
   .counts{display:none}
-  .tabs{margin-top:12px; flex-wrap:nowrap; width:100%; overflow-x:auto; scrollbar-width:none}
-  .tab{padding:8px 11px}
+  .tabs{gap:18px; margin-top:16px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
   .searchrow{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
   .search{flex:1 0 58%}
   .searchrow .chip{flex:none}
   .chips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
-  .slot{grid-template-columns:50px 1fr; gap:8px}
-  .slot .st{font-size:13px; top:112px}
+  .slot{grid-template-columns:52px 1fr; gap:8px}
+  .slot .st{font-size:14px; top:112px}
   .cards{grid-template-columns:1fr}
   .gridwrap{max-height:calc(100vh - 150px)}
   .hplace{display:none}
-  .sheet{left:0; top:auto; width:100%; max-height:86vh; border-left:none; border-top:1px solid var(--line-2); border-radius:16px 16px 0 0}
+  .sheet{left:0; top:auto; width:100%; max-height:88vh; border-left:none; border-top:1px solid var(--line); border-radius:18px 18px 0 0}
 }
 </style></head><body>
 
-<div class="ticker" aria-hidden="true"><div class="ticker__track" id="tickerTrack"></div></div>
 <header class="top">
   <div class="wrap">
     <div class="brandrow">
       <div>
-        <span class="mark"><i>Dprofile Fest &amp; Award</i><u>5 декабря 2026</u></span>
+        <div class="mark"><i></i><b>Dprofile Fest &amp; Award 2026</b> · 5 декабря · ЦДП, Покровка, 47</div>
         <h1>Куда пойти на фестивале</h1>
         <p class="subline" id="subline"></p>
+        <div class="sources">
+          <a class="src" href="https://dprofile.ru/award" target="_blank" rel="noopener"><b>Официальная программа</b>dprofile.ru/award</a>
+          <a class="src" href="https://dpfa2026.2do.agency/?tab=program" target="_blank" rel="noopener"><b>Приложение DPFA 2026</b>карта площадки</a>
+        </div>
       </div>
       <div class="counts" id="counts"></div>
     </div>
@@ -250,7 +229,7 @@ const FEST = {
   place:"ЦДП, Покровка, 47", site:"https://dprofile.ru/award", tg:"https://t.me/dprofilefest"
 };
 const VENUES = [
-  {id:"main",   name:"Главная сцена", place:"Главная сцена, 2 этаж", floor:2},
+  {id:"main",   name:"Главная сцена", place:"2 этаж", floor:2},
   {id:"edu",    name:"Образование в дизайне", by:"от БВШД", place:"Лекторий 1, 2 этаж", floor:2},
   {id:"career", name:"Карьера в дизайне", place:"Малый зал, 1 этаж", floor:1},
   {id:"phyg",   name:"Сгенерировано. Принято.", by:"от Phygital+", place:"Аудитория 1, 2 этаж", floor:2, note:"Практические разборы: как студии и бренды делают визуал и видео с ИИ."},
@@ -265,7 +244,7 @@ const toMin = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
 const EV = RAW.map(r=>({id:r.id, venue:r.v, start:r.s, end:r.e, startMin:toMin(r.s), endMin:toMin(r.e),
   title:r.t, kind:r.k, speakers:r.sp, desc:r.d, place:r.id==='foyer-2000'?'Фойе, 2 этаж':null}));
 const V = {}; VENUES.forEach(v=>V[v.id]=v);
-const VCOLOR = id => `var(--v-${id})`;
+const VCOLOR = id => `var(--line-2)`;
 const byId = {}; EV.forEach(e=>byId[e.id]=e);
 const CONTENT = EV.filter(e=>e.kind!=='break' && e.kind!=='service');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -336,21 +315,16 @@ const filtering = () => state.q || state.venues.size || state.onlyPlan;
 
 function header(){
   const speakers = new Set(EV.filter(e=>e.venue!=='merch').flatMap(e=>e.speakers.map(s=>s.name))).size;
-  const line = ['5 декабря','Dprofile Fest & Award 2026','ЦДП, Покровка, 47',
-    plural(CONTENT.length,'событие','события','событий')+' в '+VENUES.length+' секциях',
-    'Регистрация с 10:00','Главная сцена с 10:45','Мастерская мерча 12:00–16:00','Церемония Dprofile Award 17:10','Закрытие с DJ 20:00'];
-  const once = line.map(t=>`<span>${esc(t)}&nbsp;&nbsp;⟶</span>`).join('');
-  document.getElementById('tickerTrack').innerHTML = once + once;
   document.getElementById('subline').innerHTML = narrow()
-    ? `<b>${esc(FEST.dateLabel)}</b> · ${esc(FEST.place)}. Отмечайте ★ — план соберётся во вкладке «Мой план».`
-    : `<b>${esc(FEST.dateLabel)}</b> · ${esc(FEST.place)} · ${plural(CONTENT.length,'событие','события','событий')} в ${VENUES.length} секциях параллельно. Отмечайте звёздочкой то, что хотите — план соберётся во вкладке «Мой план» и предупредит о накладках.`;
+    ? `${plural(CONTENT.length,'событие','события','событий')} в ${VENUES.length} залах. Добавляйте «+» — план соберётся во вкладке «Мой план».`
+    : `${plural(CONTENT.length,'событие','события','событий')} в ${VENUES.length} залах параллельно. Добавляйте «+» то, что хотите, — план соберётся во вкладке «Мой план» и предупредит о накладках.`;
   document.getElementById('counts').innerHTML =
-    [[CONTENT.length,'событий'],[VENUES.length,'секций'],[speakers,'спикеров']]
+    [[CONTENT.length,'событий'],[VENUES.length,'залов'],[speakers,'спикеров']]
     .map(([n,l])=>`<div class="count"><span class="n mono">${n}</span><span class="l">${l}</span></div>`).join('');
   document.getElementById('footnote').innerHTML =
-    `Расписание собрано со страницы фестиваля <a href="${FEST.site}" target="_blank" rel="noopener">dprofile.ru/award</a>: Dprofile Fest &amp; Award 2026, ${esc(FEST.dateLabel)}, ${esc(FEST.place)}. `+
-    `Залы, этажи, время и описания сверены с официальным приложением фестиваля <a href="https://dpfa2026.2do.agency/" target="_blank" rel="noopener">dpfa2026.2do.agency</a> — там же интерактивная карта площадки. `+
-    `Новости программы — в канале <a href="${FEST.tg}" target="_blank" rel="noopener">t.me/dprofilefest</a>. Организаторы могут менять программу: сверяйтесь на месте.`;
+    `Источники: официальная программа фестиваля — <a href="${FEST.site}" target="_blank" rel="noopener">dprofile.ru/award</a>; `+
+    `официальное приложение DPFA 2026 от 2DO — <a href="https://dpfa2026.2do.agency/?tab=program" target="_blank" rel="noopener">dpfa2026.2do.agency</a> (залы, этажи, время, описания, карта площадки). `+
+    `Новости — <a href="${FEST.tg}" target="_blank" rel="noopener">t.me/dprofilefest</a>. Это неофициальная сборка для себя: организаторы могут менять программу, сверяйтесь на месте.`;
 }
 
 function controls(){
@@ -412,7 +386,7 @@ function renderGrid(){
         <div class="gcol ruler">${lines}${ruler}</div>${body}${now}
       </div>
     </div>
-    <p class="hint" style="margin-top:8px">Столбцы — секции, вертикаль — время. Клик по блоку открывает описание и ставит его в план.${nm!==null?' Синяя линия — текущее время.':''}</p>`;
+    <p class="hint" style="margin-top:8px">Столбцы — залы, вертикаль — время. Клик по блоку открывает описание и ставит его в план.${nm!==null?' Красная линия — текущее время.':''}</p>`;
   if(nm!==null){ document.getElementById('gridwrap').scrollTop=Math.max(0,(nm-T0)*PPM+PAD-140); }
 }
 
@@ -429,14 +403,14 @@ function cardHTML(e){
   const v=V[e.venue];
   const sp = e.speakers.length
     ? `<div class="sp">${e.speakers.slice(0,3).map(s=>`<b>${esc(s.name)}</b>${s.role?' — '+esc(s.role.split(/[,;]/)[0]):''}`).join('<br>')}${e.speakers.length>3?`<br>+ ещё ${e.speakers.length-3}`:''}</div>` : '';
-  const kind = e.kind==='disc'?`<span class="kind disc">дискуссия</span>`
-             : e.kind==='special'?`<span class="kind special">событие</span>`
-             : e.kind==='play'?`<span class="kind play">практика</span>`:'';
+  const kind = e.kind==='disc'?`<span class="kind">дискуссия</span>`
+             : e.kind==='play'?`<span class="kind">практика</span>`
+             : /Церемония|Открытие премии|Закрытие/.test(e.title)?`<span class="kind special">главное</span>`:'';
   if(e.kind==='break') return `<div class="card" style="--v:${VCOLOR(e.venue)}"><div class="body"><div class="meta"><span class="vn">${esc(v.name)}</span><span class="mono">${e.start}–${e.end}</span></div><h3 style="font-weight:500;color:var(--ink-3)">${esc(e.title)}</h3></div></div>`;
   return `<button class="card${state.plan.has(e.id)?' picked':''}" data-ev="${e.id}" style="--v:${VCOLOR(e.venue)}">
     <div class="body"><div class="meta"><span class="vn">${esc(v.name)}</span>${kind}<span class="mono">${e.start}–${e.end}</span><span>${esc(e.place||v.place)}</span></div>
       <h3>${esc(e.title)}</h3>${sp}</div>
-    <span class="star" aria-label="${state.plan.has(e.id)?'Убрать из плана':'В план'}">${state.plan.has(e.id)?'★':'☆'}</span>
+    <span class="star" aria-label="${state.plan.has(e.id)?'Убрать из плана':'В план'}">${state.plan.has(e.id)?'✓':'+'}</span>
   </button>`;
 }
 
@@ -445,7 +419,7 @@ function renderPlan(){
   const el=document.getElementById('view-plan');
   const picks=picksSorted();
   if(!picks.length){
-    el.innerHTML = `<div class="empty"><h2>План пока пустой</h2><p>Откройте «Сетку залов» или «Списком» и отмечайте звёздочкой то, что цепляет. Здесь всё выстроится по времени, а накладки подсветятся.</p></div>`;
+    el.innerHTML = `<div class="empty"><h2>План пока пустой</h2><p>Откройте «Сетку залов» или «Списком» и добавляйте «+» то, что цепляет. Здесь всё выстроится по времени, а накладки подсветятся.</p></div>`;
     return;
   }
   const clusters=[]; let cur=null, curEnd=0;
@@ -467,7 +441,7 @@ function renderPlan(){
     const when=`${first.start}<small>${last.end}</small>`;
     if(group.length===1) html += `<div class="prow"><div class="pt mono">${when}</div><div>${cardHTML(first)}</div></div>`;
     else html += `<div class="prow clash"><div class="pt mono">${when}</div><div>
-        <div class="clash__head"><b>Накладка</b>${plural(group.length,'событие','события','событий')} пересекаются по времени — снимите звезду с лишнего</div>
+        <div class="clash__head"><b>Накладка</b>${plural(group.length,'событие','события','событий')} пересекаются по времени — уберите лишнее</div>
         <div class="clash__cards">${group.map(cardHTML).join('')}</div></div></div>`;
   });
   html += '</div>';
@@ -499,7 +473,7 @@ function renderPlan(){
 
 /* ---------- экспорт плана в картинку и PDF ---------- */
 const EX = {W:1080, PAD:64, TCOL:150, A4:1527};
-const VEXPORT = {main:'#3A2BFF', edu:'#0B8A8A', career:'#E8590C', phyg:'#C2257A', foyer:'#A07C00', multi:'#7048E8', cp:'#5C940D', merch:'#7A7A84'};
+const VEXPORT = {};
 function wrapText(ctx, text, maxW, font){
   ctx.font = font; const out=[]; let line='';
   for(const word of String(text).split(/\s+/)){
@@ -519,10 +493,10 @@ function buildBlocks(picks, scale){
   const cw = (EX.W - EX.PAD*2 - EX.TCOL) / scale; const blocks=[];
   picks.forEach((e,i)=>{
     const w = planWarning(picks[i-1], e);
-    if(w){ const wl = wrapText(ctx, (w.c==='red'?'⚠ ':'· ')+w.t, cw, `600 22px "Golos Text",sans-serif`); blocks.push({type:'warn', ...w, lines:wl, h: wl.length*28 + 22}); }
-    const titleLines = wrapText(ctx, e.title, cw, `700 30px "PT Serif",Georgia,serif`);
+    if(w){ const wl = wrapText(ctx, (w.c==='red'?'⚠ ':'· ')+w.t, cw, `600 22px "Inter",sans-serif`); blocks.push({type:'warn', ...w, lines:wl, h: wl.length*28 + 22}); }
+    const titleLines = wrapText(ctx, e.title, cw, `600 30px "Inter",sans-serif`);
     const spText = e.speakers.map(s=>s.name).join(', ');
-    const spLines = spText ? wrapText(ctx, spText, cw, `400 24px "PT Serif",Georgia,serif`).slice(0,2) : [];
+    const spLines = spText ? wrapText(ctx, spText, cw, `400 24px "Inter",sans-serif`).slice(0,2) : [];
     blocks.push({type:'ev', e, titleLines, spLines, h: 34 + titleLines.length*38 + (spLines.length ? spLines.length*30 + 8 : 0) + 26});
   });
   return blocks;
@@ -541,36 +515,36 @@ function drawPages(picks, pageH, scale){
     const cv = document.createElement('canvas'); cv.width = EX.W; cv.height = Math.round(H*scale);
     const c = cv.getContext('2d'); c.scale(scale, scale);
     const W = EX.W/scale, P = EX.PAD/scale, TC = EX.TCOL/scale;
-    c.fillStyle='#FFFFFF'; c.fillRect(0,0,W,H);
+    c.fillStyle='#171717'; c.fillRect(0,0,W,H);
     if(pi===0){
-      c.fillStyle='#16161A'; roundRect(c,P,58,300,46,8); c.fill();
-      c.fillStyle='#D4F53C'; c.font=`700 19px "Unbounded","Golos Text",sans-serif`; c.fillText('DPROFILE FEST · 2026', P+18, 88);
-      c.fillStyle='#16161A'; c.font=`800 46px "Unbounded","Golos Text",sans-serif`; c.fillText('Мой план на фестивале', P, 168);
+      c.fillStyle='#FE5639'; c.beginPath(); c.arc(P+8,80,8,0,7); c.fill();
+      c.fillStyle='#FFFFFF'; c.font=`600 21px "Inter",sans-serif`; c.fillText('Dprofile Fest & Award 2026', P+28, 88);
+      c.fillStyle='#FFFFFF'; c.font=`700 50px "Inter Tight","Inter",sans-serif`; c.fillText('Мой план на фестивале', P, 168);
       const last = picks[picks.length-1];
-      c.fillStyle='#5E5E66'; c.font=`400 25px "Golos Text",sans-serif`;
+      c.fillStyle='#A3A3A6'; c.font=`400 25px "Inter",sans-serif`;
       c.fillText(`${FEST.dateLabel} · ${plural(picks.length,'событие','события','событий')} · с ${picks[0].start} до ${last.end}`, P, 212);
-      c.fillStyle='#E2E2DC'; c.fillRect(P, 238, W-P*2, 1);
+      c.fillStyle='#2A2C30'; c.fillRect(P, 238, W-P*2, 1);
     } else {
-      c.fillStyle='#8E8E96'; c.font=`500 20px "Unbounded","Golos Text",sans-serif`; c.fillText('Мой план на Dprofile Fest — продолжение', P, 56);
-      c.fillStyle='#E2E2DC'; c.fillRect(P, 74, W-P*2, 1);
+      c.fillStyle='#6E6E73'; c.font=`500 20px "Inter",sans-serif`; c.fillText('Мой план на Dprofile Fest — продолжение', P, 56);
+      c.fillStyle='#2A2C30'; c.fillRect(P, 74, W-P*2, 1);
     }
     let yy = top;
     items.forEach(b=>{
       if(b.type==='warn'){
-        c.fillStyle = b.c==='red' ? '#E03131' : '#8E8E96'; c.font=`600 22px "Golos Text",sans-serif`;
+        c.fillStyle = b.c==='red' ? '#FE5639' : '#6E6E73'; c.font=`600 22px "Inter",sans-serif`;
         b.lines.forEach((l,i)=>c.fillText(l, P+TC, yy+26+i*28)); yy += b.h; return;
       }
-      const e=b.e, col = VEXPORT[e.venue] || '#5E5E66';
+      const e=b.e, col = '#FE5639';
       c.fillStyle=col; c.fillRect(P+TC-26, yy+8, 5, b.h-24);
-      c.fillStyle='#16161A'; c.font=`700 28px "JetBrains Mono",monospace`; c.fillText(e.start, P, yy+34);
-      c.fillStyle='#8E8E96'; c.font=`500 21px "JetBrains Mono",monospace`; c.fillText(e.end, P, yy+62);
-      c.fillStyle=col; c.font=`700 16px "Unbounded","Golos Text",sans-serif`; c.fillText(V[e.venue].name+' · '+(e.place||V[e.venue].place), P+TC, yy+26);
-      c.fillStyle='#16161A'; c.font=`700 30px "PT Serif",Georgia,serif`; b.titleLines.forEach((l,i)=>c.fillText(l, P+TC, yy+64+i*38));
-      if(b.spLines.length){ c.fillStyle='#5E5E66'; c.font=`400 24px "PT Serif",Georgia,serif`; b.spLines.forEach((l,i)=>c.fillText(l, P+TC, yy+64+b.titleLines.length*38+16+i*30)); }
-      yy += b.h; c.fillStyle='#EBEBE6'; c.fillRect(P+TC, yy-13, W-P-TC, 1);
+      c.fillStyle='#FFFFFF'; c.font=`700 28px "Inter Tight",sans-serif`; c.fillText(e.start, P, yy+34);
+      c.fillStyle='#6E6E73'; c.font=`500 21px "Inter Tight",sans-serif`; c.fillText(e.end, P, yy+62);
+      c.fillStyle=col; c.font=`700 16px "Inter",sans-serif`; c.fillText(V[e.venue].name+' · '+(e.place||V[e.venue].place), P+TC, yy+26);
+      c.fillStyle='#FFFFFF'; c.font=`600 30px "Inter",sans-serif`; b.titleLines.forEach((l,i)=>c.fillText(l, P+TC, yy+64+i*38));
+      if(b.spLines.length){ c.fillStyle='#A3A3A6'; c.font=`400 24px "Inter",sans-serif`; b.spLines.forEach((l,i)=>c.fillText(l, P+TC, yy+64+b.titleLines.length*38+16+i*30)); }
+      yy += b.h; c.fillStyle='#2A2C30'; c.fillRect(P+TC, yy-13, W-P-TC, 1);
     });
-    c.fillStyle='#8E8E96'; c.font=`400 20px "Golos Text",sans-serif`;
-    c.fillText('Dprofile Fest & Award 2026 · ЦДП, Покровка, 47 · dprofile.ru/award', P, H-30);
+    c.fillStyle='#6E6E73'; c.font=`400 20px "Inter",sans-serif`;
+    c.fillText('ЦДП, Покровка, 47 · dprofile.ru/award · dpfa2026.2do.agency', P, H-30);
     if(total>1){ c.textAlign='right'; c.fillText(`${pi+1} / ${total}`, W-P, H-30); c.textAlign='left'; }
     return cv;
   });
@@ -628,7 +602,7 @@ function openSheet(id){
     ${e.desc?`<p class="desc">${esc(e.desc)}</p>`:''}
     ${v.note?`<div class="where" style="margin-top:8px">${esc(v.note)}</div>`:''}
     ${e.speakers.length?`<div class="splist">${e.speakers.map(s=>`<div class="sp-item"><b>${esc(s.name)}</b>${s.role?`<span>${esc(s.role)}</span>`:''}</div>`).join('')}</div>`:''}
-    <div class="act"><button class="btn primary" id="togglePick">${state.plan.has(e.id)?'★ Убрать из плана':'☆ В мой план'}</button></div>
+    <div class="act"><button class="btn primary" id="togglePick">${state.plan.has(e.id)?'✓ В плане — убрать':'+ В мой план'}</button></div>
     ${parallel.length?`<div class="parallel"><h4>В это же время — ${parallel.length}</h4>
       ${parallel.map(p=>`<button class="pl" data-ev="${p.id}" style="--v:${VCOLOR(p.venue)}"><span class="vn">${esc(V[p.venue].name)}</span> <span class="mono">${p.start}</span><br><b>${esc(p.title)}</b></button>`).join('')}</div>`:''}`;
   sheet.classList.add('open'); document.getElementById('scrim').classList.add('open');
