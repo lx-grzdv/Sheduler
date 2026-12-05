@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
+<meta name="build" content="1796452306">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dprofile Fest — мой план</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -1001,6 +1002,21 @@ const FOOT=document.getElementById('footnote'); FOOT.innerHTML=`Источник
 render();
 setInterval(()=>{ tick(); if(state.view==='list'||state.view==='plan'){ const y=scrollY; render(); scrollTo(0,y); } }, 60000);
 setTimeout(tick, 1500);
+/* автообновление: при возвращении в приложение сверяем версию и тихо перезагружаемся */
+const BUILD = document.querySelector('meta[name="build"]')?.content;
+async function checkUpdate(){
+  if(location.host!=='dpfa-plan.vercel.app' || !BUILD) return;
+  try{
+    const html = await (await fetch('/?v='+Date.now(), {cache:'no-store'})).text();
+    const m = html.match(/<meta name="build" content="(\d+)">/);
+    if(m && m[1]!==BUILD){
+      if(sheetKind){ snack('<b>Есть новая версия</b><br>Обновить сейчас?', 'Обновить', ()=>location.reload()); return; }
+      location.reload();
+    }
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ checkUpdate(); tick(); } });
+setInterval(checkUpdate, 5*60000);
 }
 </script>
 </body></html>
