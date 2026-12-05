@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="build" content="1796464054">
+<meta name="build" content="1796464215">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dprofile Fest — мой план</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -433,7 +433,10 @@ const KINDS = [
   {id:'event', name:'Церемонии и нетворкинг', test:e=>e.kind==='special'||e.kind==='service'}
 ];
 const ORG = {"foyer-1000": "сбор-гостей", "main-1045": "открытие-фестиваля", "phyg-1100": "креативное-видео-и-концептинг-с-ии-как-быстро-искать-идеи-и-собирать-визуальный-язык-проекта", "main-1100": "дизайнер-и-ии-цена-ошибок-и-побед", "multi-1100": "брендабол", "multi-1100b": "дизайн-свидания", "main-1140": "блеск-металл-и-движение-как-создать-ai-видео-для-ювелирного-бренда", "edu-1150": "приветствие", "career-1150": "открытие-секции-2", "career-1200": "трансформация-эго-и-команды-путь-дизайн-лида", "cp-1200": "мастермайнд-от-creativepeople", "edu-1200": "игра-незаменимый-навык-дизайнера", "multi-1200": "нии-креатива", "main-1220": "конец-дизайна-начало-всего-остального", "phyg-1230": "яркие-коммерческие-ролики-с-ии", "edu-1230": "от-инструментов-к-мышлению-в-чём-суперсила-и-актуальность-дизайнера-сегодня", "career-1230": "все-концепты-попадают-в-стол", "multi-1300": "исповедь-по-хардкору", "foyer-1330": "диз-квиз", "edu-1330": "homo-claudius-эволюция-дизайнера", "career-1330": "уроборос-дизайна", "cp-1345": "паблик-толк-depot-creativepeople", "multi-1400": "рок-н-рольные-истории", "career-1400": "как-быть-дизайнером", "phyg-1400": "сгенерировать-может-каждый-сделать-узнаваемо-вот-задача", "edu-1400": "от-эксперта-к-преподавателю-5-навыков-которые-помогают-учить-других", "main-1405": "редизайн-без-бренд-платформы", "edu-1430": "человеческий-фактор-зачем-дизайну-и-образованию-люди-в-эпоху-искусственного-интеллекта", "main-1440": "когда-люди-действительно-важнее-процессов", "edu-1500": "lifelong-learning", "foyer-1500": "шоу-фак-с-курсор", "cp-1500": "мастермайнд-и-дизайн-дейтинг", "career-1500": "почему-дизайнеров-много-а-нанять-некого", "multi-1530": "планёрка", "phyg-1530": "исходники-не-найдены-как-продолжить-работу-с-айдентикой-если-3d-исходники-потерялись-и-как-ии-помогает-собрать-стиль-заново", "career-1600": "награждение-выпускников-плюс-к-уровню", "multi-1620": "презентация-мультибрендинга-и-большой-розыгрыш", "phyg-1630": "хайповый-контент-для-соцсетей-с-ии-форматы-которые-цепляют-и-как-делать-их-на-потоке", "main-1700": "открытие-премии-dprofile-award-2026", "main-1710": "церемония-награждения-dprofile-award-2026", "foyer-2000": "final"};
-const orgUrl = id => ORG[id] ? `https://dpfa2026.2do.agency/?slug=dpfa-2026&item=${encodeURIComponent(ORG[id])}` : 'https://dpfa2026.2do.agency/?tab=map';
+const IS_IOS_STANDALONE = /iPad|iPhone|iPod/.test(navigator.userAgent) && (navigator.standalone===true || matchMedia('(display-mode: standalone)').matches);
+/* из приложения на экране «Домой» iOS открывает ссылки во встроенном браузере, где приложение феста не запускается — шлём в настоящий Safari */
+const toSafari = u => IS_IOS_STANDALONE ? u.replace(/^https:\/\//,'x-safari-https://') : u;
+const orgUrl = id => toSafari(ORG[id] ? `https://dpfa2026.2do.agency/?slug=dpfa-2026&item=${encodeURIComponent(ORG[id])}` : 'https://dpfa2026.2do.agency/?tab=map');
 const VIEWS = {list:'Программа', grid:'Сетка залов', speakers:'Люди', plan:'Избранное'};
 function subText(){
   if(state.view==='plan') return state.plan.size ? plural(state.plan.size,'событие','события','событий') : '';
@@ -710,7 +713,7 @@ function openMenu(){
     ${narrow()?'':`<div class="sec"><h4>Вид</h4><button class="row" data-go="grid"><span>Сетка залов</span></button></div>`}
     <div class="sec"><h4>Источники</h4>
       <a class="row" href="${FEST.site}" target="_blank" rel="noopener"><span>Официальная программа</span><small>dprofile.ru/award ↗</small></a>
-      <a class="row" href="${FEST.app}" target="_blank" rel="noopener"><span>Приложение DPFA 2026 и карта</span><small>2do.agency ↗</small></a>
+      <a class="row" href="${toSafari(FEST.app)}" target="_blank" rel="noopener"><span>Приложение DPFA 2026 и карта</span><small>2do.agency ↗</small></a>
       <a class="row" href="https://design-events.fun/event/ec888ceafca35c0765e9afa474b690e92ea0389a60c4694ac0572386793bcf7d7" target="_blank" rel="noopener"><span>Фестиваль на дизайн-афише</span><small>design-events.fun ↗</small></a>
       <a class="row" href="https://design-events.fun/speakers" target="_blank" rel="noopener"><span>Все спикеры дизайн-событий</span><small>design-events.fun ↗</small></a>
       <a class="row" href="${FEST.tg}" target="_blank" rel="noopener"><span>Канал фестиваля</span><small>Telegram ↗</small></a>
