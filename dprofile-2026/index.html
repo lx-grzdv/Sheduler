@@ -367,7 +367,7 @@ function renderPlan(el){
   if(!picks.length){ el.innerHTML=`<div class="empty"><h2>План пока пустой</h2><p>Нажимайте «+» в программе или у спикеров — здесь всё выстроится по времени, а накладки подсветятся.</p><p style="margin-top:18px"><button class="btn" data-go="list">К программе</button></p></div>`; return; }
   const last=picks[picks.length-1];
   let html=`<div class="planhead"><span class="sum">${plural(picks.length,'событие','события','событий')} · ${picks[0].start}–${last.end}</span>
-    <button class="btn primary" id="remindBtn">${state.remind?'Напоминания включены':'Напомнить'}</button></div>`;
+    <button class="btn primary" id="remindBtn">Включить уведомления</button></div>`;
   let prev=null;
   picks.forEach(e=>{
     if(prev){
@@ -463,6 +463,7 @@ function openMenu(){
     </div>
     <div class="sec"><h4>Напоминания</h4>
       <button class="row" role="switch" data-remind aria-checked="${state.remind}"><span>Предупреждать на странице</span><small>за ${state.lead} мин</small><i class="switch"></i></button>
+      <a class="row" href="https://dpfa-plan.vercel.app/#plan" target="_blank" rel="noopener"><span>Пуш-уведомления на телефон</span><small>приложение ↗</small></a>
       <button class="row" data-icsall ${picks.length?'':'disabled'}><span>Добавить план в календарь</span><small>${picks.length?'с будильником':'план пуст'}</small></button>
     </div>
     <div class="sec"><h4>Мой план</h4>
@@ -482,7 +483,11 @@ function openMenu(){
 function openRemind(){
   const picks=picksSorted();
   openSheet(`<h2>Напоминания</h2>
-    <p class="desc" style="margin-top:10px">Надёжнее всего — календарь телефона: события из плана встанут с будильником, и уведомление придёт, даже если страница закрыта.</p>
+    <div class="sec" style="border-top:none; margin-top:8px"><h4>Пуш-уведомления на телефон</h4>
+      <p class="desc" style="margin-top:4px">Настоящие пуши приходят от приложения-копии этой программы. Откройте его в Safari, нажмите «Включить уведомления» — оно подскажет, как добавить иконку на экран «Домой».</p>
+      <div class="act"><a class="btn primary" href="https://dpfa-plan.vercel.app/#plan" target="_blank" rel="noopener" style="text-decoration:none">Открыть dpfa-plan.vercel.app ↗</a></div>
+      <p class="note">План там отмечается отдельно — он хранится в самом приложении.</p></div>
+    <p class="desc" style="margin-top:18px">Или — календарь телефона: события из плана встанут с будильником, и уведомление придёт, даже если страница закрыта.</p>
     <div class="act"><button class="btn primary" data-icsall ${picks.length?'':'disabled'}>Добавить план в календарь</button></div>
     <p class="note">Скачается файл .ics — откройте его, и телефон предложит добавить события. Если план поменяется, добавьте файл заново.</p>
     <div class="sec"><button class="row" role="switch" data-remind aria-checked="${state.remind}"><span>Предупреждать на странице</span><i class="switch"></i></button>
