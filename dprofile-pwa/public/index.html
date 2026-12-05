@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="build" content="1796452306">
+<meta name="build" content="1796456506">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dprofile Fest — мой план</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -301,7 +301,8 @@ footer{color:var(--ink-3); font-size:12px; padding-block:8px 40px}
   footer{padding-bottom:calc(110px + var(--bot))}
   .sheet{left:0; top:auto; width:100%; max-height:88vh; border-radius:20px 20px 0 0; transform:translateY(100%)}
   .sheet.open{transform:none}
-  .sheet::before{content:""; display:block; width:36px; height:4px; border-radius:2px; background:var(--line-2); margin:-8px auto 14px}
+  .sheet::before{content:""; display:block; width:40px; height:5px; border-radius:3px; background:var(--line-2); margin:-10px auto 16px}
+  .sheet{overscroll-behavior:contain; touch-action:pan-y}
 }
 @media (min-width:900px){
   .nowmark{scroll-margin-top:190px}
@@ -985,6 +986,42 @@ document.addEventListener('click', ev=>{
     t.dataset.armed='1'; t.querySelector('span').textContent='Нажмите ещё раз, чтобы очистить'; return; }
 });
 scrim.addEventListener('click', closeSheet);
+
+/* свайп вниз закрывает шторку (как в iOS) */
+(()=>{
+  let y0=0, t0=0, dy=0, drag=false, armed=false;
+  const isMobile = () => window.innerWidth < 900;
+  sheet.addEventListener('touchstart', e=>{
+    if(!isMobile() || !sheet.classList.contains('open')) return;
+    y0=e.touches[0].clientY; t0=performance.now(); dy=0; drag=false;
+    armed = sheet.scrollTop<=0;
+  }, {passive:true});
+  sheet.addEventListener('touchmove', e=>{
+    if(!armed) return;
+    dy = e.touches[0].clientY - y0;
+    if(!drag && dy>8 && sheet.scrollTop<=0){ drag=true; sheet.style.transition='none'; }
+    if(drag){
+      if(e.cancelable) e.preventDefault();
+      const d=Math.max(0,dy);
+      sheet.style.transform=`translateY(${d}px)`;
+      scrim.style.opacity = String(Math.max(0, 1 - d/ (sheet.offsetHeight||600)));
+    }
+  }, {passive:false});
+  const end=()=>{
+    if(!drag){ armed=false; return; }
+    const v = dy / Math.max(1, performance.now()-t0);
+    sheet.style.transition=''; scrim.style.opacity='';
+    if(dy > Math.min(140, sheet.offsetHeight*0.25) || v > 0.6){
+      sheet.style.transform='';
+      closeSheet();
+    } else {
+      sheet.style.transform='';
+    }
+    drag=false; armed=false;
+  };
+  sheet.addEventListener('touchend', end); sheet.addEventListener('touchcancel', end);
+})();
+
 document.getElementById('favActions').addEventListener('click', openFavActions);
 document.getElementById('filterBtn').addEventListener('click', ()=> sheetKind==='filters'?closeSheet():openFilters());
 document.getElementById('menuBtn').addEventListener('click', ()=> sheetKind==='menu'?closeSheet():openMenu());
