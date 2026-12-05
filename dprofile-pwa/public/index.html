@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="build" content="1796456506">
+<meta name="build" content="1796464054">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dprofile Fest — мой план</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -205,6 +205,10 @@ img.ava{object-fit:cover; padding:0}
 .linkbtn{display:inline-flex; align-items:center; gap:6px; color:var(--ink-2); font-size:14px; min-height:40px}
 .linkbtn:hover{color:var(--ink)}
 .btn.ghost{background:var(--surface-2)} .btn svg{flex:none}
+.maplink{display:flex; align-items:center; gap:10px; margin-top:10px; padding:10px 14px; border-radius:14px; background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.maplink svg{width:18px; height:18px; color:var(--acc); flex:none}
+.maplink span{flex:1; display:flex; flex-direction:column} .maplink b{font-weight:600; font-size:15px} .maplink small{font-size:12px; color:var(--ink-3)}
+.maplink i{font-style:normal; color:var(--ink-3)}
 .remindrow{display:flex; align-items:center; gap:10px; width:100%; text-align:left; margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--surface-2); color:var(--ink); font-size:14px}
 .remindrow span{flex:1} .remindrow i{font-style:normal; color:var(--acc); font-weight:600} .remindrow svg{color:var(--acc)}
 .planhead{display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding:14px 0 4px}
@@ -428,6 +432,8 @@ const KINDS = [
   {id:'play', name:'Практики и игры', test:e=>e.kind==='play'},
   {id:'event', name:'Церемонии и нетворкинг', test:e=>e.kind==='special'||e.kind==='service'}
 ];
+const ORG = {"foyer-1000": "сбор-гостей", "main-1045": "открытие-фестиваля", "phyg-1100": "креативное-видео-и-концептинг-с-ии-как-быстро-искать-идеи-и-собирать-визуальный-язык-проекта", "main-1100": "дизайнер-и-ии-цена-ошибок-и-побед", "multi-1100": "брендабол", "multi-1100b": "дизайн-свидания", "main-1140": "блеск-металл-и-движение-как-создать-ai-видео-для-ювелирного-бренда", "edu-1150": "приветствие", "career-1150": "открытие-секции-2", "career-1200": "трансформация-эго-и-команды-путь-дизайн-лида", "cp-1200": "мастермайнд-от-creativepeople", "edu-1200": "игра-незаменимый-навык-дизайнера", "multi-1200": "нии-креатива", "main-1220": "конец-дизайна-начало-всего-остального", "phyg-1230": "яркие-коммерческие-ролики-с-ии", "edu-1230": "от-инструментов-к-мышлению-в-чём-суперсила-и-актуальность-дизайнера-сегодня", "career-1230": "все-концепты-попадают-в-стол", "multi-1300": "исповедь-по-хардкору", "foyer-1330": "диз-квиз", "edu-1330": "homo-claudius-эволюция-дизайнера", "career-1330": "уроборос-дизайна", "cp-1345": "паблик-толк-depot-creativepeople", "multi-1400": "рок-н-рольные-истории", "career-1400": "как-быть-дизайнером", "phyg-1400": "сгенерировать-может-каждый-сделать-узнаваемо-вот-задача", "edu-1400": "от-эксперта-к-преподавателю-5-навыков-которые-помогают-учить-других", "main-1405": "редизайн-без-бренд-платформы", "edu-1430": "человеческий-фактор-зачем-дизайну-и-образованию-люди-в-эпоху-искусственного-интеллекта", "main-1440": "когда-люди-действительно-важнее-процессов", "edu-1500": "lifelong-learning", "foyer-1500": "шоу-фак-с-курсор", "cp-1500": "мастермайнд-и-дизайн-дейтинг", "career-1500": "почему-дизайнеров-много-а-нанять-некого", "multi-1530": "планёрка", "phyg-1530": "исходники-не-найдены-как-продолжить-работу-с-айдентикой-если-3d-исходники-потерялись-и-как-ии-помогает-собрать-стиль-заново", "career-1600": "награждение-выпускников-плюс-к-уровню", "multi-1620": "презентация-мультибрендинга-и-большой-розыгрыш", "phyg-1630": "хайповый-контент-для-соцсетей-с-ии-форматы-которые-цепляют-и-как-делать-их-на-потоке", "main-1700": "открытие-премии-dprofile-award-2026", "main-1710": "церемония-награждения-dprofile-award-2026", "foyer-2000": "final"};
+const orgUrl = id => ORG[id] ? `https://dpfa2026.2do.agency/?slug=dpfa-2026&item=${encodeURIComponent(ORG[id])}` : 'https://dpfa2026.2do.agency/?tab=map';
 const VIEWS = {list:'Программа', grid:'Сетка залов', speakers:'Люди', plan:'Избранное'};
 function subText(){
   if(state.view==='plan') return state.plan.size ? plural(state.plan.size,'событие','события','событий') : '';
@@ -647,7 +653,7 @@ function openEvent(id){
   const par=EV.filter(x=>x.id!==e.id&&x.kind!=='break'&&x.kind!=='service'&&x.startMin<e.endMin&&x.endMin>e.startMin).sort((a,b)=>a.startMin-b.startMin);
   openSheet(`<div class="kicker">${esc(v.name)}${v.by?' '+esc(v.by):''}</div>
     <h2 style="margin-top:6px">${esc(e.title)}</h2>
-    <div class="when">${e.start} – ${e.end}</div><div class="where">${esc(placeOf(e))} · ЦДП, Покровка, 47</div>
+    <div class="when">${e.start} – ${e.end}</div><a class="maplink" href="${orgUrl(e.id)}" target="_blank" rel="noopener">${ICON.pin}<span><b>${esc(placeOf(e).includes(",")?placeOf(e):V[e.venue].name+", "+placeOf(e))}</b><small>Показать на карте в приложении феста</small></span><i>↗</i></a>
     <div class="act"><button class="btn favbtn${picked?' on':' primary'}" data-pick="${e.id}">${HEART}${picked?'В избранном':'В избранное'}</button>
       <button class="btn ghost" data-ics="${e.id}">${ICON.cal}В календарь</button></div>
     ${picked?`<button class="remindrow" data-remindcta>${pushState()==='on'?ICON.bellOn:ICON.bell}<span>${pushState()==='on'?`Напомню в ${hhmm(e.startMin-state.lead)} — за ${state.lead} мин`:`Напомнить за ${state.lead} мин до начала`}</span><i>${pushState()==='on'?'Изменить':'Включить'}</i></button>`:''}
