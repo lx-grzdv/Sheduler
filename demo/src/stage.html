@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter; src:local("Inter")}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1080px;overflow:hidden;background:#111}
+body{font-family:"Inter",sans-serif;color:#fff;position:relative;
+ background:radial-gradient(700px 700px at 78% 60%, rgba(254,86,57,.28), transparent 60%), radial-gradient(500px 400px at 10% 0%, rgba(254,86,57,.10), transparent 70%), #121214}
+.left{position:absolute;left:72px;top:84px;width:430px;height:912px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px;letter-spacing:-.01em}
+.brand i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a6a,#FE5639 55%,#b52a12);box-shadow:0 0 24px rgba(254,86,57,.6)}
+.brand span{color:#8a8a90;font-weight:500}
+.date{margin-top:10px;color:#8a8a90;font-size:20px}
+.cap{margin-top:auto;margin-bottom:auto;position:relative;height:330px}
+.cap div{position:absolute;inset:0;opacity:0;transform:translateY(-12px);transition:opacity .2s ease, transform .2s ease}
+.cap div.on{opacity:1;transform:none;transition:opacity .4s ease .22s, transform .45s cubic-bezier(.2,.9,.3,1) .22s}
+.cap b{display:block;font-size:56px;line-height:1.04;letter-spacing:-.03em;font-weight:700}
+.cap b em{font-style:normal;color:#FE5639}
+.cap p{margin-top:20px;font-size:23px;line-height:1.35;color:#a3a3a6}
+.url{font-size:22px;color:#fff;font-weight:600;display:flex;align-items:center;gap:10px}
+.url small{display:block;font-weight:400;color:#8a8a90;font-size:17px;margin-top:4px}
+.steps{display:flex;gap:8px;margin-bottom:28px}
+.steps i{height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.steps i.done::after,.steps i.on::after{content:"";position:absolute;inset:0;background:#FE5639}
+.steps i.on::after{animation:fill var(--d,4s) linear forwards;transform-origin:left}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.phone{position:absolute;right:76px;top:46px;width:460px;height:988px;border-radius:70px;background:#000;padding:14px;
+ box-shadow:0 0 0 2px #2b2c30, 0 40px 90px rgba(0,0,0,.6), 0 0 120px rgba(254,86,57,.18)}
+.screen{width:432px;height:960px;border-radius:58px;overflow:hidden;position:relative;background:#171717}
+.screen iframe{width:390px;height:827px;border:0;transform:scale(1.10769);transform-origin:0 0;position:absolute;left:0;top:44px}
+.sbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 40px;font:600 17px Inter,sans-serif;color:#fff;z-index:4}
+.island{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:5}
+.end{pointer-events:none;position:absolute;inset:0;background:#121214;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .6s;z-index:10}
+.end.on{opacity:1}
+.end i{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a6a,#FE5639 55%,#b52a12);box-shadow:0 0 60px rgba(254,86,57,.7)}
+.end b{margin-top:34px;font-size:64px;letter-spacing:-.03em}
+.end p{margin-top:14px;font-size:26px;color:#a3a3a6}
+.end .u{margin-top:40px;font-size:30px;font-weight:600;padding:16px 30px;border-radius:999px;background:#FE5639}
+</style></head><body>
+<div class="left">
+  <div class="brand"><i></i>Dprofile Fest <span>&amp; Award</span></div>
+  <div class="date">5 декабря · ЦДП, Покровка, 47</div>
+  <div class="cap" id="cap"></div>
+  <div class="steps" id="steps"></div>
+  <div class="url">dpfa-plan.vercel.app</div>
+</div>
+<div class="phone"><div class="screen"><div class="island"></div><div class="sbar"><span>13:24</span><span></span></div><iframe id="app" src="http://localhost:8766/"></iframe></div></div>
+<div class="end" id="end"><i></i><b>Не пропусти своё</b><p>Программа, спикеры и пуши — в одном месте</p><div class="u">dpfa-plan.vercel.app</div></div>
+<script>
+const CAPS=[
+ ['Вся программа<br><em>в кармане</em>','42 события в 8 залах — сразу с отметкой «сейчас»'],
+ ['Нажми ♡ —<br><em>и не пропустишь</em>','Пуш за 10 минут до начала, даже если приложение закрыто'],
+ ['Зал, этаж<br>и <em>всё о докладе</em>','Описание, спикеры и что идёт параллельно'],
+ ['Спикеры<br><em>с фото</em>','И где их поймать прямо сейчас'],
+ ['Кто из какой<br><em>компании</em>','Т-Банк, VK, hh.ru, Tilda — и как познакомиться'],
+ ['Фильтры<br><em>в одно касание</em>','Формат, этаж, зал, «ещё не прошло»'],
+ ['Твоё<br><em>избранное</em>','Следующее событие и напоминания'],
+];
+document.getElementById('cap').innerHTML=CAPS.map(c=>`<div><b>${c[0]}</b><p>${c[1]}</p></div>`).join('');
+document.getElementById('steps').innerHTML=CAPS.map(()=>'<i></i>').join('');
+window.showCap=(i,dur)=>{document.querySelectorAll('#cap div').forEach((d,k)=>d.classList.toggle('on',k===i));
+ document.querySelectorAll('#steps i').forEach((s,k)=>{s.className=k<i?'done':k===i?'on':'';if(k===i)s.style.setProperty('--d',dur+'ms')});};
+window.showEnd=()=>document.getElementById('end').classList.add('on');
+</script></body></html>
